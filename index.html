@@ -139,11 +139,34 @@
   a:focus-visible, button:focus-visible { outline:3px solid #7C9BEF; outline-offset:2px; }
 
   /* Sezione Bibbia */
-  .btitle { margin:6px 0 0; font-size:32px; font-weight:800; letter-spacing:-.02em; line-height:1.15; position:relative; z-index:1; outline:none; }
-  .bsub { margin:4px 0 0; font-size:16px; color:#DCE6FA; position:relative; z-index:1; }
-  #v-bib .top > .vlbl { position:relative; z-index:1; }
+  .idc { background:var(--accent); color:#fff; border-radius:26px; padding:20px; margin-top:calc(env(safe-area-inset-top) + 20px); }
+  .who { display:flex; align-items:center; gap:14px; }
+  .ava { width:56px; height:56px; border-radius:50%; background:#FACC15; color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; flex-shrink:0; }
+  .who > div { flex:1; min-width:0; }
+  .who h1 { margin:0; font-size:24px; font-weight:800; letter-spacing:-.01em; line-height:1.2; outline:none; overflow-wrap:anywhere; }
+  .who p { margin:2px 0 0; font-size:14px; color:#C7D4F5; }
+  .who button { width:44px; height:44px; border:0; border-radius:14px; background:#33509F; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .nameform label { display:block; font-size:20px; font-weight:700; }
+  .nameform p { margin:4px 0 12px; font-size:14px; line-height:1.4; color:#C7D4F5; }
+  .nameform div { display:flex; gap:8px; }
+  .nameform input { flex:1; min-width:0; height:48px; border:0; border-radius:14px; padding:0 14px; font:600 16px 'DM Sans',system-ui,sans-serif; color:var(--ink); background:#fff; }
+  .nameform button { height:48px; border:0; border-radius:14px; padding:0 18px; background:#FACC15; color:#172860; font-size:16px; font-weight:700; }
+  .big1 { display:flex; align-items:flex-end; gap:10px; margin:20px 0 18px; font-size:16px; color:#C7D4F5; line-height:1.2; }
+  .big1 b { font-size:72px; font-weight:800; line-height:.85; letter-spacing:-.04em; color:#fff; }
+  .idc dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0; border-top:1px solid #4660AB; padding-top:14px; }
+  .idc dl div { display:flex; flex-direction:column-reverse; gap:2px; }
+  .idc dt { font-size:13px; line-height:1.25; color:#C7D4F5; } .idc dd { margin:0; font-size:22px; font-weight:700; line-height:1.2; }
+  .wk { margin:26px 4px 12px; }
+  .wk h2 { margin:0; font-size:15px; font-weight:700; color:var(--accent-2); }
+  .wk b { display:block; margin-top:2px; font-size:26px; font-weight:800; letter-spacing:-.01em; line-height:1.2; }
+  .wk p { margin:2px 0 0; font-size:15px; color:var(--muted); }
+  .duo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+  .tile { min-height:186px; border-radius:22px; padding:16px; display:flex; flex-direction:column; align-items:flex-start; text-decoration:none; background:var(--accent-2); color:#fff; box-shadow:var(--shadow); }
+  .tile i { width:44px; height:44px; border-radius:50%; background:#FACC15; color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; font-style:normal; margin-bottom:16px; }
+  .tile b { margin-top:auto; font-size:20px; font-weight:700; } .tile span { margin-top:2px; font-size:14px; font-weight:600; color:#E3EAFB; } .tile em { margin-top:10px; font-size:14px; font-weight:700; font-style:normal; color:#FACC15; }
+  .tile.done { background:#fff; color:var(--ink); } .tile.done i { background:#DCFCE7; color:#166534; } .tile.done span { color:#166534; } .tile.done em { color:var(--accent); }
+  .once { margin:-8px 0 16px; font-size:15px; line-height:1.45; color:var(--muted); }
   .bcard2 { background:#fff; border-radius:20px; padding:18px 16px; box-shadow:var(--shadow); margin-top:12px; position:relative; }
-  #bcards .bcard2:first-child { margin-top:-54px; z-index:2; }
   .bcard2 h2 { margin:0; font-size:18px; font-weight:700; }
   .bcard2 .hint { margin:4px 0 14px; font-size:14px; line-height:1.45; color:var(--muted); }
   .primary, .second { display:flex; align-items:center; justify-content:center; width:100%; min-height:50px; padding:0 16px; border-radius:14px; font-size:16px; font-weight:700; text-decoration:none; border:0; }
@@ -154,15 +177,6 @@
   .check span { width:26px; height:26px; border-radius:8px; border:2px solid #8C9AB8; display:flex; align-items:center; justify-content:center; color:transparent; flex-shrink:0; }
   .check[aria-pressed="true"] span { background:var(--green); border-color:var(--green); color:#fff; }
   .score { float:right; font-size:14px; font-weight:700; color:#166534; background:#DCFCE7; border-radius:99px; padding:3px 10px; }
-  .nextw { margin:16px 4px 4px; font-size:15px; line-height:1.5; color:var(--muted); } .nextw b { color:var(--ink); }
-  .pts { margin:6px 0 0; font-size:16px; color:var(--muted); } .pts b { font-size:40px; font-weight:800; letter-spacing:-.02em; color:var(--accent); line-height:1.1; margin-right:2px; }
-  .bars { display:flex; gap:8px; align-items:flex-end; margin-top:16px; }
-  .bars div { flex:1; max-width:44px; display:flex; flex-direction:column; align-items:center; gap:4px; }
-  .bars span { font-size:13px; font-weight:700; } .bars small { font-size:11px; color:var(--muted); }
-  .bars i { width:100%; border-radius:6px; background:var(--accent-2); } .bars .off { background:#CFD9EE; }
-  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:14px 0 0; }
-  .nums div { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-top:1px solid #E6EBF6; }
-  .nums dt { font-size:14px; color:var(--muted); } .nums dd { margin:0; font-size:18px; font-weight:700; }
   #vcanvas { display:block; width:min(100%,250px); height:auto; margin:0 auto; border-radius:16px; }
   .themes { display:flex; justify-content:center; gap:12px; margin:14px 0; }
   .themes button { width:44px; height:44px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line); padding:0; }
@@ -242,11 +256,7 @@
 </div>
 
 <div id="v-bib" hidden>
-  <header class="top">
-    <p class="vlbl" id="bweek"></p>
-    <h1 class="btitle" id="bref" tabindex="-1">Bibbia</h1>
-    <p class="bsub" id="btheme"></p>
-  </header>
+  <section class="idc" id="idc"></section>
   <div id="bcards"></div>
   <section class="bcard2" aria-labelledby="vsh">
     <h2 id="vsh">Versetto da condividere</h2>
@@ -740,39 +750,36 @@ const loadBible = () => loading ||= new Promise((ok, no) => {
 // Il mio punteggio: calcolato dai dati salvati su questo telefono.
 function myStats() {
   const done = Object.keys(store).map(Number).filter(w => w <= curWeek && got(w).q !== undefined).sort((a, b) => a - b);
-  let streak = 0;
-  for (let w = got(curWeek).q !== undefined ? curWeek : curWeek - 1; w >= 0 && got(w).q !== undefined; w--) streak++;
-  return { done, streak, ok: done.reduce((n, w) => n + got(w).q, 0), tot: done.length * 5, full: done.filter(w => got(w).q === 5).length, read: Object.keys(store).filter(w => got(w).l).length };
+  return { done, ok: done.reduce((n, w) => n + got(w).q, 0), tot: done.length * 5, full: done.filter(w => got(w).q === 5).length, read: Object.keys(store).filter(w => got(w).l).length };
 }
-function statsCard() {
-  const s = myStats();
-  if (!s.done.length) return '<section class="bcard2"><h2>Il mio punteggio</h2><p class="hint" style="margin-bottom:0">Fai il primo quiz e qui troverai i tuoi risultati.</p></section>';
-  const last = []; for (let w = Math.max(0, curWeek - 7); w <= curWeek; w++) last.push(w);
-  const one = (n, a, b) => n === 1 ? a : b;
-  return `<section class="bcard2"><h2>Il mio punteggio</h2>
-    <p class="pts"><b>${s.ok}</b> ${one(s.ok, 'punto', 'punti')} su ${s.tot}</p>
-    ${last.length > 1 ? `<div class="bars" role="img" aria-label="Risultati delle ultime ${last.length} settimane: ${last.map(w => got(w).q === undefined ? 'non fatto' : got(w).q + ' su 5').join(', ')}">${last.map(w => `<div><span>${got(w).q ?? '–'}</span><i style="height:${got(w).q === undefined ? 4 : 8 + got(w).q * 11}px"${got(w).q === undefined ? ' class="off"' : ''}></i><small>${(d => d.getUTCDate() + '/' + (d.getUTCMonth() + 1))(new Date((WEEK0 + w * 7) * 86400000))}</small></div>`).join('')}</div>` : ''}
-    <dl class="nums">
-      <div><dt>${one(s.done.length, 'Quiz fatto', 'Quiz fatti')}</dt><dd>${s.done.length}</dd></div>
-      <div><dt>${one(s.full, 'Quiz perfetto', 'Quiz perfetti')}</dt><dd>${s.full}</dd></div>
-      <div><dt>${one(s.streak, 'Settimana di fila', 'Settimane di fila')}</dt><dd>${s.streak}</dd></div>
-      <div><dt>${one(s.read, 'Capitolo letto', 'Capitoli letti')}</dt><dd>${s.read}</dd></div>
-    </dl></section>`;
+let myName = '', editName = false;
+try { myName = localStorage.getItem('gp-nome') || ''; } catch (e) {}
+function renderCard() {
+  const s = myStats(), one = (n, a, b) => n === 1 ? a : b;
+  const ico = (p, z) => svg(p, 'currentColor', z);
+  $('idc').innerHTML = (!myName || editName ? `
+    <form class="nameform" id="nameform"><label for="nm">Come ti chiami?</label><p>Basta il nome o un soprannome. Resta solo su questo telefono.</p>
+      <div><input id="nm" maxlength="20" autocomplete="off" autocapitalize="words" value="${esc(myName)}" required><button>Salva</button></div></form>` : `
+    <div class="who"><span class="ava" aria-hidden="true">${esc([...myName][0].toUpperCase())}</span>
+      <div><h1 id="bref" tabindex="-1">${esc(myName)}</h1><p>Settimana ${curWeek % 52 + 1} di 52</p></div>
+      <button data-rename aria-label="Cambia nome">${ico('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', 20)}</button></div>`) + `
+    <p class="big1"><b>${s.ok}</b>${s.done.length ? `${one(s.ok, 'punto', 'punti')} su ${s.tot}` : 'punti: fai il primo quiz!'}</p>
+    <dl><div><dt>${one(s.done.length, 'quiz fatto', 'quiz fatti')}</dt><dd>${s.done.length}</dd></div>
+      <div><dt>${one(s.full, 'quiz perfetto', 'quiz perfetti')}</dt><dd>${s.full}</dd></div>
+      <div><dt>${one(s.read, 'capitolo letto', 'capitoli letti')}</dt><dd>${s.read}</dd></div></dl>`;
 }
 
 function renderBible() {
   const w = curWeek, c = chapter(w), g = got(w), n = c.q.length;
-  $('bweek').textContent = `Settimana ${weekRange(w)}`;
-  $('bref').textContent = c.r; $('btheme').textContent = c.t;
+  renderCard();
+  const BOOK = svg('<path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/>', 'currentColor', 24), OK = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'currentColor', 24);
+  const fatto = g.q !== undefined;
   $('bcards').innerHTML = `
-    <section class="bcard2">${g.l ? '<span class="score">Letto</span>' : ''}<h2>Lettura della settimana</h2>
-      <p class="hint">${c.r}, ${c.v.length} versetti. Circa ${Math.max(1, Math.round(c.v.join(' ').split(' ').length / 170))} min.</p>
-      <a class="primary" href="#leggi-${w}">${g.l ? 'Rileggi il capitolo' : 'Leggi il capitolo'}</a></section>
-    <section class="bcard2">${g.q !== undefined ? `<span class="score">${g.q} su ${n}</span>` : ''}<h2>Quiz della settimana</h2>
-      <p class="hint">${g.q !== undefined ? 'Fatto! Il prossimo quiz arriva lunedì.' : g.a ? `Sei alla domanda ${g.a.length + 1} di ${n}.` : `${n} domande su ${c.r}. Si può fare una volta sola: leggi bene il capitolo prima di iniziare.`}</p>
-      <a class="${g.q === undefined ? 'primary' : 'second'}" href="#quiz-${w}">${g.q !== undefined ? 'Rivedi le risposte' : g.a ? 'Continua il quiz' : 'Inizia il quiz'}</a></section>
-    ${statsCard()}
-    <p class="nextw">La settimana prossima: <b>${chapter(w + 1).r}</b>, «${chapter(w + 1).t}»</p>`;
+    <div class="wk"><h2>Questa settimana</h2><b>${c.r}</b><p>${c.t}, ${weekRange(w)}</p></div>
+    <div class="duo">
+      <a class="tile${g.l ? ' done' : ''}" href="#leggi-${w}"><i>${g.l ? OK : BOOK}</i><b>Lettura</b><span>${g.l ? 'Capitolo letto' : `Circa ${Math.max(1, Math.round(c.v.join(' ').split(' ').length / 170))} minuti`}</span><em>${g.l ? 'Rileggi' : 'Leggi ora'}</em></a>
+      <a class="tile${fatto ? ' done' : ''}" href="#quiz-${w}"><i>${fatto ? OK : '?'}</i><b>Quiz</b><span>${fatto ? `${g.q} su ${n}` : g.a ? `Domanda ${g.a.length + 1} di ${n}` : `${n} domande`}</span><em>${fatto ? 'Rivedi le risposte' : g.a ? 'Continua' : 'Inizia ora'}</em></a>
+    </div>`;
   let past = '';
   for (let i = w - 1; i >= Math.max(0, w - 51); i--) {
     const p = chapter(i), s = got(i);
@@ -808,7 +815,7 @@ function renderQuiz() {
   const [vn, q, opts] = c.q[i], done = a[i] !== undefined, right = a[i] === 0;
   $('v-sub').innerHTML = backBar(`Quiz su ${c.r}`, `${i + 1} di ${n}`) + `
     <div class="steps" aria-hidden="true">${c.q.map((_, k) => `<i class="${a[k] === undefined ? (k === i ? 'now' : '') : a[k] === 0 ? 'ok' : 'no'}"></i>`).join('')}</div>
-    <h2 class="quest" tabindex="-1">${esc(q)}</h2>
+    <h2 class="quest" tabindex="-1">${esc(q)}</h2>${i === 0 && !done ? '<p class="once">Il quiz si può fare una volta sola. Se non hai ancora letto il capitolo, leggilo prima di rispondere.</p>' : ''}
     ${mixed(w, i).map(k => `<button class="opt${done && k === 0 ? ' ok' : done && k === a[i] ? ' no' : ''}" data-opt="${k}"${done ? ' disabled' : ''}><span>${esc(opts[k])}</span>${done && k === 0 ? TICK : ''}</button>`).join('')}
     ${done ? `<div class="why" role="status"><b style="color:${right ? '#166534' : '#B91C1C'}">${right ? 'Giusto!' : 'Non è questa.'}</b>${esc(c.v[vn - 1])}<cite>${c.r}:${vn}</cite></div>
       <button class="primary" id="qnext">${i + 1 < n ? 'Prossima domanda' : 'Vedi il risultato'}</button>` : ''}`;
@@ -917,10 +924,18 @@ document.addEventListener('click', ev => {
   const t = q => ev.target.closest(q); let b;
   if (t('[data-back]')) { if (inside) history.back(); else location.replace('#bibbia'); }
   else if ((b = t('[data-read]'))) { const w = +b.dataset.read; save(w, { l: !got(w).l }); b.setAttribute('aria-pressed', String(got(w).l)); }
+  else if (t('[data-rename]')) { editName = true; renderCard(); $('nm').focus(); }
   else if ((b = t('[data-theme]'))) { theme = +b.dataset.theme; document.querySelectorAll('[data-theme]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawVerse(); }
   else if ((b = t('[data-opt]')) && quiz.a[quiz.i] === undefined) { quiz.a[quiz.i] = +b.dataset.opt; const all = quiz.a.length === chapter(quiz.w).q.length; save(quiz.w, { a: quiz.a, ...(all && { q: quiz.a.filter(x => x === 0).length }) }); renderQuiz(); const n = $('qnext'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   else if (t('#qnext')) { quiz.i++; renderQuiz(); scrollTo(0, 0); const q = $('v-sub').querySelector('h2'); if (q) q.focus({ preventScroll: true }); }
   else if (t('#qshare')) shareQuiz();
+});
+document.addEventListener('submit', ev => {
+  if (ev.target.id !== 'nameform') return;
+  ev.preventDefault();
+  const v = $('nm').value.trim(); if (!v) return;
+  myName = v; editName = false; try { localStorage.setItem('gp-nome', v); } catch (e) {}
+  renderCard();
 });
 markTodo();
 route();
