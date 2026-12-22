@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gioventù Parma</title>
+<meta name="theme-color" content="#1E3A8A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gioventù Parma">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#EEF2FB; --ink:#0F172A; --muted:#5B6478; --accent:#1E3A8A; --accent-2:#2F4FB8;
+    --soft:#DCE6FA; --line:#D6DFF2; --green:#16A34A; --yellow:#EAB308;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 4px 14px rgba(30,58,138,.07);
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  button { font-family:inherit; cursor:pointer; color:inherit; }
+  .app { max-width:480px; margin:0 auto; padding:0 16px calc(env(safe-area-inset-bottom) + 96px); }
+  [hidden] { display:none !important; }
+
+  /* Testata */
+  .top { background:var(--accent); color:#fff; margin:0 -16px; padding:calc(env(safe-area-inset-top) + 18px) 20px 76px; border-radius:0 0 28px 28px; position:relative; overflow:hidden; }
+  .top::before, .top::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.06); }
+  .top::before { width:220px; height:220px; right:-70px; top:-90px; }
+  .top::after { width:140px; height:140px; left:-50px; bottom:-60px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .notice { position:relative; z-index:1; display:flex; gap:10px; align-items:flex-start; background:#fff; color:var(--ink); border-radius:16px; padding:12px 14px; margin:0 -4px 12px; }
+  .notice svg { flex-shrink:0; }
+  .notice p { margin:0; font-size:15px; font-weight:600; line-height:1.4; white-space:pre-line; overflow-wrap:anywhere; }
+  .notice a { color:var(--accent); }
+  .vrow { display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; z-index:1; }
+  .vlbl { margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C7D4F5; }
+  .verse { margin:8px 0 0; position:relative; z-index:1; }
+  .verse p { margin:0; font-size:18px; font-weight:600; line-height:1.4; text-wrap:pretty; }
+  .verse p.long { font-size:16px; }
+  .verse cite { display:block; margin-top:8px; font-style:normal; font-size:14px; font-weight:700; color:#C7D4F5; }
+
+  /* Prossimo appuntamento */
+  .next { position:relative; z-index:2; margin:-58px 0 0; background:#fff; border-radius:18px; padding:10px 12px; box-shadow:var(--shadow); display:flex; gap:12px; align-items:center; border:0; width:100%; text-align:left; }
+  .badge { width:58px; height:64px; border-radius:16px; background:var(--accent); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; }
+  .badge b { font-size:24px; line-height:1; font-weight:800; }
+  .badge span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-top:4px; opacity:.85; }
+  .next .lbl { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .next .badge { width:46px; height:50px; border-radius:12px; }
+  .next .badge b { font-size:19px; }
+  .next .badge span { font-size:10px; margin-top:3px; }
+  .next h2 { margin:2px 0; font-size:14px; font-weight:700; line-height:1.3; }
+  .next .when { margin:0; font-size:12px; color:var(--muted); }
+  .next > div:last-child { flex:1; min-width:0; }
+  .count { letter-spacing:0; text-transform:none; white-space:nowrap; padding:2px 8px; border-radius:99px; background:var(--soft); color:var(--accent); font-size:11px; font-weight:700; }
+  .nextb { margin:10px 2px 0; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  .nextb strong { color:var(--ink); font-weight:600; }
+
+  /* Calendario */
+  .cal { margin-top:22px; }
+  .nav { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+  .nav h2 { margin:0; font-size:22px; font-weight:800; letter-spacing:-.01em; flex:1; }
+  .nav h2 small { font-weight:500; color:var(--muted); }
+  .arrow { width:44px; height:44px; border-radius:14px; border:0; background:#fff; color:var(--ink); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
+  .todaybtn { height:36px; padding:0 12px; border-radius:99px; border:0; background:var(--soft); color:var(--accent); font-size:13px; font-weight:700; }
+  .wd, .grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+  .wd { font-size:12px; font-weight:700; color:var(--muted); text-align:center; padding-bottom:8px; }
+  .wd span:last-child { color:var(--accent); }
+  .grid.anim { animation:slide .28s ease; }
+  .grid.anim.back { animation-name:slideBack; }
+  @keyframes slide { from { opacity:0; transform:translateX(16px); } to { opacity:1; transform:none; } }
+  @keyframes slideBack { from { opacity:0; transform:translateX(-16px); } to { opacity:1; transform:none; } }
+  .cell { height:46px; border-radius:14px; background:#fff; border:0; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:500; color:var(--ink); position:relative; transition:transform .12s ease, background .15s ease; }
+  .cell:active { transform:scale(.94); }
+  .cell.empty { background:transparent; }
+  .cell.past { color:#A3ACBF; }
+  .cell.ev { color:var(--accent); font-weight:700; box-shadow:inset 0 0 0 2px var(--accent); }
+  .cell.today { background:var(--soft); font-weight:800; color:var(--accent); }
+  .cell.sel { background:var(--accent); color:#fff; box-shadow:0 6px 14px rgba(30,58,138,.28); }
+  .dots { position:absolute; bottom:6px; left:0; right:0; display:flex; justify-content:center; gap:3px; }
+  .dots i { width:6px; height:6px; border-radius:50%; }
+  .g { background:var(--green); } .y { background:var(--yellow); } .r { background:#DC2626; } .o { background:#F97316; } .bl { background:var(--accent); }
+  .cell.sel .dots i { box-shadow:0 0 0 1.5px #fff; }
+  .kd { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
+  .legend button { display:flex; align-items:center; gap:7px; min-height:40px; padding:0 12px; border-radius:99px; border:1px solid var(--line); background:#fff; font-size:13px; font-weight:500; color:#3F485C; }
+  .legend button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .legend button[aria-pressed="true"] i { box-shadow:0 0 0 2px #fff; }
+  .legend .clear { background:transparent; border-color:transparent; color:var(--accent); font-weight:700; }
+  .legend button[hidden] { display:none; }
+  .legend i { width:8px; height:8px; border-radius:50%; display:inline-block; }
+  .legend .sq { width:12px; height:12px; border-radius:4px; box-shadow:inset 0 0 0 2px var(--accent); background:#fff; }
+
+  /* Schede del giorno */
+  .day { margin-top:20px; }
+  .card { background:#fff; border-radius:20px; padding:14px 16px; box-shadow:var(--shadow); display:flex; gap:12px; align-items:flex-start; animation:fade .25s ease; }
+  .card + .card { margin-top:10px; }
+  @keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .card .badge { width:52px; height:58px; border-radius:14px; }
+  .card .badge b { font-size:21px; }
+  .card.fixed .badge { background:#E7F6EC; color:#166534; }
+  .card.bday { background:#FEF9C3; }
+  .card.bday .badge { background:#FACC15; color:#422006; }
+  .card .body { flex:1; min-width:0; }
+  .card .kind { margin:0; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:6px; }
+  .card.bday .kind { color:#854D0E; }
+  .card h3 { margin:3px 0 6px; font-size:15px; font-weight:700; line-height:1.3; }
+  .card.bday h3 { color:#422006; margin-bottom:0; }
+  .meta { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--muted); }
+  .meta span { display:flex; align-items:center; gap:6px; }
+  .desc { margin:8px 0 0; font-size:13px; line-height:1.5; white-space:pre-line; }
+  .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .add { height:44px; padding:0 14px; text-decoration:none; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--accent); font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px; }
+  .add.go { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .none { background:#fff; border-radius:20px; padding:16px; box-shadow:var(--shadow); display:flex; align-items:center; gap:12px; color:var(--muted); font-size:14px; }
+  .none b { display:block; color:var(--ink); font-size:14px; margin-bottom:2px; }
+
+  /* Elenco */
+  .sect { margin:26px 2px 10px; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .list { background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:6px; }
+  .row { display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:6px 10px; border:0; border-radius:14px; background:transparent; font-size:14px; text-align:left; }
+  .row + .row { border-top:1px solid #EEF1F8; border-radius:0; }
+  .row.on { background:var(--bg); border-radius:14px; }
+  .row .d { width:40px; flex-shrink:0; text-align:center; line-height:1.1; }
+  .row .d b { display:block; font-size:17px; color:var(--accent); }
+  .row .d small { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; }
+  .row .t { flex:1; min-width:0; display:flex; align-items:center; gap:8px; }
+  .row .t span { min-width:0; }
+  .row .t i { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .row .h { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+  .foot { margin-top:26px; font-size:12px; color:var(--muted); text-align:center; }
+
+  /* Barra in basso */
+  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:8; display:flex; justify-content:center; background:#fff; border-top:1px solid var(--line); padding:6px 16px calc(env(safe-area-inset-bottom) + 6px); }
+  .tabs a { flex:1; max-width:220px; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:12px; font-weight:600; color:var(--muted); text-decoration:none; border-radius:14px; position:relative; }
+  .tabs a[aria-current] { color:var(--accent); font-weight:700; background:var(--soft); }
+  .tabs i { position:absolute; top:6px; left:calc(50% + 12px); width:9px; height:9px; border-radius:50%; background:#DC2626; box-shadow:0 0 0 2px #fff; }
+  a:focus-visible, button:focus-visible { outline:3px solid #7C9BEF; outline-offset:2px; }
+
+  /* Sezione Bibbia */
+  .btitle { margin:6px 0 0; font-size:32px; font-weight:800; letter-spacing:-.02em; line-height:1.15; position:relative; z-index:1; outline:none; }
+  .bsub { margin:4px 0 0; font-size:16px; color:#DCE6FA; position:relative; z-index:1; }
+  #v-bib .top > .vlbl { position:relative; z-index:1; }
+  .bcard2 { background:#fff; border-radius:20px; padding:18px 16px; box-shadow:var(--shadow); margin-top:12px; position:relative; }
+  #bcards .bcard2:first-child { margin-top:-54px; z-index:2; }
+  .bcard2 h2 { margin:0; font-size:18px; font-weight:700; }
+  .bcard2 .hint { margin:4px 0 14px; font-size:14px; line-height:1.45; color:var(--muted); }
+  .primary, .second { display:flex; align-items:center; justify-content:center; width:100%; min-height:50px; padding:0 16px; border-radius:14px; font-size:16px; font-weight:700; text-decoration:none; border:0; }
+  .primary { background:var(--accent); color:#fff; }
+  .second { background:var(--soft); color:var(--accent); }
+  .primary + .second, .second + .second { margin-top:8px; }
+  .check { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; margin-top:8px; border:0; background:transparent; font-size:16px; font-weight:600; text-align:left; padding:0 2px; }
+  .check span { width:26px; height:26px; border-radius:8px; border:2px solid #8C9AB8; display:flex; align-items:center; justify-content:center; color:transparent; flex-shrink:0; }
+  .check[aria-pressed="true"] span { background:var(--green); border-color:var(--green); color:#fff; }
+  .score { float:right; font-size:14px; font-weight:700; color:#166534; background:#DCFCE7; border-radius:99px; padding:3px 10px; }
+  .nextw { margin:16px 4px 4px; font-size:15px; line-height:1.5; color:var(--muted); } .nextw b { color:var(--ink); }
+  .pts { margin:6px 0 0; font-size:16px; color:var(--muted); } .pts b { font-size:40px; font-weight:800; letter-spacing:-.02em; color:var(--accent); line-height:1.1; margin-right:2px; }
+  .bars { display:flex; gap:8px; align-items:flex-end; margin-top:16px; }
+  .bars div { flex:1; max-width:44px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .bars span { font-size:13px; font-weight:700; } .bars small { font-size:11px; color:var(--muted); }
+  .bars i { width:100%; border-radius:6px; background:var(--accent-2); } .bars .off { background:#CFD9EE; }
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:14px 0 0; }
+  .nums div { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-top:1px solid #E6EBF6; }
+  .nums dt { font-size:14px; color:var(--muted); } .nums dd { margin:0; font-size:18px; font-weight:700; }
+  #vcanvas { display:block; width:min(100%,250px); height:auto; margin:0 auto; border-radius:16px; }
+  .themes { display:flex; justify-content:center; gap:12px; margin:14px 0; }
+  .themes button { width:44px; height:44px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line); padding:0; }
+  .themes button[aria-pressed="true"] { box-shadow:0 0 0 3px var(--accent); }
+
+  /* Lettura e quiz a schermo intero */
+  .bar { position:sticky; top:0; z-index:5; margin:0 -16px; padding:calc(env(safe-area-inset-top) + 8px) 8px 8px; background:var(--bg); display:flex; align-items:center; gap:6px; }
+  .bar button { width:44px; height:44px; border:0; background:transparent; border-radius:12px; display:flex; align-items:center; justify-content:center; }
+  .bar h1 { margin:0; font-size:18px; font-weight:700; outline:none; }
+  .bar small { margin-left:auto; padding-right:12px; font-size:14px; font-weight:600; color:var(--muted); }
+  .text { margin:8px 0 28px; font-size:18px; line-height:1.65; }
+  .text .th { margin:0 0 18px; font-size:26px; font-weight:800; line-height:1.2; letter-spacing:-.01em; text-wrap:balance; }
+  .text p { margin:0 0 10px; }
+  .text sup { font-size:12px; font-weight:700; color:var(--accent-2); margin-right:5px; line-height:0; }
+  .src { font-size:13px; color:var(--muted); margin:18px 0 0; text-align:center; }
+  .steps { display:flex; gap:6px; margin:6px 0 24px; }
+  .steps i { flex:1; height:6px; border-radius:6px; background:#CFD9EE; }
+  .steps .now { background:var(--accent); } .steps .ok { background:var(--green); } .steps .no { background:#DC2626; }
+  .quest { margin:0 0 20px; font-size:23px; font-weight:700; line-height:1.3; text-wrap:balance; outline:none; }
+  .opt { display:flex; align-items:center; gap:12px; width:100%; min-height:58px; padding:12px 16px; margin-bottom:10px; border-radius:16px; border:2px solid transparent; background:#fff; box-shadow:var(--shadow); font-size:16px; font-weight:600; line-height:1.35; text-align:left; }
+  .opt span { flex:1; }
+  .opt[disabled] { cursor:default; color:var(--muted); box-shadow:none; }
+  .opt.ok { border-color:var(--green); background:#EAF8EE; color:#14532D; }
+  .opt.no { border-color:#DC2626; background:#FDECEC; color:#7F1D1D; }
+  .opt.no span { text-decoration:line-through; }
+  .why { background:#fff; border-radius:16px; padding:14px 16px; margin:16px 0; font-size:15px; line-height:1.55; }
+  .why b { display:block; margin-bottom:4px; font-size:16px; }
+  .why cite { display:block; margin-top:6px; font-style:normal; font-size:14px; font-weight:700; color:var(--accent); }
+  .result { text-align:center; padding:12px 0 22px; }
+  .result .big { font-size:64px; font-weight:800; line-height:1; letter-spacing:-.03em; color:var(--accent); }
+  .result h2 { margin:12px 0 4px; font-size:24px; outline:none; }
+  .result p { margin:0; font-size:16px; color:var(--muted); line-height:1.5; }
+  .rev { background:#fff; border-radius:16px; padding:4px 16px; margin:20px 0 0; }
+  .rev div { padding:12px 0; font-size:15px; line-height:1.45; }
+  .rev div + div { border-top:1px solid #EEF1F8; }
+  .rev b { display:block; }
+  .rev em { font-style:normal; color:#166534; font-weight:600; } .rev s { color:#B91C1C; margin-right:6px; }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<main class="app">
+<div id="v-cal">
+  <header class="top">
+    <h1 class="sr">Gioventù Parma</h1>
+    <div id="notices" role="status"></div>
+    <div class="vrow">
+      <p class="vlbl">Versetto del giorno</p>
+    </div>
+    <blockquote class="verse"><p id="vtext"></p><cite id="vref"></cite></blockquote>
+  </header>
+
+  <div id="next"></div>
+
+  <section class="cal" aria-label="Calendario">
+    <div class="nav">
+      <h2 id="title">…</h2>
+      <button class="todaybtn" id="todaybtn" hidden>Oggi</button>
+      <button class="arrow" id="prev" aria-label="Mese precedente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="arrow" id="nextm" aria-label="Mese successivo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="wd" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend" role="group" aria-label="Filtra per tipo">
+      <button data-f="bl" aria-pressed="false"><i class="sq"></i>Evento</button>
+      <button data-f="g" aria-pressed="false"><i class="g"></i>Riunione di Giovani e Bambini</button>
+      <button data-f="r" aria-pressed="false"><i class="r"></i>Riunione della Gioventù</button>
+      <button data-f="o" aria-pressed="false"><i class="o"></i>Prova d’Orchestra</button>
+      <button data-f="y" aria-pressed="false"><i class="y"></i>Compleanno</button>
+      <button data-f="" class="clear" id="clear" hidden>Mostra tutti</button>
+    </div>
+  </section>
+
+  <section class="day" id="detail" aria-live="polite"></section>
+  <div id="list"></div>
+  <p class="foot" id="foot">Caricamento eventi…</p>
+</div>
+
+<div id="v-bib" hidden>
+  <header class="top">
+    <p class="vlbl" id="bweek"></p>
+    <h1 class="btitle" id="bref" tabindex="-1">Bibbia</h1>
+    <p class="bsub" id="btheme"></p>
+  </header>
+  <div id="bcards"></div>
+  <section class="bcard2" aria-labelledby="vsh">
+    <h2 id="vsh">Versetto da condividere</h2>
+    <p class="hint">Scegli lo sfondo e mandalo agli amici o mettilo nello stato.</p>
+    <canvas id="vcanvas" width="1080" height="1920" role="img"></canvas>
+    <div class="themes" role="group" aria-label="Sfondo" id="themes"></div>
+    <button class="primary" id="vshare">Condividi il versetto</button>
+  </section>
+  <div id="bpast"></div>
+</div>
+
+<div id="v-sub" hidden></div>
+</main>
+<nav class="tabs" id="tabs" aria-label="Sezioni">
+  <a href="#" id="tab-cal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
+  <a href="#bibbia" id="tab-bib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg>Bibbia<i id="todo" hidden></i></a>
+</nav>
+<script>
+// ID del foglio Google con gli eventi (colonne: Data, Ora, Titolo, Luogo, Descrizione)
+const SHEET_ID = '1JXcpCW2U73aMhMNcsQDmThzJdiNxC8HpxZiB74ex4-g';
+const SHEET_TAB = 'Eventi';
+const NOTICE_TAB = 'Avvisi'; // colonne: Avviso, Fino al
+const sheetURL = tab => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}&t=${Date.now()}`;
+
+// Coordinate delle chiese, dal sito congregazionecristianainitalia.org (Luoghi di culto).
+const LUOGHI = {
+  'Collecchio - Parma': '44.74897076986223,10.20357782308391',
+  'Pianezza': '45.12647677037867,7.56532923873845',
+  'Sesto San Giovanni': '45.54668421937442,9.24672518650720',
+  'San Giorgio Bigarello': '45.15985449413451,10.84031088116435',
+  'Roma': '41.91450525321822,12.54850234179088',
+  'Beinette': '44.36688951902434,7.63924553584652',
+  'Belvedere Marittimo': '39.62152597924198,15.86609692883582',
+  'Altedo': '44.68279664225722,11.49307066202970',
+  'Ragusa': '36.88807875460680,14.70033688318107',
+  'Lioni': '40.87673197142313,15.19402530262648',
+  'Dueville': '45.62715433889255,11.56762564728348',
+  'Teramo': '42.68455099161265,13.74557461719399',
+  'Spinetta Marengo': '44.88217341008270,8.68886902208955',
+  'Baronissi': '40.73522700000000,14.77392000000000',
+  'Lodi': '45.30180709166883,9.51526218346263',
+};
+// Nel foglio vanno bene anche "Chiesa" e "Collecchio".
+const mapsURL = place => {
+  const p = place.trim().toLowerCase();
+  const key = ['chiesa', 'collecchio', 'parma'].includes(p) ? 'Collecchio - Parma' : Object.keys(LUOGHI).find(k => k.toLowerCase() === p);
+  return key ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(LUOGHI[key])}` : '';
+};
+
+// Appuntamenti fissi: si ripetono da soli ogni mese, senza scriverli nel foglio.
+// giorno: 0 = domenica, 1 = lunedì ... 6 = sabato. settimane: quali occorrenze del mese (1 = la prima).
+const FISSI = [
+  { titolo: 'Riunione di Giovani e Bambini - Collecchio - Parma', ora: '10:30', luogo: 'Collecchio - Parma', giorno: 0, settimane: [1, 2, 3] },
+];
+
+// Calendario nazionale 2027: [luogo, giorno, mese, anno, ora].
+const NAZIONALI = [
+  { titolo: 'Riunione della Gioventù', tipo: 'gio', date: [
+    ['Pianezza', 17, 1, 2027, '10:00'],
+    ['Sesto San Giovanni', 7, 2, 2027, '10:00'],
+    ['San Giorgio Bigarello', 7, 3, 2027, '10:00'],
+    ['Roma', 4, 4, 2027, '10:00'],
+    ['Beinette', 18, 4, 2027, '10:00'],
+    ['Belvedere Marittimo', 2, 5, 2027, '10:30'],
+    ['Altedo', 30, 5, 2027, '10:00'],
+    ['Ragusa', 4, 7, 2027, '10:00'],
+    ['Lioni', 1, 8, 2027, '10:30'],
+    ['Dueville', 12, 9, 2027, '10:00'],
+    ['Teramo', 3, 10, 2027, '10:00'],
+    ['Collecchio - Parma', 31, 10, 2027, '10:00'],
+    ['Spinetta Marengo', 14, 11, 2027, '10:00'],
+    ['Baronissi', 26, 12, 2027, '10:00'],
+  ] },
+  { titolo: 'Prova d’Orchestra Regionale', tipo: 'orc', date: [
+    ['Sesto San Giovanni', 6, 2, 2027, '15:00'],
+    ['Dueville', 28, 2, 2027, '10:00'],
+    ['Collecchio - Parma', 28, 3, 2027, '10:00'],
+    ['San Giorgio Bigarello', 25, 4, 2027, '10:00'],
+    ['Belvedere Marittimo', 1, 5, 2027, '16:00'],
+    ['Altedo', 29, 5, 2027, '16:00'],
+    ['Teramo', 20, 6, 2027, '10:00'],
+    ['Ragusa', 3, 7, 2027, '15:30'],
+    ['Lodi', 11, 7, 2027, '10:00'],
+    ['Lioni', 31, 7, 2027, '16:00'],
+    ['Beinette', 29, 8, 2027, '10:00'],
+    ['Pianezza', 28, 11, 2027, '10:00'],
+  ] },
+];
+
+// Versetto del giorno: 100 versetti, uno al giorno. Testo: Bibbia Diodati (edizione 1885).
+const VERSETTI = [
+  ["Nel principio Iddio creò il cielo e la terra.", "Genesi 1:1"],
+  ["Il Signore combatterà per voi, e voi ve ne starete queti.", "Esodo 14:14"],
+  ["Il Signore ti benedica e ti guardi.", "Numeri 6:24"],
+  ["Ama dunque il Signore Iddio tuo con tutto il tuo cuore, con tutta l’anima tua, e con tutto il tuo maggior potere.", "Deuteronomio 6:5"],
+  ["Siate valenti, e fortificatevi; non temete, e non vi spaventate di loro; perciocché il Signore Iddio vostro è quel che cammina teco; egli non ti lascerà, e non ti abbandonerà.", "Deuteronomio 31:6"],
+  ["Non te l’ho io comandato? sii pur valente, e fortificati; e non isgomentarti, e non ispaventarti; perciocché il Signore Iddio tuo sarà teco dovunque tu andrai.", "Giosuè 1:9"],
+  ["Cercate il Signore, e la sua forza; ricercate del continuo la sua faccia.", "1 Cronache 16:11"],
+  ["Se il mio popolo, il quale è chiamato del mio Nome, si umilia, e mi fa orazione, e ricerca la mia faccia, e si converte dalle sue vie malvage; io l’esaudirò dal cielo, e gli perdonerò i suoi peccati, e risanerò il suo paese.", "2 Cronache 7:14"],
+  ["Tu mi mostrerai il sentier della vita; sazietà d’ogni gioia è col tuo volto; ogni diletto è nella tua destra in sempiterno.", "Salmo 16:11"],
+  ["I cieli raccontano la gloria di Dio; e la distesa annunzia l’opera delle sue mani.", "Salmo 19:1"],
+  ["Sieno grate nel tuo cospetto le parole della mia bocca, e la meditazione del cuor mio, o Signore, mia Rocca, e mio Redentore.", "Salmo 19:14"],
+  ["Il Signore è il mio pastore: nulla mi mancherà.", "Salmo 23:1"],
+  ["Avvegnaché io camminassi nella valle dell’ombra della morte, io non temerei male alcuno; perciocché tu sei meco; la tua bacchetta, e la tua verga mi consolano.", "Salmo 23:4"],
+  ["Il Signore è la mia luce e la mia salute; di chi temerò? Il Signore è la forza della mia vita; di chi avrò paura?", "Salmo 27:1"],
+  ["Gustate, e vedete quanto il Signore è buono; beato l’uomo che spera in lui.", "Salmo 34:8"],
+  ["E prendi il tuo diletto nel Signore, ed egli ti darà le domande del tuo cuore.", "Salmo 37:4"],
+  ["Rimetti la tua via nel Signore; e confidati in lui, ed egli farà ciò che bisogna.", "Salmo 37:5"],
+  ["Iddio è nostro ricetto, e forza, ed aiuto prontissimo nelle distrette.", "Salmo 46:1"],
+  ["Restate, e conoscete che io son Dio; io sarò esaltato fra le genti, io sarò esaltato nella terra.", "Salmo 46:10"],
+  ["O Dio, crea in me un cuor puro, e rinnovella dentro di me uno spirito diritto.", "Salmo 51:10"],
+  ["Chi dimora nel nascondimento dell’Altissimo, alberga all’ombra dell’Onnipotente.", "Salmo 91:1"],
+  ["Perciocché il Signore è buono; la sua benignità dura in eterno, e la sua verità per ogni età.", "Salmo 100:5"],
+  ["Benedici, anima mia, il Signore, e non dimenticare alcuno dei suoi beneficii.", "Salmo 103:2"],
+  ["Questo è il giorno che il Signore ha operato: Festeggiamo, e rallegriamoci in esso.", "Salmo 118:24"],
+  ["Come renderà il fanciullo la sua via pura? Prendendo guardia ad essa secondo la tua parola.", "Salmo 119:9"],
+  ["Io ho riposta la tua parola nel mio cuore; acciocché io non pecchi contro a te.", "Salmo 119:11"],
+  ["La tua parola è una lampana al mio piè, ed un lume al mio sentiero.", "Salmo 119:105"],
+  ["Il mio aiuto verrà dal Signore che ha fatto il cielo e la terra.", "Salmo 121:2"],
+  ["Ecco, quant’è buono, e quant’è piacevole, che fratelli dimorino insieme!", "Salmo 133:1"],
+  ["Io ti celebrerò; perciocché io sono stato maravigliosamente formato in maniere stupende; le tue opere son maravigliose, e l’anima mia lo sa molto bene.", "Salmo 139:14"],
+  ["Il Signore è presso di tutti quelli che l’invocano, di tutti quelli che l’invocano in verità.", "Salmo 145:18"],
+  ["Confidati nel Signore con tutto il tuo cuore; e non appoggiarti in su la tua prudenza.", "Proverbi 3:5"],
+  ["Riconoscilo in tutte le tue vie, ed egli addirizzerà i tuoi sentieri.", "Proverbi 3:6"],
+  ["Sopra ogni guardia, guarda il tuo cuore; perciocché da esso procede la vita.", "Proverbi 4:23"],
+  ["La risposta dolce acqueta il cruccio; ma la parola molesta fa montar l’ira.", "Proverbi 15:1"],
+  ["L’amico ama in ogni tempo, e il fratello nasce per l’afflizione.", "Proverbi 17:17"],
+  ["Il Nome del Signore è una forte torre; il giusto vi ricorrerà, e sarà in salvo in luogo elevato.", "Proverbi 18:10"],
+  ["Ogni cosa ha la sua stagione, ed ogni azione sotto il cielo ha il suo tempo.", "Ecclesiaste 3:1"],
+  ["Ricordati del tuo Creatore ai dì della tua giovanezza.", "Ecclesiaste 12:1"],
+  ["Rimetti nel Signore il tuo peso, ed egli ti sosterrà; egli non permetterà giammai che il giusto caggia.", "Salmo 55:22"],
+  ["Ma quelli che sperano nel Signore acquistano del continuo nuove forze; salgono con l’ale, come l’aquile; corrono, e non si affaticano; camminano, e non si stancano.", "Isaia 40:31"],
+  ["Non temere, perciocché io son teco; non ismarrirti, perciocché io sono il tuo Dio; io t’ho fortificato, anzi aiutato, anzi sostenuto con la destra della mia giustizia.", "Isaia 41:10"],
+  ["Cercate il Signore, mentre egli si trova; invocatelo, mentre egli è vicino.", "Isaia 55:6"],
+  ["Perciocché io so i pensieri che io penso intorno a voi, dice il Signore; che son pensieri di pace, e non a male, per darvi uscita e speranza.", "Geremia 29:11"],
+  ["Grida a me, ed io ti risponderò, e ti dichiarerò cose grandi, e riserbate, che tu non sai.", "Geremia 33:3"],
+  ["O uomo, egli ti ha dichiarato ciò ch’è buono; e che richiede il Signore da te, se non che tu faccia ciò che è diritto, e ami benignità, e cammini in umiltà col tuo Dio?", "Michea 6:8"],
+  ["Il Signore Iddio tuo, che è dentro di te, il Possente, ti salverà; egli gioirà di te di grande allegrezza: egli si acqueterà nel suo amore, egli festeggerà di te con grida di allegrezza.", "Sofonia 3:17"],
+  ["Beati i pacifici, perciocché saranno chiamati figliuoli di Dio.", "Matteo 5:9"],
+  ["Voi siete la luce del mondo; la città posta sopra un monte non può esser nascosta.", "Matteo 5:14"],
+  ["Così risplenda la vostra luce nel cospetto degli uomini, acciocché veggano le vostre buone opere, e glorifichino il Padre vostro che è ne’ cieli.", "Matteo 5:16"],
+  ["Anzi, cercate in prima il regno di Dio, e la sua giustizia; e tutte queste cose vi saranno sopraggiunte.", "Matteo 6:33"],
+  ["Chiedete, e vi sarà dato; cercate, e troverete; picchiate, e vi sarà aperto.", "Matteo 7:7"],
+  ["Venite a me, voi tutti che siete travagliati ed aggravati, ed io vi darò riposo.", "Matteo 11:28"],
+  ["Perciocché, dovunque due, o tre, son raunati nel nome mio, quivi son io nel mezzo di loro.", "Matteo 18:20"],
+  ["Ama il Signore Iddio tuo con tutto il tuo cuore, e con tutta l’anima tua, e con tutta la mente tua.", "Matteo 22:37"],
+  ["Ecco, io son con voi in ogni tempo, infino alla fin del mondo.", "Matteo 28:20"],
+  ["Se tu puoi credere, ogni cosa è possibile a chi crede.", "Marco 9:23"],
+  ["Poiché nulla è impossibile a Dio.", "Luca 1:37"],
+  ["Perciocché il Figliuol dell’uomo è venuto per cercare, e per salvare ciò ch’era perito.", "Luca 19:10"],
+  ["Nel principio la Parola era, e la Parola era appo Dio, e la Parola era Dio.", "Giovanni 1:1"],
+  ["Perciocché Iddio ha tanto amato il mondo, ch’egli ha dato il suo unigenito Figliuolo, acciocché chiunque crede in lui non perisca, ma abbia vita eterna.", "Giovanni 3:16"],
+  ["Io sono il pan della vita; chi viene a me non avrà fame, e chi crede in me non avrà giammai sete.", "Giovanni 6:35"],
+  ["Io son la luce del mondo; chi mi seguita non camminerà nelle tenebre, anzi avrà la luce della vita.", "Giovanni 8:12"],
+  ["Io sono il buon pastore; il buon pastore mette la sua vita per le pecore.", "Giovanni 10:11"],
+  ["Io son la risurrezione e la vita; chiunque crede in me, benché sia morto, viverà.", "Giovanni 11:25"],
+  ["Io vi do un nuovo comandamento: che voi vi amiate gli uni gli altri; acciocché, come io vi ho amati, voi ancora vi amiate gli uni gli altri.", "Giovanni 13:34"],
+  ["Io son la via, la verità, e la vita; niuno viene al Padre se non per me.", "Giovanni 14:6"],
+  ["Io vi lascio pace, io vi do la mia pace: io non ve la do, come il mondo la dà; il vostro cuore non sia turbato, e non si spaventi.", "Giovanni 14:27"],
+  ["Io son la vite, voi siete i tralci; chi dimora in me, ed io in lui, esso porta molto frutto, poiché fuor di me non potete far nulla.", "Giovanni 15:5"],
+  ["Niuno ha maggiore amor di questo: di metter la vita sua per i suoi amici.", "Giovanni 15:13"],
+  ["Io vi ho dette queste cose, acciocché abbiate pace in me; voi avrete tribolazione nel mondo; ma state di buon cuore, io ho vinto il mondo.", "Giovanni 16:33"],
+  ["Credi nel Signor Gesù Cristo, e sarai salvato tu, e la casa tua.", "Atti 16:31"],
+  ["Ma Iddio commenda l’amor suo verso noi, in ciò che mentre eravamo ancor peccatori, Cristo è morto per noi.", "Romani 5:8"],
+  ["Ora dunque non vi è alcuna condannazione per coloro che sono in Cristo Gesù, i quali non camminano secondo la carne, ma secondo lo Spirito.", "Romani 8:1"],
+  ["Or noi sappiamo che tutte le cose cooperano al bene, a coloro che amano Iddio; i quali son chiamati secondo il suo proponimento.", "Romani 8:28"],
+  ["Che diremo noi adunque a queste cose? Se Iddio è per noi, chi sarà contro a noi?", "Romani 8:31"],
+  ["E non vi conformiate a questo secolo, anzi siate trasformati per la rinnovazion della vostra mente; acciocché proviate qual sia la buona, accettevole, e perfetta volontà di Dio.", "Romani 12:2"],
+  ["Allegri nella speranza, pazienti nell’afflizione, perseveranti nell’orazione.", "Romani 12:12"],
+  ["Non esser vinto dal male, anzi vinci il male per il bene.", "Romani 12:21"],
+  ["Or queste tre cose durano al presente; fede, speranza, e carità; ma la maggiore di esse è la carità.", "1 Corinzi 13:13"],
+  ["Tutte le cose vostre facciansi con carità.", "1 Corinzi 16:14"],
+  ["Se adunque alcuno è in Cristo, egli è nuova creatura; le cose vecchie son passate; ecco, tutte le cose son fatte nuove.", "2 Corinzi 5:17"],
+  ["Ma il frutto dello Spirito è: carità, allegrezza, pace, lentezza all’ira, benignità, bontà, fedeltà, mansuetudine, continenza.", "Galati 5:22"],
+  ["Perciocché voi siete salvati per la grazia, mediante la fede, e ciò non è da voi, è il dono di Dio.", "Efesini 2:8"],
+  ["Ma siate gli uni inverso gli altri benigni, misericordiosi, perdonandovi gli uni gli altri, siccome ancora Iddio vi ha perdonati in Cristo.", "Efesini 4:32"],
+  ["Rallegratevi del continuo nel Signore; da capo dico, rallegratevi.", "Filippesi 4:4"],
+  ["Non siate con ansietà solleciti di cosa alcuna; ma sieno in ogni cosa le vostre richieste notificate a Dio, per l’orazione e per la preghiera, con ringraziamento.", "Filippesi 4:6"],
+  ["Io posso ogni cosa in Cristo, che mi fortifica.", "Filippesi 4:13"],
+  ["E qualunque cosa facciate, operate d’animo, facendolo come al Signore, e non agli uomini.", "Colossesi 3:23"],
+  ["Niuno sprezzi la tua giovanezza; ma sii esempio de’ fedeli, in parola, in conversazione, in carità, in ispirito, in fede, in castità.", "1 Timoteo 4:12"],
+  ["Poiché Iddio non ci ha dato spirito di timore; ma di forza, e d’amore, e di correzione.", "2 Timoteo 1:7"],
+  ["Tutta la scrittura è divinamente inspirata, ed utile ad insegnare, ad arguire, a correggere, ad ammaestrare in giustizia.", "2 Timoteo 3:16"],
+  ["Or la fede è una sussistenza delle cose che si sperano, ed una dimostrazione delle cose che non si veggono.", "Ebrei 11:1"],
+  ["Gesù Cristo è lo stesso ieri, ed oggi, e in eterno.", "Ebrei 13:8"],
+  ["Che se alcun di voi manca di sapienza, chieggala a Dio, che dona a tutti liberalmente, e non fa onta, e gli sarà donata.", "Giacomo 1:5"],
+  ["Gettando sopra lui tutta la vostra sollecitudine; perciocché egli ha cura di voi.", "1 Pietro 5:7"],
+  ["Se confessiamo i nostri peccati, egli è fedele e giusto, per rimetterci i peccati, e purgarci di ogni iniquità.", "1 Giovanni 1:9"],
+  ["Chi non ama non ha conosciuto Iddio; poiché Iddio è carità.", "1 Giovanni 4:8"],
+  ["Ecco, io sto alla porta, e picchio; se alcuno ode la mia voce, ed apre la porta, io entrerò a lui, e cenerò con lui, ed egli meco.", "Apocalisse 3:20"],
+  ["Ed asciugherà ogni lagrima dagli occhi loro, e la morte non sarà più; parimente non vi sarà più cordoglio né grido, né travaglio; perciocché le cose di prima sono passate.", "Apocalisse 21:4"],
+];
+
+// Compleanni: [nome, giorno, mese]. Solo giorno e mese, senza anno.
+const COMPLEANNI = [
+  ['Kevin', 6, 1],
+  ['Lorenzo', 19, 1],
+  ['Caleb', 19, 1],
+  ['Valentina', 20, 1],
+  ['Pietro T.', 25, 1],
+  ['Ana Laura', 29, 1],
+  ['Sophia', 1, 2],
+  ['Isabelli', 22, 2],
+  ['Felipe', 3, 3],
+  ['Carolina', 9, 3],
+  ['Sophia P.', 7, 4],
+  ['Arthur', 14, 4],
+  ['Leonardo Mattia', 17, 4],
+  ['Lucas L.', 30, 4],
+  ['Arthur', 2, 5],
+  ['Stella', 5, 5],
+  ['Lucas G.', 6, 5],
+  ['Davi', 14, 5],
+  ['Elia', 25, 5],
+  ['Wesley', 2, 6],
+  ['Rebecca', 12, 6],
+  ['Heloisa', 13, 6],
+  ['Melissa', 16, 6],
+  ['José Henrique', 17, 6],
+  ['Vitoria', 5, 7],
+  ['Anna', 10, 7],
+  ['Daniel', 12, 7],
+  ['Helena', 17, 7],
+  ['Tiago', 24, 7],
+  ['Pietro M.', 27, 7],
+  ['Isabella', 11, 8],
+  ['Alice', 17, 8],
+  ['Louise', 21, 8],
+  ['Emmanuel', 26, 8],
+  ['Lavinia', 27, 8],
+  ['Francesco', 27, 8],
+  ['Gabriel', 18, 9],
+  ['Giulia', 25, 9],
+  ['Pedro', 8, 10],
+  ['Theo', 10, 10],
+  ['Olivia', 19, 10],
+  ['Maria Julia', 30, 10],
+  ['Luiz Augusto', 5, 11],
+  ['Milena', 5, 12],
+  ['Isabelle', 12, 12],
+  ['João Paulo', 13, 12],
+  ['Paula', 14, 12],
+  ['Giovanni', 31, 12],
+];
+
+const MESI = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+const MESI_BREVI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const GIORNI = ['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+const GIORNI_BREVI = ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+const svg = (p, c = 'currentColor', s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON_CLOCK = svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
+const ICON_PIN = svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>');
+const ICON_CAKE = svg('<path d="M4 21h16v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M12 11V7"/><path d="M12 4.5c.8-.8.8-1.7 0-2.5-.8.8-.8 1.7 0 2.5z"/>', '#A16207', 16);
+const ICON_NAV = svg('<path d="M3 11l18-8-8 18-2-8-8-2z"/>');
+const ICON_BELL = svg('<path d="M3 11v3l11 4V6L3 10z"/><path d="M14 8a4 4 0 0 1 0 8M6 15v3a2 2 0 0 0 4 0v-1.5"/>', '#1E3A8A', 20);
+const ICON_EMPTY = svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>', '#94A3B8', 22);
+
+let events = [];
+let filter = null; // tipo scelto nella legenda: bl, g, r, o, y (null = tutti)
+let year, month, selDay = null;
+const today = new Date(); today.setHours(0,0,0,0);
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function parseCSV(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i+1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+function parseDate(s) {
+  s = (s || '').trim(); let m;
+  if ((m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/))) return new Date(+m[3], +m[2]-1, +m[1]);
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], +m[2]-1, +m[3]);
+  return null;
+}
+
+function fixedEvents(fromYear, toYear) {
+  const out = [];
+  for (let y = fromYear; y <= toYear; y++) for (let m = 0; m < 12; m++) FISSI.forEach(f => {
+    const offset = (f.giorno - new Date(y, m, 1).getDay() + 7) % 7;
+    f.settimane.forEach(n => {
+      const day = 1 + offset + (n - 1) * 7;
+      if (day <= new Date(y, m + 1, 0).getDate()) out.push({ date: new Date(y, m, day), time: f.ora, title: f.titolo, place: f.luogo, desc: '', fixed: true });
+    });
+  });
+  return out;
+}
+
+function toEvents(rows) {
+  const fromSheet = rows.slice(1).map(r => ({ date: parseDate(r[0]), time: (r[1]||'').trim(), title: (r[2]||'').trim(), place: (r[3]||'').trim(), desc: (r[4]||'').trim() }))
+    .filter(e => e.date && e.title);
+  const y = today.getFullYear();
+  const naz = NAZIONALI.flatMap(n => n.date.map(([luogo, g, m, a, ora]) => ({ date: new Date(a, m - 1, g), time: ora, title: `${n.titolo} - ${luogo}`, place: luogo, desc: '', tipo: n.tipo })));
+  const bdays = [];
+  for (let yy = y - 1; yy <= y + 2; yy++) COMPLEANNI.forEach(([nome, g, m]) => {
+    if (g <= new Date(yy, m, 0).getDate()) bdays.push({ date: new Date(yy, m - 1, g), time: '', title: nome, place: '', desc: '', bday: true });
+  });
+  return fromSheet.concat(fixedEvents(y - 1, y + 2), naz, bdays)
+    .sort((a, b) => a.date - b.date || (a.bday ? -1 : 0) || a.time.localeCompare(b.time));
+}
+
+// Colore del pallino: giallo compleanno, verde riunione di Parma, rosso gioventù, arancione orchestra, blu evento del foglio.
+const dotOf = e => e.bday ? 'y' : e.fixed ? 'g' : e.tipo === 'gio' ? 'r' : e.tipo === 'orc' ? 'o' : 'bl';
+
+// Gli eventi passati (prima di oggi) non vengono mostrati.
+function inMonth() { return events.filter(e => visible(e) && e.date >= today && e.date.getFullYear() === year && e.date.getMonth() === month); }
+const visible = e => !filter || dotOf(e) === filter;
+const isCurMonth = () => today.getFullYear() === year && today.getMonth() === month;
+
+function pickDefaultDay() {
+  const all = inMonth();
+  if (filter && all.length) { selDay = all[0].date.getDate(); return; }
+  if (isCurMonth()) { selDay = today.getDate(); return; }
+  const list = all.filter(e => !e.bday);
+  selDay = list.length ? list[0].date.getDate() : 1;
+}
+
+function daysUntil(d) { return Math.round((d - today) / 86400000); }
+function countText(d) { const n = daysUntil(d); return n === 0 ? 'Oggi' : n === 1 ? 'Domani' : `Tra ${n} giorni`; }
+const dateLong = d => `${GIORNI[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()].toLowerCase()}`;
+const badge = d => `<div class="badge"><b>${d.getDate()}</b><span>${MESI_BREVI[d.getMonth()]}</span></div>`;
+
+function renderNext() {
+  const nx = events.find(e => !e.bday && e.date >= today && (filter === 'y' || visible(e)));
+  const nb = events.find(e => e.bday && e.date >= today);
+  let html = '';
+  if (nx) html += `<button class="next" data-go="${+nx.date}">
+      ${badge(nx.date)}
+      <div><p class="lbl">Prossimo appuntamento<span class="count">${countText(nx.date)}</span></p><h2>${esc(nx.title)}</h2>
+      <p class="when">${dateLong(nx.date)}${nx.time ? ' · ' + esc(nx.time) : ''}</p></div>
+    </button>`;
+  if (nb) html += `<p class="nextb">${ICON_CAKE}<span>Prossimo compleanno: <strong>${esc(nb.title)}</strong> · ${daysUntil(nb.date) === 0 ? 'oggi!' : nb.date.getDate() + ' ' + MESI[nb.date.getMonth()].toLowerCase()}</span></p>`;
+  document.getElementById('next').innerHTML = html;
+}
+
+function render(dir) {
+  document.getElementById('title').innerHTML = `${MESI[month]} <small>${year}</small>`;
+  document.getElementById('todaybtn').hidden = isCurMonth();
+  const list = inMonth();
+  const byDay = {};
+  list.forEach(e => { (byDay[e.date.getDate()] ||= []).push(e); });
+
+  const first = (new Date(year, month, 1).getDay() + 6) % 7; // lunedì = 0
+  const days = new Date(year, month + 1, 0).getDate();
+  let html = '';
+  for (let i = 0; i < first; i++) html += '<div class="cell empty"></div>';
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(year, month, d);
+    const isToday = dt.getTime() === today.getTime(), isPast = dt < today;
+    const items = byDay[d] || [];
+    const kinds = new Set(items.map(dotOf)), hasEv = kinds.has('bl');
+    const shown = ['g', 'r', 'o', 'y'].filter(k => kinds.has(k));
+    const cls = 'cell' + (isPast ? ' past' : '') + (isToday ? ' today' : '') + (hasEv ? ' ev' : '') + (d === selDay ? ' sel' : '');
+    const dots = shown.length ? `<span class="dots" aria-hidden="true">${shown.map(k => `<i class="${k}"></i>`).join('')}</span>` : '';
+    const label = `${d} ${MESI[month].toLowerCase()}` + (isToday ? ', oggi' : '') + (items.length ? ': ' + esc(items.map(e => e.bday ? 'compleanno di ' + e.title : e.title).join(', ')) : '');
+    html += `<button class="${cls}" data-day="${d}" aria-label="${label}"${d === selDay ? ' aria-pressed="true"' : ''}>${d}${dots}</button>`;
+  }
+  const grid = document.getElementById('grid');
+  grid.innerHTML = html;
+  if (dir) { grid.classList.remove('anim', 'back'); void grid.offsetWidth; grid.classList.add('anim'); if (dir < 0) grid.classList.add('back'); }
+
+  const detail = document.getElementById('detail');
+  const items = byDay[selDay] || [];
+  if (items.length) {
+    detail.innerHTML = items.map((e, i) => e.bday ? `
+      <article class="card bday">
+        <div class="body"><p class="kind">${ICON_CAKE}${dateLong(e.date)}</p><h3>Compleanno di ${esc(e.title)}</h3></div>
+      </article>` : `
+      <article class="card${e.fixed ? ' fixed' : ''}">
+        <div class="body">
+          <p class="kind"><i class="kd ${dotOf(e)}"></i>${dateLong(e.date)}</p>
+          <h3>${esc(e.title)}</h3>
+          <div class="meta">${e.time ? `<span>${ICON_CLOCK}${esc(e.time)}</span>` : ''}${e.place ? `<span>${ICON_PIN}${esc(e.place)}</span>` : ''}</div>
+          ${e.desc ? `<p class="desc">${esc(e.desc)}</p>` : ''}
+          ${mapsURL(e.place) ? `<div class="acts"><a class="add go" href="${mapsURL(e.place)}" target="_blank" rel="noopener">${ICON_NAV}Portami lì</a></div>` : ''}
+        </div>
+      </article>`).join('');
+  } else {
+    const sd = new Date(year, month, selDay || 1);
+    detail.innerHTML = `<div class="none">${ICON_EMPTY}<div><b>${sd.getTime() === today.getTime() ? 'Oggi, ' + dateLong(sd).toLowerCase() : dateLong(sd)}</b>${filter ? 'Nessun appuntamento di questo tipo.' : 'Nessun evento per questo giorno.'}</div></div>`;
+  }
+
+  // Con un filtro attivo l'elenco mostra tutte le prossime date di quel tipo (12 mesi), non solo il mese.
+  const limit = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate() + 14);
+  const rows = filter ? events.filter(e => visible(e) && e.date >= today && e.date <= limit) : list;
+  const heading = filter ? 'Tutte le prossime date' : `Prossimi eventi di ${MESI[month].toLowerCase()}`;
+  document.getElementById('list').innerHTML = rows.length ? `<p class="sect">${heading}</p><div class="list">` +
+    rows.map(e => `<button class="row${e.date.getFullYear() === year && e.date.getMonth() === month && e.date.getDate() === selDay ? ' on' : ''}" ${filter ? `data-go="${+e.date}"` : `data-day="${e.date.getDate()}"`}>
+      <span class="d"><b>${e.date.getDate()}</b><small>${filter ? MESI_BREVI[e.date.getMonth()] : GIORNI_BREVI[e.date.getDay()]}</small></span>
+      <span class="t"><i class="${dotOf(e)}"></i><span>${e.bday ? 'Compleanno di ' : ''}${esc(e.title)}</span></span>
+      <span class="h">${esc(e.time)}</span></button>`).join('') + '</div>' : filter ? '<p class="sect">Nessuna data in programma</p>' : '';
+}
+
+function setFilter(f) {
+  filter = f && f !== filter ? f : null;
+  document.querySelectorAll('.legend [aria-pressed]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
+  document.getElementById('clear').hidden = !filter;
+  pickDefaultDay(); renderNext(); render();
+}
+
+function renderNotices(rows) {
+  const list = rows.slice(1).map(r => ({ text: (r[0] || '').trim(), until: parseDate(r[1]) })).filter(n => n.text && (!n.until || n.until >= today));
+  const link = t => esc(t).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, '')}</a>`);
+  document.getElementById('notices').innerHTML = list.map(n => `<div class="notice">${ICON_BELL}<p>${link(n.text)}</p></div>`).join('');
+}
+
+function go(delta) {
+  month += delta;
+  if (month < 0) { month = 11; year--; }
+  if (month > 11) { month = 0; year++; }
+  pickDefaultDay(); render(delta);
+}
+function goTo(d) {
+  const dir = Math.sign((d.getFullYear() - year) * 12 + d.getMonth() - month);
+  year = d.getFullYear(); month = d.getMonth(); selDay = d.getDate(); render(dir);
+  document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+document.getElementById('prev').onclick = () => go(-1);
+document.getElementById('nextm').onclick = () => go(1);
+document.getElementById('todaybtn').onclick = () => goTo(today);
+document.addEventListener('click', ev => {
+  const f = ev.target.closest('[data-f]');
+  if (f) { setFilter(f.dataset.f); return; }
+  const g = ev.target.closest('[data-go]');
+  if (g) { goTo(new Date(+g.dataset.go)); return; }
+  const b = ev.target.closest('[data-day]');
+  if (b) { selDay = +b.dataset.day; render(); }
+});
+
+// Scorri a destra/sinistra sul calendario per cambiare mese
+let tx = null, ty = null;
+const gridEl = document.getElementById('grid');
+gridEl.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+gridEl.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  tx = null;
+}, { passive: true });
+
+function start(rows, fromCache) {
+  events = toEvents(rows);
+  if (year === undefined) { year = today.getFullYear(); month = today.getMonth(); pickDefaultDay(); }
+  renderNext(); render();
+  const now = new Date();
+  document.getElementById('foot').textContent = fromCache ? 'Senza connessione: eventi salvati sul telefono.' : `Aggiornato alle ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+}
+
+// Un versetto diverso ogni giorno, uguale per tutti; dopo 100 giorni si ricomincia.
+const dayNum = Math.round(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
+const [vText, vRef] = VERSETTI[(dayNum * 37) % VERSETTI.length];
+document.getElementById('vtext').textContent = `“${vText}”`;
+document.getElementById('vtext').classList.toggle('long', vText.length > 130);
+document.getElementById('vref').textContent = vRef;
+
+/* ---------- Sezione Bibbia: lettura, quiz e versetto ---------- */
+const $ = id => document.getElementById(id);
+const WEEK0 = Math.round(Date.UTC(2026, 11, 21) / 86400000); // lunedì della prima settimana
+const curWeek = Math.max(0, Math.floor((dayNum - WEEK0) / 7));
+const APP_URL = location.href.split('#')[0];
+let store = {};
+try { store = JSON.parse(localStorage.getItem('gp-bibbia') || '{}') || {}; } catch (e) {}
+const got = w => store[w] || {};
+function save(w, data) { store[w] = { ...got(w), ...data }; try { localStorage.setItem('gp-bibbia', JSON.stringify(store)); } catch (e) {} markTodo(); }
+function markTodo() { $('todo').hidden = !!got(curWeek).l && got(curWeek).q !== undefined; }
+const chapter = w => window.BIBBIA[w % window.BIBBIA.length];
+function weekRange(w) {
+  const d = n => new Date((WEEK0 + w * 7 + n) * 86400000), a = d(0), b = d(6);
+  const m = x => MESI[x.getUTCMonth()].toLowerCase();
+  return (m(a) === m(b) ? a.getUTCDate() : `${a.getUTCDate()} ${m(a)}`) + `–${b.getUTCDate()} ${m(b)}`;
+}
+const TICK = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'currentColor', 18);
+const checkBtn = (w, label) => `<button class="check" data-read="${w}" aria-pressed="${!!got(w).l}"><span>${TICK}</span>${label}</button>`;
+
+let loading = null;
+const loadBible = () => loading ||= new Promise((ok, no) => {
+  const t = document.createElement('script'); t.src = 'bibbia.js?v=2'; t.onload = ok;
+  t.onerror = () => { loading = null; no(); }; document.head.appendChild(t);
+});
+
+// Il mio punteggio: calcolato dai dati salvati su questo telefono.
+function myStats() {
+  const done = Object.keys(store).map(Number).filter(w => w <= curWeek && got(w).q !== undefined).sort((a, b) => a - b);
+  let streak = 0;
+  for (let w = got(curWeek).q !== undefined ? curWeek : curWeek - 1; w >= 0 && got(w).q !== undefined; w--) streak++;
+  return { done, streak, ok: done.reduce((n, w) => n + got(w).q, 0), tot: done.length * 5, full: done.filter(w => got(w).q === 5).length, read: Object.keys(store).filter(w => got(w).l).length };
+}
+function statsCard() {
+  const s = myStats();
+  if (!s.done.length) return '<section class="bcard2"><h2>Il mio punteggio</h2><p class="hint" style="margin-bottom:0">Fai il primo quiz e qui troverai i tuoi risultati.</p></section>';
+  const last = []; for (let w = Math.max(0, curWeek - 7); w <= curWeek; w++) last.push(w);
+  const one = (n, a, b) => n === 1 ? a : b;
+  return `<section class="bcard2"><h2>Il mio punteggio</h2>
+    <p class="pts"><b>${s.ok}</b> ${one(s.ok, 'punto', 'punti')} su ${s.tot}</p>
+    ${last.length > 1 ? `<div class="bars" role="img" aria-label="Risultati delle ultime ${last.length} settimane: ${last.map(w => got(w).q === undefined ? 'non fatto' : got(w).q + ' su 5').join(', ')}">${last.map(w => `<div><span>${got(w).q ?? '–'}</span><i style="height:${got(w).q === undefined ? 4 : 8 + got(w).q * 11}px"${got(w).q === undefined ? ' class="off"' : ''}></i><small>${(d => d.getUTCDate() + '/' + (d.getUTCMonth() + 1))(new Date((WEEK0 + w * 7) * 86400000))}</small></div>`).join('')}</div>` : ''}
+    <dl class="nums">
+      <div><dt>${one(s.done.length, 'Quiz fatto', 'Quiz fatti')}</dt><dd>${s.done.length}</dd></div>
+      <div><dt>${one(s.full, 'Quiz perfetto', 'Quiz perfetti')}</dt><dd>${s.full}</dd></div>
+      <div><dt>${one(s.streak, 'Settimana di fila', 'Settimane di fila')}</dt><dd>${s.streak}</dd></div>
+      <div><dt>${one(s.read, 'Capitolo letto', 'Capitoli letti')}</dt><dd>${s.read}</dd></div>
+    </dl></section>`;
+}
+
+function renderBible() {
+  const w = curWeek, c = chapter(w), g = got(w), n = c.q.length;
+  $('bweek').textContent = `Settimana ${weekRange(w)}`;
+  $('bref').textContent = c.r; $('btheme').textContent = c.t;
+  $('bcards').innerHTML = `
+    <section class="bcard2">${g.l ? '<span class="score">Letto</span>' : ''}<h2>Lettura della settimana</h2>
+      <p class="hint">${c.r}, ${c.v.length} versetti. Circa ${Math.max(1, Math.round(c.v.join(' ').split(' ').length / 170))} min.</p>
+      <a class="primary" href="#leggi-${w}">${g.l ? 'Rileggi il capitolo' : 'Leggi il capitolo'}</a></section>
+    <section class="bcard2">${g.q !== undefined ? `<span class="score">${g.q} su ${n}</span>` : ''}<h2>Quiz della settimana</h2>
+      <p class="hint">${g.q !== undefined ? 'Fatto! Il prossimo quiz arriva lunedì.' : g.a ? `Sei alla domanda ${g.a.length + 1} di ${n}.` : `${n} domande su ${c.r}. Si può fare una volta sola: leggi bene il capitolo prima di iniziare.`}</p>
+      <a class="${g.q === undefined ? 'primary' : 'second'}" href="#quiz-${w}">${g.q !== undefined ? 'Rivedi le risposte' : g.a ? 'Continua il quiz' : 'Inizia il quiz'}</a></section>
+    ${statsCard()}
+    <p class="nextw">La settimana prossima: <b>${chapter(w + 1).r}</b>, «${chapter(w + 1).t}»</p>`;
+  let past = '';
+  for (let i = w - 1; i >= Math.max(0, w - 51); i--) {
+    const p = chapter(i), s = got(i);
+    past += `<a class="row" style="text-decoration:none;color:inherit" href="#leggi-${i}"><span class="t"><span><b>${p.r}</b><br><small style="color:var(--muted);font-size:13px">${p.t}</small></span></span>
+      <span class="h">${s.l ? 'Letto' : 'Da leggere'}${s.q !== undefined ? ` · ${s.q}/${p.q.length}` : ''}</span></a>`;
+  }
+  $('bpast').innerHTML = past ? `<h2 class="sect">Settimane precedenti</h2><div class="list">${past}</div>` : '';
+}
+
+const backBar = (title, right = '') => `<div class="bar"><button data-back aria-label="Torna indietro">${svg('<path d="M15 18l-6-6 6-6"/>', 'currentColor', 24)}</button><h1 tabindex="-1">${title}</h1><small>${right}</small></div>`;
+
+function renderReader(w) {
+  const c = chapter(w);
+  $('v-sub').innerHTML = backBar(c.r) + `<article class="text"><p class="th">${c.t}</p>${c.v.map((t, i) => `<p><sup>${i + 1}</sup>${esc(t)}</p>`).join('')}</article>
+    <div class="bcard2">${checkBtn(w, 'Ho letto il capitolo')}<div style="height:10px"></div><a class="primary" href="#quiz-${w}">Vai al quiz</a></div>
+    <p class="src">Bibbia Diodati (edizione 1885)</p>`;
+}
+
+/* Quiz */
+let quiz = null;
+// Ordine delle risposte mescolato ma sempre uguale per tutti.
+function mixed(w, i) {
+  let h = 2166136261 ^ (w * 7919 + i * 104729);
+  const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  const o = [0, 1, 2, 3]; for (let k = 3; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [o[k], o[j]] = [o[j], o[k]]; }
+  return o;
+}
+// Ogni risposta si salva subito: chi esce riprende da dove era, ma non può ricominciare.
+function startQuiz(w) { const a = [...(got(w).a || [])]; quiz = { w, i: got(w).q !== undefined ? 5 : a.length, a }; renderQuiz(); }
+function renderQuiz() {
+  const { w, i, a } = quiz, c = chapter(w), n = c.q.length;
+  if (i >= n) return renderResult();
+  const [vn, q, opts] = c.q[i], done = a[i] !== undefined, right = a[i] === 0;
+  $('v-sub').innerHTML = backBar(`Quiz su ${c.r}`, `${i + 1} di ${n}`) + `
+    <div class="steps" aria-hidden="true">${c.q.map((_, k) => `<i class="${a[k] === undefined ? (k === i ? 'now' : '') : a[k] === 0 ? 'ok' : 'no'}"></i>`).join('')}</div>
+    <h2 class="quest" tabindex="-1">${esc(q)}</h2>
+    ${mixed(w, i).map(k => `<button class="opt${done && k === 0 ? ' ok' : done && k === a[i] ? ' no' : ''}" data-opt="${k}"${done ? ' disabled' : ''}><span>${esc(opts[k])}</span>${done && k === 0 ? TICK : ''}</button>`).join('')}
+    ${done ? `<div class="why" role="status"><b style="color:${right ? '#166534' : '#B91C1C'}">${right ? 'Giusto!' : 'Non è questa.'}</b>${esc(c.v[vn - 1])}<cite>${c.r}:${vn}</cite></div>
+      <button class="primary" id="qnext">${i + 1 < n ? 'Prossima domanda' : 'Vedi il risultato'}</button>` : ''}`;
+}
+function renderResult() {
+  const { w, a } = quiz, c = chapter(w), n = c.q.length, ok = got(w).q;
+  const msg = ok === n ? ['Perfetto!', 'Hai risposto bene a tutte le domande.'] : ok >= n - 1 ? ['Molto bene!', 'Ne è mancata solo una.'] : ok >= n / 2 ? ['Bene!', 'Rileggi il capitolo: troverai le risposte che ti mancano.'] : ['Quiz finito', `Rileggi ${c.r} con calma: la prossima settimana andrà meglio.`];
+  $('v-sub').innerHTML = backBar(`Quiz su ${c.r}`) + `
+    <div class="result"><div class="big">${ok}/${n}</div><h2 tabindex="-1">${msg[0]}</h2><p>${msg[1]}</p></div>
+    <button class="primary" id="qshare">Condividi nel gruppo</button>
+    <a class="second" href="#leggi-${w}">Rileggi ${c.r}</a>
+    <div class="rev">${c.q.map(([vn, q, o], k) => `<div><b>${esc(q)}</b>${a[k] > 0 ? `<s>${esc(o[a[k]])}</s>` : ''}<em>${esc(o[0])}</em></div>`).join('')}</div>`;
+}
+async function shareText(text) {
+  if (navigator.share) { try { await navigator.share({ text }); } catch (e) {} return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+}
+function shareQuiz() {
+  const { w, a } = quiz, c = chapter(w), ok = got(w).q;
+  shareText(`Quiz biblico: ${c.r}\nHo risposto bene a ${ok} domande su ${c.q.length}\n${a.map(x => x === 0 ? '🟩' : '🟥').join('')}\n\nProva anche tu:\n${APP_URL}#quiz-${w}`);
+}
+
+/* Versetto da condividere: immagine 1080x1920 disegnata sul momento */
+const THEMES = [
+  { n: 'Notte', sky: ['#0F1E4D', '#3B4E9C'], sun: '#F5EFD6', hills: ['#2C3C80', '#1D2B63', '#111B45'], ink: '#FFFFFF', stars: true, sx: 830, sy: 1270, sr: 74 },
+  { n: 'Alba', sky: ['#FFE9CF', '#F9A87C'], sun: '#FFF6E5', hills: ['#DB7462', '#A84B5C', '#6B2F4E'], ink: '#4A1D33', sx: 540, sy: 1400, sr: 150 },
+  { n: 'Prato', sky: ['#D8EEFF', '#F3FAEF'], sun: '#FFD75E', hills: ['#8CC67E', '#4F9D5D', '#27683F'], ink: '#12382A', sx: 250, sy: 1290, sr: 88 },
+  { n: 'Mare', sky: ['#0A5F7A', '#4FA9AF'], sun: '#FFF3C9', hills: ['#2BA0AB', '#137A8C', '#0B4F63'], ink: '#FFFFFF', sea: true, sx: 800, sy: 1340, sr: 100 },
+];
+let theme = 0, blob = null;
+async function drawVerse() {
+  const cv = $('vcanvas'), x = cv.getContext('2d'), t = THEMES[theme], W = 1080, H = 1920;
+  blob = null;
+  try { await Promise.all([document.fonts.load('700 60px "DM Sans"'), document.fonts.load('600 40px "DM Sans"')]); } catch (e) {}
+  if (t !== THEMES[theme]) return;
+  const sky = x.createLinearGradient(0, 0, 0, 1500); sky.addColorStop(0, t.sky[0]); sky.addColorStop(1, t.sky[1]);
+  x.fillStyle = sky; x.fillRect(0, 0, W, H);
+  if (t.stars) {
+    let h = 20270103; const rnd = () => (h = (h * 48271) % 2147483647) / 2147483647;
+    for (let i = 0; i < 150; i++) {
+      const px = rnd() * W, py = rnd() * 1380, pr = 1.5 + rnd() * rnd() * 5; x.globalAlpha = .35 + rnd() * .65;
+      if (py > 215 && py < 1190 && px > 85 && px < 995) continue; // niente stelle dietro il testo
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(px, py, pr, 0, 7); x.fill();
+    }
+  }
+  x.globalAlpha = .22; x.fillStyle = t.sun; x.beginPath(); x.arc(t.sx, t.sy, t.sr * 1.55, 0, 7); x.fill();
+  x.globalAlpha = 1; x.beginPath(); x.arc(t.sx, t.sy, t.sr, 0, 7); x.fill();
+  t.hills.forEach((c, i) => {
+    const y = 1420 + i * 140; x.fillStyle = c; x.beginPath(); x.moveTo(0, H); x.lineTo(0, y);
+    for (let px = 0; px <= W; px += 12) x.lineTo(px, t.sea ? y + Math.sin(px / 62 + i * 1.9) * 13 : y + Math.sin(px / (250 - i * 40) + i * 2.2 + .6) * (72 - i * 14));
+    x.lineTo(W, H); x.fill();
+  });
+  // testo: la dimensione si adatta alla lunghezza
+  const wrap = w => full.split(' ').reduce((a, p) => { const l = a[a.length - 1], n = l ? l + ' ' + p : p; if (l && x.measureText(n).width > w) a.push(p); else a[a.length - 1] = n; return a; }, ['']);
+  const full = `“${vText}”`, maxW = 880, maxH = 830; let size = 88, lines;
+  for (; size > 40; size -= 2) {
+    x.font = `700 ${size}px "DM Sans", sans-serif`; lines = wrap(maxW);
+    if (lines.length * size * 1.3 <= maxH && lines.every(l => x.measureText(l).width <= maxW)) break;
+  }
+  // stringe il blocco finché le righe restano le stesse: righe pari, nessuna parola da sola
+  for (let w = maxW - 20; w > 400; w -= 20) { const l = wrap(w); if (l.length > lines.length || l.some(q => x.measureText(q).width > w)) break; lines = l; }
+  const lh = size * 1.3; let y = 250 + (maxH - lines.length * lh) / 2 + size;
+  x.fillStyle = t.ink; x.textAlign = 'center';
+  lines.forEach(l => { x.fillText(l, W / 2, y); y += lh; });
+  x.font = '700 46px "DM Sans", sans-serif'; x.fillText(vRef, W / 2, y + 34);
+  x.fillStyle = '#fff'; x.globalAlpha = .9; x.font = '600 34px "DM Sans", sans-serif'; x.fillText('Gioventù Parma', W / 2, 1810); x.globalAlpha = 1;
+  cv.setAttribute('aria-label', `${vText} ${vRef}`);
+  cv.toBlob(b => { if (t === THEMES[theme]) blob = b; }, 'image/png'); // pronta prima del tocco: iPhone lo richiede
+}
+$('themes').innerHTML = THEMES.map((t, i) => `<button data-theme="${i}" aria-label="${t.n}" aria-pressed="${i === 0}" style="background:linear-gradient(${t.sky[0]} 45%, ${t.hills[1]} 45%)"></button>`).join('');
+$('vshare').onclick = async () => {
+  if (!blob) return;
+  const file = new File([blob], 'versetto.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (e) {} return; }
+  const a = document.createElement('a'); a.href = window.URL.createObjectURL(blob); a.download = 'versetto.png'; a.click();
+  setTimeout(() => window.URL.revokeObjectURL(a.href), 5000);
+};
+
+/* Navigazione: #bibbia, #leggi-N, #quiz-N (il tasto Indietro del telefono funziona) */
+let inside = false, calY = 0, lastView = 'cal';
+async function route() {
+  const m = location.hash.match(/^#(bibbia|leggi|quiz)(?:-(\d+))?$/);
+  let view = m ? m[1] : 'cal';
+  const w = m && m[2] !== undefined ? +m[2] : curWeek;
+  if ((view === 'leggi' || view === 'quiz') && w > curWeek) { location.replace('#bibbia'); return; }
+  if (lastView === 'cal' && view !== 'cal') calY = scrollY;
+  const sub = view === 'leggi' || view === 'quiz';
+  $('v-cal').hidden = view !== 'cal'; $('v-bib').hidden = view !== 'bibbia'; $('v-sub').hidden = !sub; $('tabs').hidden = sub;
+  $('tab-cal').toggleAttribute('aria-current', view === 'cal'); $('tab-bib').toggleAttribute('aria-current', view === 'bibbia');
+  lastView = view;
+  if (view === 'cal') { scrollTo(0, calY); return; }
+  const here = location.hash;
+  try { await loadBible(); } catch (e) {
+    if (location.hash !== here) return;
+    const err = '<div class="none"><div><b>Non riesco a caricare questa sezione.</b>Controlla la connessione e riprova.</div></div>';
+    if (sub) $('v-sub').innerHTML = backBar('Bibbia') + err; else $('bcards').innerHTML = `<div class="bcard2">${err}</div>`;
+    return;
+  }
+  if (location.hash !== here) return;
+  if (view === 'bibbia') { renderBible(); drawVerse(); } else if (view === 'leggi') renderReader(w); else startQuiz(w);
+  scrollTo(0, 0);
+  const h = sub ? $('v-sub').querySelector('h1') : $('bref'); if (h) h.focus({ preventScroll: true });
+}
+addEventListener('hashchange', () => { inside = true; route(); });
+document.addEventListener('click', ev => {
+  const t = q => ev.target.closest(q); let b;
+  if (t('[data-back]')) { if (inside) history.back(); else location.replace('#bibbia'); }
+  else if ((b = t('[data-read]'))) { const w = +b.dataset.read; save(w, { l: !got(w).l }); b.setAttribute('aria-pressed', String(got(w).l)); }
+  else if ((b = t('[data-theme]'))) { theme = +b.dataset.theme; document.querySelectorAll('[data-theme]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawVerse(); }
+  else if ((b = t('[data-opt]')) && quiz.a[quiz.i] === undefined) { quiz.a[quiz.i] = +b.dataset.opt; const all = quiz.a.length === chapter(quiz.w).q.length; save(quiz.w, { a: quiz.a, ...(all && { q: quiz.a.filter(x => x === 0).length }) }); renderQuiz(); const n = $('qnext'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  else if (t('#qnext')) { quiz.i++; renderQuiz(); scrollTo(0, 0); const q = $('v-sub').querySelector('h2'); if (q) q.focus({ preventScroll: true }); }
+  else if (t('#qshare')) shareQuiz();
+});
+markTodo();
+route();
+// Se l'app resta aperta fino al giorno dopo, si aggiorna da sola.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && new Date().toDateString() !== today.toDateString()) location.reload(); });
+
+let cached = null;
+try { cached = JSON.parse(localStorage.getItem('gp-eventi') || 'null'); } catch (e) {}
+if (cached) start(cached, true);
+
+try { const n = JSON.parse(localStorage.getItem('gp-avvisi') || 'null'); if (n) renderNotices(n); } catch (e) {}
+fetch(sheetURL(NOTICE_TAB))
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => {
+    const rows = parseCSV(t);
+    if (!rows.length || !/^avviso/i.test(rows[0][0] || '')) return; // scheda mancante: Google restituisce un'altra scheda
+    renderNotices(rows);
+    try { localStorage.setItem('gp-avvisi', JSON.stringify(rows)); } catch (e) {}
+  }).catch(() => {});
+
+fetch(sheetURL(SHEET_TAB))
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => { const rows = parseCSV(t); try { localStorage.setItem('gp-eventi', JSON.stringify(rows)); } catch (e) {} start(rows, false); })
+  .catch(() => { if (!cached) { document.getElementById('foot').textContent = 'Non riesco a caricare gli eventi. Riprova più tardi.'; start([[]], false); document.getElementById('foot').textContent = 'Non riesco a caricare gli eventi. Riprova più tardi.'; } });
+</script>
+</body>
+</html>
