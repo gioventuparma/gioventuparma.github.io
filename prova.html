@@ -276,6 +276,24 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   .fin summary svg { flex-shrink:0; color:var(--accent); transition:transform .2s ease; } .fin[open] summary svg { transform:rotate(180deg); }
   .fin summary:focus-visible { outline:3px solid #7C9BEF; outline-offset:2px; }
   .fin > div { padding:0 16px 18px; }
+  /* Sfide */
+  .sfcard { display:flex; align-items:center; gap:14px; margin:0 0 12px; padding:16px; border-radius:22px; background:#FACC15; color:#2B2300; text-decoration:none; box-shadow:var(--shadow); }
+  .sfcard i { width:48px; height:48px; border-radius:50%; background:#fff; color:#1E3A8A; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .sfcard > span { flex:1; min-width:0; } .sfcard b { display:block; font-size:20px; } .sfcard small { display:block; font-size:14px; font-weight:500; line-height:1.3; }
+  .sfcard em { font-style:normal; font-size:28px; font-weight:800; line-height:1; text-align:center; } .sfcard em small { font-size:12px; font-weight:600; margin-top:2px; }
+  [data-colore="rosa"] .sfcard { background:#EDBFCD; color:#3B1F2B; } [data-colore="rosa"] .sfcard i { color:#96506A; }
+  .sftop { margin-top:8px; } .sftop .big1 { margin:0 0 10px; } .sftop > p:last-child { margin:0; font-size:15px; }
+  .gobtn { display:flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px; background:var(--accent); color:#fff; font-size:15px; font-weight:700; text-decoration:none; }
+  a.grow { color:inherit; text-decoration:none; } .delta { font-size:20px; font-weight:800; color:var(--muted); } .delta.v { color:#166534; } .delta.p { color:#B91C1C; }
+  .nuova { margin-left:8px; padding:2px 8px; border-radius:99px; background:#DC2626; color:#fff; font-size:12px; font-style:normal; font-weight:700; }
+  #sfform label { display:block; margin:8px 0; font-size:15px; font-weight:600; } #sfform select { width:100%; height:50px; border:1.5px solid #8C9AB8; border-radius:14px; padding:0 14px; font:600 16px 'DM Sans',system-ui,sans-serif; color:var(--ink); background:#fff; } #sfform .primary { margin-top:10px; }
+  .regole { margin:0; padding-left:20px; font-size:15px; line-height:1.5; } .regole li + li { margin-top:6px; }
+  .result h2.vs { margin:4px 0 8px; font-size:34px; font-weight:800; line-height:1.15; }
+  .duello { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0; } .duello span { padding:14px 8px; border-radius:18px; background:#fff; box-shadow:var(--shadow); font-weight:600; } .duello b { display:block; font-size:48px; font-weight:800; line-height:1; } .duello .su { background:var(--accent); color:#fff; }
+  .tempo { display:flex; align-items:center; gap:12px; margin:6px 0 22px; } .tempo > div { flex:1; height:12px; border-radius:12px; background:var(--soft); overflow:hidden; } .tempo i { display:block; height:100%; border-radius:12px; background:var(--accent-2); } .tempo b { width:34px; font-size:24px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
+  .tempo.poco i { background:#DC2626; } .tempo.poco b { color:#B91C1C; }
+  #v-sub .rank { margin-top:12px; }
+  .rev small { display:block; margin-top:2px; font-size:13px; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -1057,7 +1075,8 @@ let store = {};
 try { store = JSON.parse(localStorage.getItem('gp-bibbia') || '{}') || {}; } catch (e) {}
 const got = w => store[w] || {};
 function save(w, data) { store[w] = { ...got(w), ...data }; try { localStorage.setItem('gp-bibbia', JSON.stringify(store)); } catch (e) {} markTodo(); }
-function markTodo() { $('todo').hidden = !!got(curWeek).l && got(curWeek).q !== undefined; }
+let tok = '', io = null;
+function markTodo() { $('todo').hidden = !!got(curWeek).l && got(curWeek).q !== undefined && !(io && io.sfide); }
 
 /* ---------- Account: codice del gruppo, nome e PIN ---------- */
 // Questa chiave è pubblica per natura: da sola non apre nessuna tabella.
@@ -1069,10 +1088,9 @@ async function rpc(fn, body) {
 }
 const NORETE = 'Non riesco a collegarmi. Controlla la connessione e riprova.';
 const put = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
-let tok = '', io = null;
 try { tok = localStorage.getItem('gp-gettone') || ''; io = tok ? JSON.parse(localStorage.getItem('gp-io') || 'null') : null; } catch (e) {}
 const visita = parte => { rpc('gp_visita', { parte }).catch(() => {}); };
-function dimentica() { tok = ''; io = null; store = {}; put('gp-gettone', null); put('gp-io', null); put('gp-bibbia', null); markTodo(); }
+function dimentica() { tok = ''; io = null; sfide = null; store = {}; put('gp-gettone', null); put('gp-io', null); put('gp-bibbia', null); markTodo(); }
 // Prende i dati online e li mette sul telefono. Restituisce false se l'accesso non vale più.
 async function sync() {
   if (!tok) return false;
@@ -1139,9 +1157,10 @@ function renderCard() {
       <div><dt>${one(s.read, 'Capitolo letto', 'Capitoli letti')}</dt><dd>${s.read}</dd></div></dl>` : '');
 }
 const pinHint = x => !x ? 'Poi scrivi il tuo PIN di 4 numeri.' : x.nuovo ? 'È la prima volta: inventa un PIN di 4 numeri e ricordalo.' : 'Scrivi il tuo PIN di 4 numeri.';
+const nSfide = () => io ? io.sfide || 0 : 0;
 function renderRank() {
   const c = io && io.stato === 'confermato' ? io.classifica : null;
-  $('brank').innerHTML = !tok || !c ? '' : `<section class="bcard2 rank"><h2>Classifica</h2>${c.length ? `<ol>${c.map((x, i) => `<li class="${x.io ? 'io' : ''}${i === 5 ? ' gap' : ''}"><b>${x.posto}</b><span>${esc(x.nome)}</span><em>${x.punti} ${x.punti === 1 ? 'punto' : 'punti'}</em></li>`).join('')}</ol>` : '<p class="hint">Nessuno ha ancora punti. Comincia tu!</p>'}</section>`;
+  $('brank').innerHTML = !tok || !c ? '' : `<a class="sfcard" href="#sfide"><i>${svg('<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/>', 'currentColor', 26)}</i><span><b>Sfide</b><small>${nSfide() ? (nSfide() === 1 ? 'C’è una novità per te' : `Ci sono ${nSfide()} novità per te`) : 'Sfida un amico su 5 domande'}</small></span><em>${io.punti_sfida ?? 50}<small>punti</small></em></a><section class="bcard2 rank"><h2>Classifica dei quiz</h2>${c.length ? `<ol>${c.map((x, i) => `<li class="${x.io ? 'io' : ''}${i === 5 ? ' gap' : ''}"><b>${x.posto}</b><span>${esc(x.nome)}</span><em>${x.punti} ${x.punti === 1 ? 'punto' : 'punti'}</em></li>`).join('')}</ol>` : '<p class="hint">Nessuno ha ancora punti. Comincia tu!</p>'}</section>`;
 }
 
 function renderBible() {
@@ -1223,6 +1242,88 @@ function renderResult() {
     <div class="rev">${d.map(q => `<div><b>${esc(q.testo)}</b>${q.scelta === q.giusta ? '' : q.scelta >= 0 ? `<s>${esc(q.opzioni[q.scelta])}</s>` : '<s style="text-decoration:none">Sbagliata.</s>'}<em>${esc(q.opzioni[q.giusta])}</em></div>`).join('')}</div>`;
 }
 
+/* ---------- Sfide: 5 domande uguali per due, 20 secondi l'una ---------- */
+let sfide = null, sfErr = '', gara = null;
+const fermaGara = () => { if (gara) { clearInterval(gara.t); gara = null; } };
+const BAR_SF = () => backBar('Sfide');
+const oreT = n => n <= 1 ? 'meno di un’ora' : `${n} ore`;
+async function startSfide() {
+  const here = location.hash;
+  if (!tok) { $('v-sub').innerHTML = BAR_SF() + avviso('Entra per sfidare gli amici', 'Serve il codice del gruppo e il tuo PIN.', '<a class="primary" href="#bibbia">Entra con il tuo nome</a>'); return; }
+  if (!sfide) $('v-sub').innerHTML = BAR_SF() + '<p class="hint" role="status">Carico le sfide…</p>';
+  let x; try { x = await rpc('gp_sfide', { gettone: tok }); } catch (e) { x = { errore: NORETE }; }
+  if (location.hash !== here) return;
+  if (x.fuori || x.errore) { sfide = null; $('v-sub').innerHTML = BAR_SF() + avviso(x.fuori ? 'Aspetti la conferma' : 'Le sfide non si aprono', x.fuori ? 'Appena Eduardo ti conferma, puoi sfidare gli altri.' : x.errore, '<button class="primary" data-riprova>Riprova</button>'); return; }
+  sfide = x; renderSfide();
+}
+const segno = x => x.stato === 'rifiutata' ? ['Non ha accettato', '0', ''] : x.stato === 'scaduta' ? ['Tempo scaduto', '0', ''] : x.mie > x.sue ? ['Hai vinto', '+5', 'v'] : x.mie < x.sue ? ['Hai perso', x.tolti ? `−${x.tolti}` : '0', 'p'] : ['Pareggio', '0', ''];
+function renderSfide() {
+  const g = sfide, liberi = g.avversari.filter(a => !a.gia);
+  const riga = (id, nome, sotto, bottoni) => `<div class="grow"><span>${esc(nome)}<small>${sotto}</small></span>${bottoni}</div>`;
+  $('v-sub').innerHTML = BAR_SF() + `
+    <section class="idc sftop"><p class="big1"><b>${g.punti}</b>Punti Sfida</p><p>${g.rimaste ? `Puoi lanciare ancora ${g.rimaste} ${g.rimaste === 1 ? 'sfida' : 'sfide'} questa settimana.` : 'Hai lanciato tutte le sfide di questa settimana.'}</p></section>
+    ${sfErr ? `<p class="err" role="alert">${esc(sfErr)}</p>` : ''}
+    ${g.ricevute.length ? `<section class="bcard2"><h2>Ti hanno sfidato</h2>${g.ricevute.map(x => riga(x.id, x.nome, `Hai ancora ${oreT(x.ore)}`, `<a class="gobtn" href="#sfida-${x.id}">${x.iniziata ? 'Continua' : 'Gioca'}</a>${x.iniziata ? '' : `<button class="no" data-sfno="${x.id}">Rifiuta</button>`}`)).join('')}</section>` : ''}
+    ${g.da_finire.length ? `<section class="bcard2"><h2>Da finire</h2>${g.da_finire.map(x => riga(x.id, x.nome, 'Finisci le tue domande per mandare la sfida', `<a class="gobtn" href="#sfida-${x.id}">Continua</a>`)).join('')}</section>` : ''}
+    <section class="bcard2"><h2>Nuova sfida</h2>${!g.avversari.length ? '<p class="hint">Per ora non è entrato nessun altro. Appena entrano gli amici, li trovi qui.</p>' : !g.rimaste ? '<p class="hint">Torna lunedì: avrai altre 3 sfide.</p>' : !liberi.length ? '<p class="hint">Questa settimana hai già sfidato tutti quelli che sono entrati.</p>' : `
+      <form id="sfform"><label for="chi2">Chi vuoi sfidare?</label><select id="chi2" required><option value="">Scegli un nome</option>${g.avversari.map(a => `<option value="${a.id}"${a.gia ? ' disabled' : ''}>${esc(a.nome)}${a.gia ? ' (già sfidato)' : ''}</option>`).join('')}</select><button class="primary">Lancia la sfida</button></form>`}</section>
+    ${g.attesa.length ? `<section class="bcard2"><h2>Aspettano la risposta</h2>${g.attesa.map(x => riga(x.id, x.nome, `Ha ancora ${oreT(x.ore)}`, `<button data-sfwa="${esc(x.nome)}">Avvisa</button>`)).join('')}</section>` : ''}
+    ${g.finite.length ? `<section class="bcard2"><h2>Ultimi risultati</h2>${g.finite.map(x => { const [t, d, k] = segno(x); return `<a class="grow" href="#sfida-${x.id}"><span>${esc(x.nome)}${x.nuova ? '<i class="nuova">Nuovo</i>' : ''}<small>${t}${x.stato === 'finita' ? `, ${x.mie} a ${x.sue}` : ''}</small></span><b class="delta ${k}">${d}</b></a>`; }).join('')}</section>` : ''}
+    ${g.classifica.length ? `<section class="bcard2 rank"><h2>Classifica delle sfide</h2><ol>${g.classifica.map((x, i) => `<li class="${x.io ? 'io' : ''}${i === 5 ? ' gap' : ''}"><b>${x.posto}</b><span>${esc(x.nome)}</span><em>${x.punti} punti</em></li>`).join('')}</ol></section>` : ''}
+    ${finestra('regole', 'Come funziona', '', '<ul class="regole"><li>Rispondete tutti e due alle stesse 5 domande, 20 secondi per ognuna.</li><li>Chi viene sfidato ha 48 ore per giocare.</li><li>Chi ne sa di più prende 5 punti, l’altro ne perde 5. Non si va mai sotto zero.</li><li>Pareggio, rifiuto o tempo scaduto: nessuno perde punti.</li><li>Puoi lanciare 3 sfide a settimana, una sola alla stessa persona.</li><li>I punti dei quiz non si toccano mai.</li></ul>')}`;
+}
+async function startSfida(id) {
+  fermaGara(); const here = location.hash;
+  if (!tok) return startSfide();
+  $('v-sub').innerHTML = BAR_SF() + '<p class="hint" role="status">Carico la sfida…</p>';
+  let x; try { x = await rpc('gp_sfida_vedi', { gettone: tok, sfida: id }); } catch (e) { x = { errore: NORETE }; }
+  if (location.hash !== here) return;
+  if (x.fuori) return startSfide();
+  const indietro = '<a class="primary" href="#sfide">Vai alle sfide</a>';
+  if (x.errore) { $('v-sub').innerHTML = BAR_SF() + avviso('La sfida non si apre', x.errore, indietro); return; }
+  const n = esc(x.nome);
+  if (x.gioca) {
+    $('v-sub').innerHTML = BAR_SF() + `<div class="result"><p>${x.sfidante ? 'Stai sfidando' : 'Ti ha sfidato'}</p><h2 class="vs" tabindex="-1">${n}</h2><p>${x.fatte ? `Hai già risposto a ${x.fatte} ${x.fatte === 1 ? 'domanda' : 'domande'} su 5.` : '5 domande, 20 secondi per ognuna.'} Il tempo parte quando tocchi il pulsante e non si ferma, anche se esci.</p></div>
+      <button class="primary" data-sfvia="${id}">${x.fatte ? 'Continua' : 'Comincia'}</button><a class="second" href="#sfide">Più tardi</a>`;
+  } else if (x.stato === 'aperta') {
+    $('v-sub').innerHTML = BAR_SF() + `<div class="result"><h2 class="vs" tabindex="-1">Fatto!</h2><p>Adesso ${n} ha 48 ore per rispondere, poi vedrete il risultato tutti e due.</p></div><button class="primary" data-sfwa="${n}">Avvisa su WhatsApp</button><a class="second" href="#sfide">Vai alle sfide</a>`;
+  } else if (x.stato === 'finita') {
+    const [t, d, k] = segno(x), pt = Math.abs(parseInt(d.replace('−', '-'), 10));
+    $('v-sub').innerHTML = BAR_SF() + `<div class="result"><h2 class="vs" tabindex="-1">${t}${k === 'v' ? '!' : ''}</h2><div class="duello"><span class="${k === 'v' ? 'su' : ''}"><b>${x.mie}</b>Tu</span><span class="${k === 'p' ? 'su' : ''}"><b>${x.sue}</b>${n}</span></div><p>${k === 'v' ? `Hai preso ${pt} punti.` : k === 'p' ? (pt ? `Hai perso ${pt} ${pt === 1 ? 'punto' : 'punti'}. Puoi rifarti con una nuova sfida.` : 'Non avevi punti da perdere. Riprova!') : 'Nessuno perde punti.'}</p></div>
+      <a class="primary" href="#sfide">Vai alle sfide</a>
+      <div class="rev">${x.domande.map(q => `<div><b>${esc(q.testo)}</b><em>${esc(q.giusta)}</em><small>${esc(q.rif)}. Tu: ${q.io ? 'giusta' : 'sbagliata'}. ${n}: ${q.altro ? 'giusta' : 'sbagliata'}.</small></div>`).join('')}</div>`;
+  } else $('v-sub').innerHTML = BAR_SF() + avviso(x.stato === 'rifiutata' ? `${n} non ha accettato` : x.stato === 'scaduta' ? `${n} non ha risposto in tempo` : 'Sfida annullata', x.stato === 'annullata' ? 'Non è stata finita entro 48 ore.' : 'Nessuno perde punti. Puoi sfidare qualcun altro.', indietro);
+  aggiorna();
+}
+// Mostra una domanda e fa partire il conto alla rovescia (il tempo vero lo tiene il database).
+function mostraGara(id, x) {
+  fermaGara();
+  if (x.fuori || x.fine) { startSfida(id); return; }
+  if (!x.numero) { $('v-sub').innerHTML = BAR_SF() + avviso('Un momento', x.errore || NORETE, `<button class="primary" data-sfvia="${id}">Riprova</button>`); return; }
+  $('v-sub').innerHTML = `<div class="bar"><h1 style="padding-left:12px">Sfida</h1><small>${x.numero} di ${NQ}</small></div>
+    <div class="tempo"><div aria-hidden="true"><i id="tbar"></i></div><b id="tsec" role="timer"></b></div>
+    <h2 class="quest" tabindex="-1">${esc(x.testo)}</h2>${x.opzioni.map((o, k) => `<button class="opt" data-sfopt="${k}"><span>${esc(o)}</span></button>`).join('')}`;
+  const fine = Date.now() + x.secondi * 1000; gara = { id, n: x.numero, t: 0, busy: false };
+  const g = gara, tick = () => {
+    const m = Math.max(0, fine - Date.now()), b = $('tbar'); if (!b) return fermaGara();
+    b.style.width = m / 200 + '%'; $('tsec').textContent = Math.ceil(m / 1000); b.parentNode.parentNode.classList.toggle('poco', m <= 5000);
+    if (m <= 0 && gara === g && !g.busy) giocaGara(-1);
+  };
+  g.t = setInterval(tick, 200); tick(); scrollTo(0, 0); $('v-sub').querySelector('h2').focus({ preventScroll: true });
+}
+async function giocaGara(k, btn) {
+  const g = gara; if (!g || g.busy) return; g.busy = true; clearInterval(g.t);
+  if (btn) btn.classList.add('sel'); $('v-sub').querySelectorAll('.opt').forEach(b => b.setAttribute('aria-disabled', 'true'));
+  const here = location.hash;
+  let x; try { x = await rpc('gp_sfida_rispondi', { gettone: tok, sfida: g.id, numero: g.n, scelta: k }); } catch (e) { x = { errore: NORETE }; }
+  if (location.hash === here) mostraGara(g.id, x);
+}
+async function viaGara(id) {
+  const here = location.hash; let x; try { x = await rpc('gp_sfida_domanda', { gettone: tok, sfida: id }); } catch (e) { x = { errore: NORETE }; }
+  if (location.hash === here) mostraGara(id, x);
+}
+const avvisaSfida = nome => shareText(`🎯 *Sfida biblica!*\n\n${nome}, ti ho sfidato: ho appena risposto a 5 domande sulla Bibbia.\nRiesci a battermi? 😄\n\nHai 48 ore\n👉 ${APP_URL}#sfide`);
+
 /* Pagina riservata: si apre solo dai telefoni abilitati */
 let guida = null, gmsg = '';
 const aperte = new Set(); // finestre aperte: restano aperte dopo un aggiornamento
@@ -1237,13 +1338,14 @@ async function startGuida() {
 }
 function renderGuida() {
   const g = guida, v = k => g.visite[k] || 0, attesa = g.ragazzi.filter(x => x.stato === 'in_attesa'), dentro = g.ragazzi.filter(x => x.stato === 'confermato').length;
-  const parti = [['Calendario', v('calendario')], ['Bibbia', v('bibbia')], ['Lettura', v('lettura')], ['Mappe', v('mappa')], ['Versetto condiviso', v('versetto')]].sort((a, b) => b[1] - a[1]), max = Math.max(1, ...parti.map(p => p[1]));
+  const parti = [['Calendario', v('calendario')], ['Bibbia', v('bibbia')], ['Sfide', v('sfide')], ['Lettura', v('lettura')], ['Mappe', v('mappa')], ['Versetto condiviso', v('versetto')]].sort((a, b) => b[1] - a[1]), max = Math.max(1, ...parti.map(p => p[1]));
   const num = (n, t) => `<div><dd>${n}</dd><dt>${t}</dt></div>`;
   $('v-sub').innerHTML = backBar('Pagina riservata') + (gmsg ? `<p class="err" role="alert">${esc(gmsg)}</p>` : '')
     + `<section class="bcard2"><h2>Da confermare</h2>${attesa.length ? attesa.map(x => `<div class="grow"><span>${esc(x.nome)}</span><button data-g="conferma" data-id="${x.id}">Conferma</button><button class="no" data-g="rifiuta" data-id="${x.id}">Rifiuta</button></div>`).join('') + (attesa.length > 1 ? '<button class="second" data-g="conferma_tutti">Conferma tutti</button>' : '') : '<p class="hint">Nessuno in attesa.</p>'}</section>
     ${finestra('sette', 'Ultimi 7 giorni', `${v('app')} aperture`, `<dl class="gnum">${num(v('app'), 'aperture dell’app')}${num(g.attivi, 'ragazzi attivi')}${num(g.visite_prima, 'aperture nei 7 giorni prima')}</dl>
       ${parti.map(([t, n]) => `<div class="gbar"><span>${t}</span><b>${n}</b><i style="width:${n / max * 100}%"></i></div>`).join('')}`)}
     ${finestra('quiz', 'Quiz di questa settimana', `${g.quiz.finiti} finiti`, `<dl class="gnum">${num(g.quiz.iniziati, 'iniziati')}${num(g.quiz.finiti, 'finiti')}${num(g.quiz.media === null ? '–' : String(g.quiz.media).replace('.', ','), 'punti in media')}</dl><p class="hint" style="margin:10px 0 0">Capitolo segnato come letto: ${g.letti}</p>`)}
+    ${g.sfide ? finestra('sfide', 'Sfide di questa settimana', `${g.sfide.lanciate}`, `<dl class="gnum">${num(g.sfide.lanciate, 'lanciate')}${num(g.sfide.finite, 'finite')}${num(g.sfide.attesa, 'in attesa')}</dl>`) : ''}
     ${finestra('errori', 'Domande più sbagliate', '', `${g.sbagliate.length ? g.sbagliate.map(q => `<div class="gq"><b>${esc(q.testo)}</b><em>${esc(q.giusta)}</em><small>${q.rif}. Sbagliata dal ${q.perc}% (${q.risposte} ${q.risposte === 1 ? 'risposta' : 'risposte'})</small></div>`).join('') : '<p class="hint">Ancora nessun errore.</p>'}`)}
     ${finestra('ragazzi', 'Ragazzi', `${dentro} su ${g.ragazzi.length}`, `<p class="hint">Entrati ${dentro} su ${g.ragazzi.length}. Se uno dimentica il PIN, azzeralo: tiene i suoi punti e ne sceglie uno nuovo.</p>
       ${g.ragazzi.map(x => `<div class="grow"><span>${esc(x.nome)}<small>${x.stato === 'libero' ? 'Non è ancora entrato' : x.stato === 'in_attesa' ? 'Da confermare' : `${x.punti} ${x.punti === 1 ? 'punto' : 'punti'}`}</small></span>${x.stato === 'confermato' && x.nome !== io?.nome ? `<button data-g="azzera" data-id="${x.id}">Azzera PIN</button>` : ''}</div>`).join('')}
@@ -1324,13 +1426,14 @@ $('vshare').onclick = async () => {
 /* Navigazione: #bibbia, #leggi-N, #quiz-N (il tasto Indietro del telefono funziona) */
 let inside = false, calY = 0, lastView = 'cal';
 async function route() {
-  const m = location.hash.match(/^#(bibbia|leggi|quiz|guida)(?:-(\d+))?$/);
+  fermaGara();
+  const sf = location.hash.match(/^#sfida-([0-9a-f-]{36})$/), m = sf ? [0, 'sfida'] : location.hash.match(/^#(bibbia|leggi|quiz|guida|sfide)(?:-(\d+))?$/);
   let view = m ? m[1] : 'cal';
   const w = m && m[2] !== undefined ? +m[2] : curWeek;
   if ((view === 'leggi' || view === 'quiz') && w > curWeek) { location.replace('#bibbia'); return; }
   if (lastView === 'cal' && view !== 'cal') calY = scrollY;
   const sub = view !== 'cal' && view !== 'bibbia';
-  if (view !== 'quiz' && view !== 'guida') visita({ cal: 'calendario', bibbia: 'bibbia', leggi: 'lettura' }[view]);
+  if (view !== 'quiz' && view !== 'guida' && view !== 'sfida') visita({ cal: 'calendario', bibbia: 'bibbia', leggi: 'lettura', sfide: 'sfide' }[view]);
   $('v-cal').hidden = view !== 'cal'; $('v-bib').hidden = view !== 'bibbia'; $('v-sub').hidden = !sub; $('tabs').hidden = sub;
   $('tab-cal').toggleAttribute('aria-current', view === 'cal'); $('tab-bib').toggleAttribute('aria-current', view === 'bibbia');
   lastView = view;
@@ -1343,7 +1446,7 @@ async function route() {
     return;
   }
   if (location.hash !== here) return;
-  if (view === 'bibbia') { renderBible(); drawVerse(); aggiorna(); } else if (view === 'leggi') renderReader(w); else if (view === 'guida') startGuida(); else startQuiz(w);
+  if (view === 'bibbia') { renderBible(); drawVerse(); aggiorna(); } else if (view === 'leggi') renderReader(w); else if (view === 'guida') startGuida(); else if (view === 'sfide') { sfErr = ''; startSfide(); } else if (view === 'sfida') startSfida(sf[1]); else startQuiz(w);
   scrollTo(0, 0);
   const h = sub ? $('v-sub').querySelector('h1') : $('bref'); if (h) h.focus({ preventScroll: true });
 }
@@ -1368,6 +1471,10 @@ document.addEventListener('click', ev => {
   else if (t('[data-riprova]')) route();
   else if ((b = t('[data-g]'))) { if (b.dataset.g !== 'conferma' && !due(b, 'Sicuro?')) return; b.disabled = true; azione({ azione: b.dataset.g, ...(b.dataset.id && { ragazzo: b.dataset.id }) }); }
   else if (t('.maplink')) visita('mappa');
+  else if ((b = t('[data-sfvia]'))) { b.disabled = true; viaGara(b.dataset.sfvia); }
+  else if ((b = t('[data-sfopt]'))) giocaGara(+b.dataset.sfopt, b);
+  else if ((b = t('[data-sfwa]'))) avvisaSfida(b.dataset.sfwa);
+  else if ((b = t('[data-sfno]'))) { if (!due(b, 'Sicuro?')) return; b.disabled = true; sfErr = ''; rpc('gp_sfida_rifiuta', { gettone: tok, sfida: b.dataset.sfno }).then(x => { sfErr = x.errore || ''; }).catch(() => { sfErr = NORETE; }).then(startSfide); }
   else if ((b = t('[data-theme]'))) { theme = +b.dataset.theme; document.querySelectorAll('[data-theme]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawVerse(); }
   else if ((b = t('[data-opt]')) && quiz && quiz.d[quiz.i].giusta === undefined) answer(+b.dataset.opt, b);
   else if (t('#qnext')) { quiz.i++; renderQuiz(); scrollTo(0, 0); const q = $('v-sub').querySelector('h2'); if (q) q.focus({ preventScroll: true }); }
@@ -1376,9 +1483,15 @@ document.addEventListener('click', ev => {
 document.addEventListener('toggle', ev => { const k = ev.target.dataset && ev.target.dataset.fin; if (k) aperte[ev.target.open ? 'add' : 'delete'](k); }, true);
 document.addEventListener('change', ev => { if (ev.target.id === 'chi') { log.chi = ev.target.value; $('pinhint').textContent = pinHint(log.nomi.find(n => n.id === log.chi)); } });
 document.addEventListener('submit', async ev => {
-  const f = ev.target.id; if (!['codeform', 'pinform', 'addform'].includes(f)) return;
+  const f = ev.target.id; if (!['codeform', 'pinform', 'addform', 'sfform'].includes(f)) return;
   ev.preventDefault();
   if (f === 'addform') { azione({ azione: 'aggiungi', nome: $('nuovo').value }); return; }
+  if (f === 'sfform') {
+    const bt = ev.target.querySelector('button'); if (bt.disabled) return; bt.disabled = true; sfErr = '';
+    let x; try { x = await rpc('gp_sfida_crea', { gettone: tok, avversario: $('chi2').value }); } catch (e) { x = { errore: NORETE }; }
+    if (x.id) location.hash = '#sfida-' + x.id; else { sfErr = x.errore || ''; await startSfide(); scrollTo(0, 0); }
+    return;
+  }
   if (log.busy) return;
   log.busy = true; log.err = ''; const bt = ev.target.querySelector('button'); bt.textContent = 'Attendi…';
   try {
