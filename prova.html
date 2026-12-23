@@ -269,6 +269,13 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   .gadd { margin-top:14px; padding-top:14px; border-top:1px solid var(--line); } .gadd label { font-size:15px; font-weight:700; } .gadd div { display:flex; gap:8px; margin-top:8px; }
   .gadd input { flex:1; min-width:0; height:50px; border:1.5px solid #8C9AB8; border-radius:14px; padding:0 14px; font:500 16px 'DM Sans',system-ui,sans-serif; color:var(--ink); background:#fff; } .gadd .primary { width:auto; }
   [data-colore="rosa"] .nameform .ghost { background:transparent; color:#4A2334; }
+  .fin { padding:0; }
+  .fin summary { display:flex; align-items:center; gap:10px; min-height:60px; padding:0 16px; cursor:pointer; list-style:none; border-radius:20px; }
+  .fin summary::-webkit-details-marker { display:none; }
+  .fin summary h2 { flex:1; min-width:0; } .fin summary small { font-size:14px; font-weight:600; color:var(--muted); }
+  .fin summary svg { flex-shrink:0; color:var(--accent); transition:transform .2s ease; } .fin[open] summary svg { transform:rotate(180deg); }
+  .fin summary:focus-visible { outline:3px solid #7C9BEF; outline-offset:2px; }
+  .fin > div { padding:0 16px 18px; }
 </style>
 </head>
 <body>
@@ -1218,6 +1225,8 @@ function renderResult() {
 
 /* Pagina riservata: si apre solo dai telefoni abilitati */
 let guida = null, gmsg = '';
+const aperte = new Set(); // finestre aperte: restano aperte dopo un aggiornamento
+const finestra = (id, titolo, breve, corpo) => `<details class="bcard2 fin" data-fin="${id}"${aperte.has(id) ? ' open' : ''}><summary><h2>${titolo}</h2><small>${breve}</small>${svg('<path d="M6 9l6 6 6-6"/>', 'currentColor', 22)}</summary><div>${corpo}</div></details>`;
 async function startGuida() {
   const here = location.hash, bar = backBar('Pagina riservata');
   if (!guida) $('v-sub').innerHTML = bar + '<p class="hint" role="status">Carico…</p>';
@@ -1232,13 +1241,13 @@ function renderGuida() {
   const num = (n, t) => `<div><dd>${n}</dd><dt>${t}</dt></div>`;
   $('v-sub').innerHTML = backBar('Pagina riservata') + (gmsg ? `<p class="err" role="alert">${esc(gmsg)}</p>` : '')
     + `<section class="bcard2"><h2>Da confermare</h2>${attesa.length ? attesa.map(x => `<div class="grow"><span>${esc(x.nome)}</span><button data-g="conferma" data-id="${x.id}">Conferma</button><button class="no" data-g="rifiuta" data-id="${x.id}">Rifiuta</button></div>`).join('') + (attesa.length > 1 ? '<button class="second" data-g="conferma_tutti">Conferma tutti</button>' : '') : '<p class="hint">Nessuno in attesa.</p>'}</section>
-    <section class="bcard2"><h2>Ultimi 7 giorni</h2><dl class="gnum">${num(v('app'), 'aperture dell’app')}${num(g.attivi, 'ragazzi attivi')}${num(g.visite_prima, 'aperture nei 7 giorni prima')}</dl>
-      ${parti.map(([t, n]) => `<div class="gbar"><span>${t}</span><b>${n}</b><i style="width:${n / max * 100}%"></i></div>`).join('')}</section>
-    <section class="bcard2"><h2>Quiz di questa settimana</h2><dl class="gnum">${num(g.quiz.iniziati, 'iniziati')}${num(g.quiz.finiti, 'finiti')}${num(g.quiz.media === null ? '–' : String(g.quiz.media).replace('.', ','), 'punti in media')}</dl><p class="hint" style="margin:10px 0 0">Capitolo segnato come letto: ${g.letti}</p></section>
-    <section class="bcard2"><h2>Domande più sbagliate</h2>${g.sbagliate.length ? g.sbagliate.map(q => `<div class="gq"><b>${esc(q.testo)}</b><em>${esc(q.giusta)}</em><small>${q.rif}. Sbagliata dal ${q.perc}% (${q.risposte} ${q.risposte === 1 ? 'risposta' : 'risposte'})</small></div>`).join('') : '<p class="hint">Ancora nessun errore.</p>'}</section>
-    <section class="bcard2"><h2>Ragazzi</h2><p class="hint">Entrati ${dentro} su ${g.ragazzi.length}. Se uno dimentica il PIN, azzeralo: tiene i suoi punti e ne sceglie uno nuovo.</p>
+    ${finestra('sette', 'Ultimi 7 giorni', `${v('app')} aperture`, `<dl class="gnum">${num(v('app'), 'aperture dell’app')}${num(g.attivi, 'ragazzi attivi')}${num(g.visite_prima, 'aperture nei 7 giorni prima')}</dl>
+      ${parti.map(([t, n]) => `<div class="gbar"><span>${t}</span><b>${n}</b><i style="width:${n / max * 100}%"></i></div>`).join('')}`)}
+    ${finestra('quiz', 'Quiz di questa settimana', `${g.quiz.finiti} finiti`, `<dl class="gnum">${num(g.quiz.iniziati, 'iniziati')}${num(g.quiz.finiti, 'finiti')}${num(g.quiz.media === null ? '–' : String(g.quiz.media).replace('.', ','), 'punti in media')}</dl><p class="hint" style="margin:10px 0 0">Capitolo segnato come letto: ${g.letti}</p>`)}
+    ${finestra('errori', 'Domande più sbagliate', '', `${g.sbagliate.length ? g.sbagliate.map(q => `<div class="gq"><b>${esc(q.testo)}</b><em>${esc(q.giusta)}</em><small>${q.rif}. Sbagliata dal ${q.perc}% (${q.risposte} ${q.risposte === 1 ? 'risposta' : 'risposte'})</small></div>`).join('') : '<p class="hint">Ancora nessun errore.</p>'}`)}
+    ${finestra('ragazzi', 'Ragazzi', `${dentro} su ${g.ragazzi.length}`, `<p class="hint">Entrati ${dentro} su ${g.ragazzi.length}. Se uno dimentica il PIN, azzeralo: tiene i suoi punti e ne sceglie uno nuovo.</p>
       ${g.ragazzi.map(x => `<div class="grow"><span>${esc(x.nome)}<small>${x.stato === 'libero' ? 'Non è ancora entrato' : x.stato === 'in_attesa' ? 'Da confermare' : `${x.punti} ${x.punti === 1 ? 'punto' : 'punti'}`}</small></span>${x.stato === 'confermato' && x.nome !== io?.nome ? `<button data-g="azzera" data-id="${x.id}">Azzera PIN</button>` : ''}</div>`).join('')}
-      <form id="addform" class="gadd"><label for="nuovo">Aggiungi un nome</label><div><input id="nuovo" maxlength="30" autocomplete="off" placeholder="Es. Sara M." required><button class="primary">Aggiungi</button></div></form></section>`;
+      <form id="addform" class="gadd"><label for="nuovo">Aggiungi un nome</label><div><input id="nuovo" maxlength="30" autocomplete="off" placeholder="Es. Sara M." required><button class="primary">Aggiungi</button></div></form>`)}`;
 }
 async function azione(body) {
   gmsg = '';
@@ -1364,6 +1373,7 @@ document.addEventListener('click', ev => {
   else if (t('#qnext')) { quiz.i++; renderQuiz(); scrollTo(0, 0); const q = $('v-sub').querySelector('h2'); if (q) q.focus({ preventScroll: true }); }
   else if (t('#qshare')) shareQuiz();
 });
+document.addEventListener('toggle', ev => { const k = ev.target.dataset && ev.target.dataset.fin; if (k) aperte[ev.target.open ? 'add' : 'delete'](k); }, true);
 document.addEventListener('change', ev => { if (ev.target.id === 'chi') { log.chi = ev.target.value; $('pinhint').textContent = pinHint(log.nomi.find(n => n.id === log.chi)); } });
 document.addEventListener('submit', async ev => {
   const f = ev.target.id; if (!['codeform', 'pinform', 'addform'].includes(f)) return;
