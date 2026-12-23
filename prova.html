@@ -160,7 +160,7 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   .nameform div > button:not(.ghost) { height:48px; border:0; border-radius:14px; padding:0 18px; background:#FACC15; color:#172860; font-size:16px; font-weight:700; }
   .big1 { display:flex; align-items:baseline; gap:8px; margin:0; font-size:14px; color:#C7D4F5; line-height:1.2; }
   .big1 b { font-size:36px; font-weight:800; line-height:1; letter-spacing:-.03em; color:#fff; }
-  .idc dl { display:grid; grid-template-columns:1.3fr repeat(3,minmax(0,1fr)); gap:6px; margin:12px 0 0; border-top:1px solid #4660AB; padding-top:10px; }
+  .idc dl { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:6px; margin:12px 0 0; border-top:1px solid #4660AB; padding-top:10px; }
   .idc dl div { display:flex; flex-direction:column-reverse; gap:2px; }
   .idc dt { font-size:12px; line-height:1.25; color:#C7D4F5; } .idc dd { margin:0; font-size:19px; font-weight:800; line-height:1.15; } .idc dd small { font-size:13px; font-weight:600; opacity:.8; }
   .wk { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 8px; margin:16px 4px 8px; }
@@ -295,6 +295,19 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   .tempo { display:flex; align-items:center; gap:12px; margin:6px 0 22px; } .tempo > div { flex:1; height:12px; border-radius:12px; background:var(--soft); overflow:hidden; } .tempo i { display:block; height:100%; border-radius:12px; background:var(--accent-2); } .tempo b { width:34px; font-size:24px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
   .tempo.poco i { background:#DC2626; } .tempo.poco b { color:#B91C1C; }
   #v-sub .rank { margin-top:8px; }
+  /* Presenze agli eventi */
+  .pres { position:relative; margin-top:6px; }
+  .pres summary { display:inline-flex; align-items:center; gap:5px; min-height:44px; margin-bottom:-6px; font-size:14px; font-weight:700; color:var(--accent-2); cursor:pointer; list-style:none; } .pres summary::-webkit-details-marker { display:none; } .pres details[open] > summary > svg { transform:rotate(180deg); } .pres details[open] > summary { margin-bottom:4px; }
+  .pconta { margin:10px 0 2px; font-size:13px; color:var(--muted); } .pconta b { color:var(--ink); font-size:15px; }
+  .pvoto { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .pvoto button { display:flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:0 6px; border:1.5px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font-size:14px; font-weight:700; }
+  .pvoto button[aria-pressed="true"][data-v="true"] { background:#16703A; border-color:#16703A; color:#fff; } .pvoto button[aria-pressed="true"][data-v="false"] { background:#5B6478; border-color:#5B6478; color:#fff; }
+  .pvoto button:disabled { opacity:.6; }
+  .pinfo { margin:0; font-size:13px; line-height:1.45; color:var(--muted); } .pinfo a { color:var(--accent-2); font-weight:700; }
+  .pshare { position:absolute; top:0; right:0; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 2px 0 10px; border:0; background:transparent; color:var(--accent-2); font-size:14px; font-weight:700; }
+  .pnomi { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+  .pnomi p, .gpres p { margin:0 0 8px; font-size:14px; line-height:1.45; } .pnomi p b, .gpres p b { display:block; font-size:13px; color:var(--muted); }
+  .gpres + .gpres { border-top:1px solid var(--line); padding-top:10px; } .gpres h3 { margin:0 0 6px; font-size:14px; line-height:1.35; } .gpres h3 small { display:block; font-weight:500; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -986,6 +999,7 @@ function render(dir) {
           <h3>${esc(e.title)}</h3>
           <div class="meta">${e.time ? `<span>${ICON_CLOCK}${esc(e.time)}</span>` : ''}${!e.place ? '' : mapsURL(e.place) ? `<a class="maplink" href="${mapsURL(e.place)}" target="_blank" rel="noopener" aria-label="${esc(e.place)}, apri in Google Maps">${ICON_PIN}<u>${esc(e.place)}</u>${ICON_OUT}</a>` : `<span>${ICON_PIN}${esc(e.place)}</span>`}</div>
           ${e.desc ? `<p class="desc">${esc(e.desc)}</p>` : ''}
+          ${presHTML(e)}
         </div>
       </article>`).join('');
   } else {
@@ -1003,6 +1017,41 @@ function render(dir) {
       <span class="t"><i class="${dotOf(e)}"></i><span>${e.bday ? 'Compleanno di ' : ''}${esc(e.title)}</span></span>
       <span class="h">${esc(e.time)}</span></button>`).join('') + '</div>' : filter ? '<p class="sect">Nessuna data in programma</p>' : '';
 }
+
+/* Presenze: si risponde solo nel mese prima dell'evento. I nomi li riceve solo il telefono della guida. */
+let presenze = {}, presErr = '', apriData = null;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const chiave = e => `${iso(e.date)}|${dotOf(e)}${dotOf(e) === 'bl' ? '|' + e.title : ''}`.slice(0, 140);
+const mesePrima = d => { const a = new Date(d.getFullYear(), d.getMonth() - 1, d.getDate()); return a.getDate() === d.getDate() ? a : new Date(d.getFullYear(), d.getMonth(), 0); };
+const nomi = (t, l) => `<p><b>${t} (${l.length})</b>${l.length ? esc(l.join(', ')) : 'Nessuno'}</p>`;
+const ICON_SHARE = svg('<path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/>', 'currentColor', 17);
+function presHTML(e) {
+  const k = chiave(e), p = presenze[k] || { si: 0, io: null }, apre = mesePrima(e.date), id = esc(k);
+  const scelta = (v, t) => `<button data-pres="${id}" data-v="${v}" aria-pressed="${p.io === v}">${p.io === v ? svg(v ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M7 7l10 10M17 7L7 17"/>', 'currentColor', 16) : ''}${t}</button>`;
+  const voto = apre > today ? `<p class="pinfo">Potrai rispondere dal ${apre.getDate()} ${MESI[apre.getMonth()].toLowerCase()}.</p>`
+    : !tok ? '<p class="pinfo">Per rispondere <a href="#bibbia">entra con il tuo nome</a>.</p>'
+    : io && io.stato !== 'confermato' ? '<p class="pinfo">Appena Eduardo ti conferma, puoi dire se partecipi.</p>'
+    : `<div class="pvoto" role="group" aria-label="Partecipi?">${scelta(true, 'Parteciperò')}${scelta(false, 'Non parteciperò')}</div>`;
+  const conta = apre <= today || p.si ? `<p class="pconta">${p.si ? `<b>${p.si}</b> ${p.si === 1 ? 'partecipante' : 'partecipanti'}` : 'Ancora nessun partecipante'}</p>` : '';
+  return `<div class="pres"><details data-fin="v-${id}"${aperte.has('v-' + k) ? ' open' : ''}><summary>Partecipazione${p.io ? `<i class="pal si" role="img" aria-label="partecipi">${svg('<path d="M6 12.5l4 4L18 8"/>', 'currentColor', 14)}</i>` : ''}${svg('<path d="M6 9l6 6 6-6"/>', 'currentColor', 17)}</summary>
+    ${voto}${presErr ? `<p class="err" role="alert">${esc(presErr)}</p>` : ''}${conta}${p.vengono ? `<div class="pnomi">${nomi('Partecipano', p.vengono)}${nomi('Non partecipano', p.non_vengono)}</div>` : ''}</details><button class="pshare" data-evshare="${id}">${ICON_SHARE}Condividi</button></div>`;
+}
+async function caricaPresenze() {
+  try { const x = await rpc('gp_presenze', { gettone: tok || '' }); presenze = x.eventi || {}; if (year !== undefined && !$('v-cal').hidden) render(); } catch (e) {}
+}
+async function partecipa(k, v, btn) {
+  presErr = ''; btn.parentNode.querySelectorAll('button').forEach(b => { b.disabled = true; });
+  const viene = (presenze[k] || {}).io === v ? null : v; // un secondo tocco toglie la risposta
+  let x; try { x = await rpc('gp_partecipa', { gettone: tok, evento: k, giorno: k.slice(0, 10), viene }); } catch (e) { x = { errore: NORETE }; }
+  if (x.eventi) presenze = x.eventi; else presErr = x.errore || 'Entra di nuovo con il tuo nome per rispondere.';
+  render(); presErr = '';
+}
+function condividiEvento(k) {
+  const e = events.find(x => !x.bday && chiave(x) === k); if (!e) return;
+  shareText(`*Pace di Dio a tutti,*\n${dateLong(e.date)}\n${e.title}${e.time ? ` alle ${e.time}` : ''}\nvi aspettiamo!\n\n${APP_URL}#giorno-${iso(e.date)}`);
+}
+// Link di un evento: apre il calendario su quel giorno.
+function vaiAlGiorno() { if (apriData && year !== undefined) { const d = apriData; apriData = null; if (filter) setFilter(''); goTo(d < today ? today : d); } }
 
 function setFilter(f) {
   filter = f && f !== filter ? f : null;
@@ -1055,7 +1104,7 @@ gridEl.addEventListener('touchend', e => {
 function start(rows, fromCache) {
   events = toEvents(rows);
   if (year === undefined) { year = today.getFullYear(); month = today.getMonth(); pickDefaultDay(); }
-  renderNext(); render();
+  renderNext(); render(); vaiAlGiorno();
   const now = new Date();
   document.getElementById('foot').textContent = fromCache ? 'Senza connessione: eventi salvati sul telefono.' : `Aggiornato alle ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 }
@@ -1098,7 +1147,7 @@ const NORETE = 'Non riesco a collegarmi. Controlla la connessione e riprova.';
 const put = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
 try { tok = localStorage.getItem('gp-gettone') || ''; io = tok ? JSON.parse(localStorage.getItem('gp-io') || 'null') : null; } catch (e) {}
 const visita = parte => { rpc('gp_visita', { parte }).catch(() => {}); };
-function dimentica() { tok = ''; io = null; sfide = null; store = {}; put('gp-gettone', null); put('gp-io', null); put('gp-bibbia', null); markTodo(); }
+function dimentica() { tok = ''; io = null; sfide = null; presenze = {}; store = {}; put('gp-gettone', null); put('gp-io', null); put('gp-bibbia', null); markTodo(); }
 // Prende i dati online e li mette sul telefono. Restituisce false se l'accesso non vale più.
 async function sync() {
   if (!tok) return false;
@@ -1160,9 +1209,9 @@ function renderCard() {
   }
   $('idc').innerHTML = top + (tok || vecchi ? `
     <dl><div><dt>${one(s.ok, 'Punto', 'Punti')}</dt><dd>${s.ok}${s.tot ? `<small>/${s.tot}</small>` : ''}</dd></div>
-      <div><dt>Quiz</dt><dd>${s.done.length}</dd></div>
-      <div><dt>${one(s.full, 'Perfetto', 'Perfetti')}</dt><dd>${s.full}</dd></div>
-      <div><dt>${one(s.read, 'Letto', 'Letti')}</dt><dd>${s.read}</dd></div></dl>` : '');
+      <div><dt>${one(s.done.length, 'Quiz fatto', 'Quiz fatti')}</dt><dd>${s.done.length}</dd></div>
+      <div><dt>${one(s.full, 'Quiz perfetto', 'Quiz perfetti')}</dt><dd>${s.full}</dd></div>
+      <div><dt>${one(s.read, 'Capitolo letto', 'Capitoli letti')}</dt><dd>${s.read}</dd></div></dl>` : '');
 }
 const pinHint = x => !x ? 'Poi scrivi il tuo PIN di 4 numeri.' : x.nuovo ? 'È la prima volta: inventa un PIN di 4 numeri e ricordalo.' : 'Scrivi il tuo PIN di 4 numeri.';
 const nSfide = () => io ? io.sfide || 0 : 0;
@@ -1343,6 +1392,7 @@ async function startGuida() {
   let x; try { x = tok ? await rpc('gp_guida', { gettone: tok }) : { fuori: true }; } catch (e) { x = { errore: NORETE }; }
   if (location.hash !== here) return;
   if (x.fuori || x.errore) { guida = null; $('v-sub').innerHTML = bar + avviso('Pagina non disponibile', x.errore || 'Questo telefono non è abilitato.', '<a class="primary" href="#bibbia">Torna alla Bibbia</a>'); return; }
+  await caricaPresenze(); if (location.hash !== here) return;
   guida = x; renderGuida();
 }
 function renderGuida() {
@@ -1353,6 +1403,7 @@ function renderGuida() {
     + `<section class="bcard2"><h2>Da confermare</h2>${attesa.length ? attesa.map(x => `<div class="grow"><span>${esc(x.nome)}</span><button data-g="conferma" data-id="${x.id}">Conferma</button><button class="no" data-g="rifiuta" data-id="${x.id}">Rifiuta</button></div>`).join('') + (attesa.length > 1 ? '<button class="second" data-g="conferma_tutti">Conferma tutti</button>' : '') : '<p class="hint">Nessuno in attesa.</p>'}</section>
     ${finestra('sette', 'Attività, ultimi 7 giorni', `${v('app')} aperture`, `<dl class="gnum">${num(v('app'), 'aperture dell’app')}${num(g.attivi, 'ragazzi attivi')}${num(u.sfidanti || 0, 'hanno giocato una sfida')}</dl>
       ${parti.map(([t, n]) => `<div class="gbar"><span>${t}</span><b>${n}</b><i style="width:${n / max * 100}%"></i></div>`).join('')}`)}
+    ${(l => finestra('presenze', 'Chi partecipa', l.length === 1 ? '1 evento' : `${l.length} eventi`, l.length ? l.map(e => { const p = presenze[chiave(e)]; return `<div class="gpres"><h3>${esc(e.title)}<small>${dateLong(e.date)}</small></h3>${nomi('Partecipano', p.vengono || [])}${nomi('Non partecipano', p.non_vengono || [])}</div>`; }).join('') : '<p class="hint">Nessuno ha ancora risposto.</p>'))(events.filter(e => !e.bday && e.date >= today && presenze[chiave(e)]))}
     ${finestra('quiz', 'Quiz di questa settimana', `${g.quiz.finiti} finiti`, `<dl class="gnum">${num(g.quiz.iniziati, 'iniziati')}${num(g.quiz.finiti, 'finiti')}${num(g.quiz.media === null ? '–' : String(g.quiz.media).replace('.', ','), 'punti in media')}</dl><p class="hint" style="margin:10px 0 0">Capitolo segnato come letto: ${g.letti}</p>`)}
     ${g.sfide ? finestra('sfide', 'Sfide di questa settimana', `${g.sfide.lanciate}`, `<dl class="gnum">${num(g.sfide.lanciate, 'lanciate')}${num(g.sfide.finite, 'finite')}${num(g.sfide.attesa, 'in attesa')}</dl>${(g.ultime || []).map(x => `<div class="grow"><span>${esc(x.da)} e ${esc(x.a)}<small>${{ in_corso: 'Non ancora mandata', aperta: `Tocca a ${esc(x.a)}`, rifiutata: `${esc(x.a)} ha rifiutato`, scaduta: `${esc(x.a)} non ha risposto`, finita: x.gd === x.ga ? 'Pareggio' : `Ha vinto ${esc(x.gd > x.ga ? x.da : x.a)}` }[x.stato] || ''}</small></span>${x.stato === 'finita' ? `<b class="delta">${x.gd} a ${x.ga}</b>` : ''}</div>`).join('')}`) : ''}
     ${finestra('errori', 'Domande più sbagliate', '', `${g.sbagliate.length ? g.sbagliate.map(q => `<div class="gq"><b>${esc(q.testo)}</b><em>${esc(q.giusta)}</em><small>${q.rif}. Sbagliata dal ${q.perc}% (${q.risposte} ${q.risposte === 1 ? 'risposta' : 'risposte'})</small></div>`).join('') : '<p class="hint">Ancora nessun errore.</p>'}`)}
@@ -1438,6 +1489,7 @@ async function route() {
   fermaGara();
   const sf = location.hash.match(/^#sfida-([0-9a-f-]{36})$/), m = sf ? [0, 'sfida'] : location.hash.match(/^#(bibbia|leggi|quiz|guida|sfide)(?:-(\d+))?$/);
   let view = m ? m[1] : 'cal';
+  const g = location.hash.match(/^#giorno-(\d{4})-(\d\d)-(\d\d)$/); if (g) apriData = new Date(+g[1], g[2] - 1, +g[3]);
   const w = m && m[2] !== undefined ? +m[2] : curWeek;
   if ((view === 'leggi' || view === 'quiz') && w > curWeek) { location.replace('#bibbia'); return; }
   if (lastView === 'cal' && view !== 'cal') calY = scrollY;
@@ -1445,7 +1497,7 @@ async function route() {
   $('v-cal').hidden = view !== 'cal'; $('v-bib').hidden = view !== 'bibbia'; $('v-sub').hidden = !sub; $('tabs').hidden = sub;
   $('tab-cal').toggleAttribute('aria-current', view === 'cal'); $('tab-bib').toggleAttribute('aria-current', view === 'bibbia');
   lastView = view;
-  if (view === 'cal') { scrollTo(0, calY); return; }
+  if (view === 'cal') { scrollTo(0, calY); vaiAlGiorno(); caricaPresenze(); if (tok) sync().then(() => { if (!$('v-cal').hidden && year !== undefined) render(); }).catch(() => {}); return; }
   const here = location.hash;
   try { await loadBible(); } catch (e) {
     if (location.hash !== here) return;
@@ -1478,6 +1530,8 @@ document.addEventListener('click', ev => {
   else if (t('[data-indietro]')) { log = { step: 1, codice: log.codice }; renderCard(); $('cod').focus(); }
   else if (t('[data-riprova]')) route();
   else if ((b = t('[data-g]'))) { if (b.dataset.g !== 'conferma' && !due(b, 'Sicuro?')) return; b.disabled = true; azione({ azione: b.dataset.g, ...(b.dataset.id && { ragazzo: b.dataset.id }) }); }
+  else if ((b = t('[data-pres]'))) partecipa(b.dataset.pres, b.dataset.v === 'true', b);
+  else if ((b = t('[data-evshare]'))) condividiEvento(b.dataset.evshare);
   else if ((b = t('[data-sfvia]'))) { b.disabled = true; viaGara(b.dataset.sfvia); }
   else if ((b = t('[data-sfopt]'))) giocaGara(+b.dataset.sfopt, b);
   else if ((b = t('[data-sfwa]'))) avvisaSfida(b.dataset.sfwa);
