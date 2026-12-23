@@ -146,81 +146,82 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   a:focus-visible, button:focus-visible { outline:3px solid #7C9BEF; outline-offset:2px; }
 
   /* Sezione Bibbia */
-  .idc { background:var(--accent); color:#fff; border-radius:26px; padding:20px; margin-top:calc(env(safe-area-inset-top) + 20px); }
-  .who { display:flex; align-items:center; gap:14px; }
-  .ava { width:56px; height:56px; border-radius:50%; background:#FACC15; color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; flex-shrink:0; }
+  .idc { background:var(--accent); color:#fff; border-radius:20px; padding:14px; margin-top:calc(env(safe-area-inset-top) + 12px); }
+  .who { display:flex; align-items:center; gap:10px; }
+  .ava { width:42px; height:42px; border-radius:50%; background:#FACC15; color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:800; flex-shrink:0; }
   .who > div { flex:1; min-width:0; }
-  .who h1 { margin:0; font-size:24px; font-weight:800; letter-spacing:-.01em; line-height:1.2; outline:none; overflow-wrap:anywhere; }
-  .who p { margin:2px 0 0; font-size:14px; color:#C7D4F5; }
+  .who h1 { margin:0; font-size:18px; font-weight:800; letter-spacing:-.01em; line-height:1.2; outline:none; overflow-wrap:anywhere; }
+  .who p { margin:1px 0 0; font-size:13px; color:#C7D4F5; }
   .who button { width:44px; height:44px; border:0; border-radius:14px; background:#33509F; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .nameform label { display:block; font-size:20px; font-weight:700; }
+  .nameform label { display:block; font-size:17px; font-weight:700; }
   .nameform p:not(.colori) { margin:4px 0 12px; font-size:14px; line-height:1.4; color:#C7D4F5; }
   .nameform div { display:flex; gap:8px; }
   .nameform input { flex:1; min-width:0; height:48px; border:0; border-radius:14px; padding:0 14px; font:600 16px 'DM Sans',system-ui,sans-serif; color:var(--ink); background:#fff; }
-  .nameform button { height:48px; border:0; border-radius:14px; padding:0 18px; background:#FACC15; color:#172860; font-size:16px; font-weight:700; }
-  .big1 { display:flex; align-items:flex-end; gap:10px; margin:20px 0 18px; font-size:16px; color:#C7D4F5; line-height:1.2; }
-  .big1 b { font-size:72px; font-weight:800; line-height:.85; letter-spacing:-.04em; color:#fff; }
-  .idc dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0; border-top:1px solid #4660AB; padding-top:14px; }
+  .nameform div > button:not(.ghost) { height:48px; border:0; border-radius:14px; padding:0 18px; background:#FACC15; color:#172860; font-size:16px; font-weight:700; }
+  .big1 { display:flex; align-items:baseline; gap:8px; margin:0; font-size:14px; color:#C7D4F5; line-height:1.2; }
+  .big1 b { font-size:36px; font-weight:800; line-height:1; letter-spacing:-.03em; color:#fff; }
+  .idc dl { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:6px; margin:12px 0 0; border-top:1px solid #4660AB; padding-top:10px; }
   .idc dl div { display:flex; flex-direction:column-reverse; gap:2px; }
-  .idc dt { font-size:13px; line-height:1.25; color:#C7D4F5; } .idc dd { margin:0; font-size:22px; font-weight:700; line-height:1.2; }
-  .wk { margin:26px 4px 12px; }
-  .wk h2 { margin:0; font-size:15px; font-weight:700; color:var(--accent-2); }
-  .wk b { display:block; margin-top:2px; font-size:26px; font-weight:800; letter-spacing:-.01em; line-height:1.2; }
-  .wk p { margin:2px 0 0; font-size:15px; color:var(--muted); }
-  .duo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
-  .tile { min-height:186px; border-radius:22px; padding:16px; display:flex; flex-direction:column; align-items:flex-start; text-decoration:none; background:var(--accent-2); color:#fff; box-shadow:var(--shadow); }
-  .tile i { width:44px; height:44px; border-radius:50%; background:#FACC15; color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; font-style:normal; margin-bottom:16px; }
-  .tile b { margin-top:auto; font-size:20px; font-weight:700; } .tile span { margin-top:2px; font-size:14px; font-weight:600; color:#E3EAFB; } .tile em { margin-top:10px; font-size:14px; font-weight:700; font-style:normal; color:#FACC15; }
-  .tile.done { background:#fff; color:var(--ink); } .tile.done i { background:#DCFCE7; color:#166534; } .tile.done span { color:#166534; } .tile.done em { color:var(--accent); }
-  .once { margin:-8px 0 16px; font-size:15px; line-height:1.45; color:var(--muted); }
-  .bcard2 { background:#fff; border-radius:20px; padding:18px 16px; box-shadow:var(--shadow); margin-top:12px; position:relative; }
-  .bcard2 h2 { margin:0; font-size:18px; font-weight:700; }
-  .bcard2 .hint { margin:4px 0 14px; font-size:14px; line-height:1.45; color:var(--muted); }
-  .primary, .second { display:flex; align-items:center; justify-content:center; width:100%; min-height:50px; padding:0 16px; border-radius:14px; font-size:16px; font-weight:700; text-decoration:none; border:0; }
+  .idc dt { font-size:12px; line-height:1.25; color:#C7D4F5; } .idc dd { margin:0; font-size:19px; font-weight:800; line-height:1.15; } .idc dd small { font-size:13px; font-weight:600; opacity:.8; }
+  .wk { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 8px; margin:16px 4px 8px; }
+  .wk b { font-size:19px; font-weight:800; letter-spacing:-.01em; line-height:1.25; }
+  .wk p { flex-basis:100%; margin:0; font-size:14px; line-height:1.35; color:var(--muted); }
+  .wk span { margin-left:auto; font-size:13px; font-weight:600; color:var(--accent-2); }
+  .duo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:8px; }
+  .tile { min-height:60px; border-radius:16px; padding:10px 12px; display:flex; align-items:center; gap:10px; text-decoration:none; background:var(--accent-2); color:#fff; box-shadow:var(--shadow); }
+  .tile i { width:34px; height:34px; border-radius:50%; background:#FACC15; color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:800; font-style:normal; flex-shrink:0; }
+  .tile span { min-width:0; font-size:12.5px; font-weight:600; line-height:1.3; color:#E3EAFB; } .tile b { display:block; font-size:15px; font-weight:700; color:#fff; }
+  .tile.done { background:#fff; } .tile.done i { background:#DCFCE7; color:#166534; } .tile.done span { color:#166534; } .tile.done b { color:var(--ink); }
+  .once { margin:-6px 0 12px; font-size:14px; line-height:1.4; color:var(--muted); }
+  .bcard2 { background:#fff; border-radius:16px; padding:12px 14px; box-shadow:var(--shadow); margin-top:8px; position:relative; }
+  .bcard2 h2 { margin:0; font-size:15px; font-weight:700; }
+  .bcard2 .hint { margin:2px 0 8px; font-size:13px; line-height:1.4; color:var(--muted); }
+  .primary, .second { display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; padding:0 14px; border-radius:12px; font-size:15px; font-weight:700; text-decoration:none; border:0; }
   .primary { background:var(--accent); color:#fff; }
   .second { background:var(--soft); color:var(--accent); }
   .primary + .second, .second + .second { margin-top:8px; }
-  .check { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; margin-top:8px; border:0; background:transparent; font-size:16px; font-weight:600; text-align:left; padding:0 2px; }
+  .check { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; margin-top:0; border:0; background:transparent; font-size:15px; font-weight:600; text-align:left; padding:0 2px; }
   .check span { width:26px; height:26px; border-radius:8px; border:2px solid #8C9AB8; display:flex; align-items:center; justify-content:center; color:transparent; flex-shrink:0; }
   .check[aria-pressed="true"] span { background:var(--green); border-color:var(--green); color:#fff; }
   .score { float:right; font-size:14px; font-weight:700; color:#166534; background:#DCFCE7; border-radius:99px; padding:3px 10px; }
-  #vcanvas { display:block; width:min(100%,250px); height:auto; margin:0 auto; border-radius:16px; }
-  .themes { display:flex; justify-content:center; gap:12px; margin:14px 0; }
-  .themes button { width:44px; height:44px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line); padding:0; }
-  .themes button[aria-pressed="true"] { box-shadow:0 0 0 3px var(--accent); }
+  #vcanvas { display:block; width:96px; height:auto; border-radius:10px; flex-shrink:0; }
+  .themes { display:flex; gap:2px; margin:0 0 8px -4px; }
+  .themes button { width:44px; height:44px; border:5px solid #fff; border-radius:50%; background-clip:padding-box !important; padding:0; position:relative; }
+  .themes button[aria-pressed="true"] { box-shadow:inset 0 0 0 2px #fff, 0 0 0 2px var(--accent); }
 
   /* Lettura e quiz a schermo intero */
   .bar { position:sticky; top:0; z-index:5; margin:0 -16px; padding:calc(env(safe-area-inset-top) + 8px) 8px 8px; background:var(--bg); display:flex; align-items:center; gap:6px; }
   .bar button { width:44px; height:44px; border:0; background:transparent; border-radius:12px; display:flex; align-items:center; justify-content:center; }
-  .bar h1 { margin:0; font-size:18px; font-weight:700; outline:none; }
+  .bar h1 { margin:0; font-size:16px; font-weight:700; outline:none; }
   .bar small { margin-left:auto; padding-right:12px; font-size:14px; font-weight:600; color:var(--muted); }
-  .text { margin:8px 0 28px; font-size:18px; line-height:1.65; }
-  .text .th { margin:0 0 18px; font-size:26px; font-weight:800; line-height:1.2; letter-spacing:-.01em; text-wrap:balance; }
+  .text { margin:4px 0 20px; font-size:17px; line-height:1.6; }
+  .text .th { margin:0 0 12px; font-size:21px; font-weight:800; line-height:1.25; letter-spacing:-.01em; text-wrap:balance; }
   .text p { margin:0 0 10px; }
   .text sup { font-size:12px; font-weight:700; color:var(--accent-2); margin-right:5px; line-height:0; }
   .src { font-size:13px; color:var(--muted); margin:18px 0 0; text-align:center; }
-  .steps { display:flex; gap:6px; margin:6px 0 24px; }
+  .steps { display:flex; gap:5px; margin:4px 0 16px; }
   .steps i { flex:1; height:6px; border-radius:6px; background:#CFD9EE; }
   .steps .now { background:var(--accent); } .steps .ok { background:var(--green); } .steps .no { background:#DC2626; }
-  .quest { margin:0 0 20px; font-size:23px; font-weight:700; line-height:1.3; text-wrap:balance; outline:none; }
-  .opt { display:flex; align-items:center; gap:12px; width:100%; min-height:58px; padding:12px 16px; margin-bottom:10px; border-radius:16px; border:2px solid transparent; background:#fff; box-shadow:var(--shadow); font-size:16px; font-weight:600; line-height:1.35; text-align:left; }
+  .quest { margin:0 0 14px; font-size:19px; font-weight:700; line-height:1.3; text-wrap:balance; outline:none; }
+  .opt { display:flex; align-items:center; gap:10px; width:100%; min-height:48px; padding:10px 14px; margin-bottom:8px; border-radius:14px; border:2px solid transparent; background:#fff; box-shadow:var(--shadow); font-size:15px; font-weight:600; line-height:1.35; text-align:left; }
   .opt span { flex:1; }
   .opt[disabled] { cursor:default; color:var(--muted); box-shadow:none; }
   .opt.ok { border-color:var(--green); background:#EAF8EE; color:#14532D; }
   .opt.no { border-color:#DC2626; background:#FDECEC; color:#7F1D1D; }
   .opt.no span { text-decoration:line-through; }
-  .why { background:#fff; border-radius:16px; padding:14px 16px; margin:16px 0; font-size:15px; line-height:1.55; }
+  .why { background:#fff; border-radius:14px; padding:12px 14px; margin:12px 0; font-size:14px; line-height:1.5; }
   .why b { display:block; margin-bottom:4px; font-size:16px; }
   .why cite { display:block; margin-top:6px; font-style:normal; font-size:14px; font-weight:700; color:var(--accent); }
-  .result { text-align:center; padding:12px 0 22px; }
-  .result .big { font-size:64px; font-weight:800; line-height:1; letter-spacing:-.03em; color:var(--accent); }
-  .result h2 { margin:12px 0 4px; font-size:24px; outline:none; }
-  .result p { margin:0; font-size:16px; color:var(--muted); line-height:1.5; }
-  .rev { background:#fff; border-radius:16px; padding:4px 16px; margin:20px 0 0; }
-  .rev div { padding:12px 0; font-size:15px; line-height:1.45; }
+  .result { text-align:center; padding:6px 0 14px; }
+  .result .big { font-size:44px; font-weight:800; line-height:1; letter-spacing:-.03em; color:var(--accent); }
+  .result h2 { margin:8px 0 2px; font-size:20px; outline:none; }
+  .result p { margin:0; font-size:14px; color:var(--muted); line-height:1.45; }
+  .rev { background:#fff; border-radius:16px; padding:2px 14px; margin:12px 0 0; }
+  .rev div { padding:10px 0; font-size:14px; line-height:1.4; }
   .rev div + div { border-top:1px solid #EEF1F8; }
   .rev b { display:block; }
-  .rev em { font-style:normal; color:#166534; font-weight:600; } .rev s { color:#B91C1C; margin-right:6px; }
+  .rev em { font-style:normal; color:#166534; font-weight:700; } .rev s { color:#B91C1C; } .rev p { margin:3px 0 0; } .rev .sol { color:var(--muted); } .rev .chi { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; font-size:13px; font-weight:600; } .rev .chi span { display:inline-flex; align-items:center; gap:6px; line-height:20px; } .rev .chi .pal svg { display:block; }
+  .pal { width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; } .pal.si { background:#16A34A; } .pal.no { background:#DC2626; }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
   .notice svg { color:var(--accent); }
   .colori { display:flex; align-items:center; gap:12px; margin-top:16px; font-size:16px; font-weight:600; }
@@ -236,7 +237,7 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   [data-colore="rosa"] .idc dl { border-color:#E3B3C2; }
   [data-colore="rosa"] .who button { background:#FDF1F4; color:#4A2334; }
   [data-colore="rosa"] .ava { background:#fff; color:#96506A; }
-  [data-colore="rosa"] .nameform div > button { background:#96506A; color:#fff; }
+  [data-colore="rosa"] .nameform div > button:not(.ghost) { background:#96506A; color:#fff; }
   [data-colore="rosa"] .cell.past { color:#B7A0AB; }
   [data-colore="rosa"] .cell.sel { box-shadow:0 6px 14px rgba(150,80,106,.28); }
   [data-colore="rosa"] .legend button:not([aria-pressed="true"]) { color:#5E4152; }
@@ -244,9 +245,69 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   [data-colore="rosa"] .check span { border-color:#B98A9C; }
   [data-colore="rosa"] .steps i:not(.now):not(.ok):not(.no) { background:#F0D3DC; }
   [data-colore="rosa"] .tile:not(.done) { background:#F3CCD8; color:#4A2334; }
-  [data-colore="rosa"] .tile:not(.done) :is(span, em) { color:#74405A; }
+  [data-colore="rosa"] .tile:not(.done) span { color:#74405A; } [data-colore="rosa"] .tile:not(.done) b { color:#4A2334; }
   [data-colore="rosa"] .tile:not(.done) i { background:#fff; color:#96506A; }
   [data-colore="rosa"] :is(a, button):focus-visible { outline-color:#C77F99; }
+  /* Account, classifica e pagina riservata */
+  .nameform select { width:100%; height:48px; border:0; border-radius:14px; padding:0 14px; font:600 16px 'DM Sans',system-ui,sans-serif; color:var(--ink); background:#fff; }
+  .nameform select + p { margin-top:14px !important; }
+  .nameform .ghost, a.ghost { display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; margin-top:14px; border-radius:14px; border:1.5px solid currentColor; background:transparent; color:inherit; font-size:15px; font-weight:600; text-decoration:none; }
+  .wait { margin:16px 0 0; padding:12px 14px; border-radius:14px; background:#FEF9C3; color:#422006; font-size:14px; font-weight:600; line-height:1.4; }
+  .err, .nameform p.err { margin:12px 0 0; padding:10px 14px; border-radius:12px; background:#FDECEC; color:#7F1D1D; font-size:14px; font-weight:600; line-height:1.4; }
+  .opt.sel { border-color:var(--accent); } .opt[aria-disabled="true"] { cursor:default; }
+  .rank { margin:0 0 8px; }
+  .rank ol { list-style:none; margin:4px -6px 0; padding:0; }
+  .rank li { display:flex; align-items:center; gap:10px; min-height:36px; padding:0 8px; border-radius:10px; font-size:14px; }
+  .rank li b { width:22px; font-variant-numeric:tabular-nums; color:var(--accent-2); } .rank li span { flex:1; min-width:0; } .rank li em { font-style:normal; font-size:14px; color:var(--muted); }
+  .rank li.io { background:var(--soft); font-weight:700; } .rank li.gap { margin-top:12px; }
+  .gate { margin-top:20px; }
+  .grow { display:flex; align-items:center; gap:8px; min-height:50px; padding:4px 0; font-size:15px; font-weight:600; } .grow + .grow { border-top:1px solid var(--line); }
+  .grow span { flex:1; min-width:0; } .grow small { display:block; font-size:13px; font-weight:500; color:var(--muted); }
+  .grow button { min-height:44px; padding:0 12px; border:0; border-radius:12px; background:var(--soft); color:var(--accent); font-size:14px; font-weight:700; } .grow button.no { background:#FDECEC; color:#7F1D1D; }
+  .gnum { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0 4px; } .gnum dd { margin:0; font-size:22px; font-weight:800; line-height:1.1; color:var(--accent); } .gnum dt { font-size:13px; line-height:1.3; color:var(--muted); }
+  .gbar { display:grid; grid-template-columns:1fr auto; gap:4px 8px; margin-top:12px; font-size:14px; } .gbar i { grid-column:1/-1; height:8px; border-radius:8px; background:var(--accent-2); }
+  .gq { padding:12px 0; font-size:15px; line-height:1.4; } .gq + .gq { border-top:1px solid var(--line); } .gq b, .gq em, .gq small { display:block; } .gq em { font-style:normal; font-weight:600; color:#166534; } .gq small { font-size:13px; color:var(--muted); }
+  .gadd { margin-top:14px; padding-top:14px; border-top:1px solid var(--line); } .gadd label { font-size:15px; font-weight:700; } .gadd div { display:flex; gap:8px; margin-top:8px; }
+  .gadd input { flex:1; min-width:0; height:50px; border:1.5px solid #8C9AB8; border-radius:14px; padding:0 14px; font:500 16px 'DM Sans',system-ui,sans-serif; color:var(--ink); background:#fff; } .gadd .primary { width:auto; }
+  [data-colore="rosa"] .nameform .ghost { background:transparent; color:#4A2334; }
+  .fin { padding:0; }
+  .fin summary { display:flex; align-items:center; gap:8px; min-height:48px; padding:0 14px; cursor:pointer; list-style:none; border-radius:20px; }
+  .fin summary::-webkit-details-marker { display:none; }
+  .fin summary h2 { flex:1; min-width:0; } .fin summary small { font-size:13px; font-weight:600; color:var(--muted); }
+  .fin summary svg { flex-shrink:0; color:var(--accent); transition:transform .2s ease; } .fin[open] summary svg { transform:rotate(180deg); }
+  .fin summary:focus-visible { outline:3px solid #7C9BEF; outline-offset:2px; }
+  .fin > div { padding:0 14px 12px; }
+  .vcard { display:flex; gap:14px; align-items:center; } .vside { flex:1; min-width:0; }
+  /* Sfide */
+  .sfcard { display:flex; align-items:center; gap:10px; min-height:60px; margin:0 0 8px; padding:10px 14px 10px 12px; border-radius:16px; background:#FACC15; color:#2B2300; text-decoration:none; box-shadow:var(--shadow); }
+  .sfcard > i { width:34px; height:34px; border-radius:50%; background:#fff; color:#1E3A8A; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .sfcard > span { flex:1; min-width:0; } .sfcard b { display:block; font-size:15px; line-height:1.3; } .sfcard small { display:block; font-size:12.5px; font-weight:600; line-height:1.3; }
+  .sfcard em { display:flex; align-items:baseline; gap:4px; font-style:normal; font-size:20px; font-weight:800; line-height:1; }
+  [data-colore="rosa"] .sfcard { background:#EDBFCD; color:#3B1F2B; } [data-colore="rosa"] .sfcard > i { color:#96506A; }
+  .sftop { margin-top:4px; } .sftop > p:last-child { margin:6px 0 0; font-size:13px; }
+  .gobtn { display:flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px; background:var(--accent); color:#fff; font-size:15px; font-weight:700; text-decoration:none; }
+  a.grow { color:inherit; text-decoration:none; } .delta { font-size:20px; font-weight:800; color:var(--muted); } .delta.v { color:#166534; } .delta.p { color:#B91C1C; }
+  .nuova { margin-left:8px; padding:2px 8px; border-radius:99px; background:#DC2626; color:#fff; font-size:12px; font-style:normal; font-weight:700; }
+  #sfform label { display:block; margin:8px 0; font-size:15px; font-weight:600; } #sfform select { width:100%; height:50px; border:1.5px solid #8C9AB8; border-radius:14px; padding:0 14px; font:600 16px 'DM Sans',system-ui,sans-serif; color:var(--ink); background:#fff; } #sfform .primary { margin-top:10px; }
+  .regole { margin:0; padding-left:20px; font-size:15px; line-height:1.5; } .regole li + li { margin-top:6px; }
+  .result h2.vs { margin:2px 0 6px; font-size:26px; font-weight:800; line-height:1.15; }
+  .duello { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; } .duello span { padding:10px 8px; border-radius:14px; background:#fff; box-shadow:var(--shadow); font-size:14px; font-weight:600; } .duello b { display:block; font-size:32px; font-weight:800; line-height:1.1; } .duello .su { background:var(--accent); color:#fff; }
+  .tempo { display:flex; align-items:center; gap:12px; margin:6px 0 22px; } .tempo > div { flex:1; height:12px; border-radius:12px; background:var(--soft); overflow:hidden; } .tempo i { display:block; height:100%; border-radius:12px; background:var(--accent-2); } .tempo b { width:34px; font-size:24px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
+  .tempo.poco i { background:#DC2626; } .tempo.poco b { color:#B91C1C; }
+  #v-sub .rank { margin-top:8px; }
+  /* Presenze agli eventi */
+  .pres { position:relative; margin-top:6px; }
+  .pres summary { display:inline-flex; align-items:center; gap:5px; min-height:44px; margin-bottom:-6px; font-size:14px; font-weight:700; color:var(--accent-2); cursor:pointer; list-style:none; } .pres summary::-webkit-details-marker { display:none; } .pres details[open] > summary > svg { transform:rotate(180deg); } .pres details[open] > summary { margin-bottom:4px; }
+  .pconta { margin:10px 0 2px; font-size:13px; color:var(--muted); } .pconta b { color:var(--ink); font-size:15px; }
+  .pvoto { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .pvoto button { display:flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:0 6px; border:1.5px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font-size:14px; font-weight:700; }
+  .pvoto button[aria-pressed="true"][data-v="true"] { background:#16703A; border-color:#16703A; color:#fff; } .pvoto button[aria-pressed="true"][data-v="false"] { background:#5B6478; border-color:#5B6478; color:#fff; }
+  .pvoto button:disabled { opacity:.6; }
+  .pinfo { margin:0; font-size:13px; line-height:1.45; color:var(--muted); } .pinfo a { color:var(--accent-2); font-weight:700; }
+  .pshare { position:absolute; top:0; right:0; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 2px 0 10px; border:0; background:transparent; color:var(--accent-2); font-size:14px; font-weight:700; }
+  .pnomi { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+  .pnomi p, .gpres p { margin:0 0 8px; font-size:14px; line-height:1.45; } .pnomi p b, .gpres p b { display:block; font-size:13px; color:var(--muted); }
+  .gpres + .gpres { border-top:1px solid var(--line); padding-top:10px; } .gpres h3 { margin:0 0 6px; font-size:14px; line-height:1.35; } .gpres h3 small { display:block; font-weight:500; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -290,12 +351,13 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
 <div id="v-bib" hidden>
   <section class="idc" id="idc"></section>
   <div id="bcards"></div>
-  <section class="bcard2" aria-labelledby="vsh">
-    <h2 id="vsh">Versetto da condividere</h2>
-    <p class="hint">Scegli lo sfondo e mandalo agli amici o mettilo nello stato.</p>
+  <div id="brank"></div>
+  <section class="bcard2 vcard" aria-labelledby="vsh">
     <canvas id="vcanvas" width="1080" height="1920" role="img"></canvas>
+    <div class="vside"><h2 id="vsh">Versetto da condividere</h2>
+    <p class="hint">Scegli lo sfondo.</p>
     <div class="themes" role="group" aria-label="Sfondo" id="themes"></div>
-    <button class="primary" id="vshare">Condividi il versetto</button>
+    <button class="primary" id="vshare">Condividi</button></div>
   </section>
   <div id="bpast"></div>
 </div>
@@ -937,6 +999,7 @@ function render(dir) {
           <h3>${esc(e.title)}</h3>
           <div class="meta">${e.time ? `<span>${ICON_CLOCK}${esc(e.time)}</span>` : ''}${!e.place ? '' : mapsURL(e.place) ? `<a class="maplink" href="${mapsURL(e.place)}" target="_blank" rel="noopener" aria-label="${esc(e.place)}, apri in Google Maps">${ICON_PIN}<u>${esc(e.place)}</u>${ICON_OUT}</a>` : `<span>${ICON_PIN}${esc(e.place)}</span>`}</div>
           ${e.desc ? `<p class="desc">${esc(e.desc)}</p>` : ''}
+          ${presHTML(e)}
         </div>
       </article>`).join('');
   } else {
@@ -954,6 +1017,41 @@ function render(dir) {
       <span class="t"><i class="${dotOf(e)}"></i><span>${e.bday ? 'Compleanno di ' : ''}${esc(e.title)}</span></span>
       <span class="h">${esc(e.time)}</span></button>`).join('') + '</div>' : filter ? '<p class="sect">Nessuna data in programma</p>' : '';
 }
+
+/* Presenze: si risponde solo nel mese prima dell'evento. I nomi li riceve solo il telefono della guida. */
+let presenze = {}, presErr = '', apriData = null;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const chiave = e => `${iso(e.date)}|${dotOf(e)}${dotOf(e) === 'bl' ? '|' + e.title : ''}`.slice(0, 140);
+const mesePrima = d => { const a = new Date(d.getFullYear(), d.getMonth() - 1, d.getDate()); return a.getDate() === d.getDate() ? a : new Date(d.getFullYear(), d.getMonth(), 0); };
+const nomi = (t, l) => `<p><b>${t} (${l.length})</b>${l.length ? esc(l.join(', ')) : 'Nessuno'}</p>`;
+const ICON_SHARE = svg('<path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/>', 'currentColor', 17);
+function presHTML(e) {
+  const k = chiave(e), p = presenze[k] || { si: 0, io: null }, apre = mesePrima(e.date), id = esc(k);
+  const scelta = (v, t) => `<button data-pres="${id}" data-v="${v}" aria-pressed="${p.io === v}">${p.io === v ? svg(v ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M7 7l10 10M17 7L7 17"/>', 'currentColor', 16) : ''}${t}</button>`;
+  const voto = apre > today ? `<p class="pinfo">Potrai rispondere dal ${apre.getDate()} ${MESI[apre.getMonth()].toLowerCase()}.</p>`
+    : !tok ? '<p class="pinfo">Per rispondere <a href="#bibbia">entra con il tuo nome</a>.</p>'
+    : io && io.stato !== 'confermato' ? '<p class="pinfo">Appena Eduardo ti conferma, puoi dire se partecipi.</p>'
+    : `<div class="pvoto" role="group" aria-label="Partecipi?">${scelta(true, 'Parteciperò')}${scelta(false, 'Non parteciperò')}</div>`;
+  const conta = apre <= today || p.si ? `<p class="pconta">${p.si ? `<b>${p.si}</b> ${p.si === 1 ? 'partecipante' : 'partecipanti'}` : 'Ancora nessun partecipante'}</p>` : '';
+  return `<div class="pres"><details data-fin="v-${id}"${aperte.has('v-' + k) ? ' open' : ''}><summary>Partecipazione${p.io ? `<i class="pal si" role="img" aria-label="partecipi">${svg('<path d="M6 12.5l4 4L18 8"/>', 'currentColor', 14)}</i>` : ''}${svg('<path d="M6 9l6 6 6-6"/>', 'currentColor', 17)}</summary>
+    ${voto}${presErr ? `<p class="err" role="alert">${esc(presErr)}</p>` : ''}${conta}${p.vengono ? `<div class="pnomi">${nomi('Partecipano', p.vengono)}${nomi('Non partecipano', p.non_vengono)}</div>` : ''}</details><button class="pshare" data-evshare="${id}">${ICON_SHARE}Condividi</button></div>`;
+}
+async function caricaPresenze() {
+  try { const x = await rpc('gp_presenze', { gettone: tok || '' }); presenze = x.eventi || {}; if (year !== undefined && !$('v-cal').hidden) render(); } catch (e) {}
+}
+async function partecipa(k, v, btn) {
+  presErr = ''; btn.parentNode.querySelectorAll('button').forEach(b => { b.disabled = true; });
+  const viene = (presenze[k] || {}).io === v ? null : v; // un secondo tocco toglie la risposta
+  let x; try { x = await rpc('gp_partecipa', { gettone: tok, evento: k, giorno: k.slice(0, 10), viene }); } catch (e) { x = { errore: NORETE }; }
+  if (x.eventi) presenze = x.eventi; else presErr = x.errore || 'Entra di nuovo con il tuo nome per rispondere.';
+  render(); presErr = '';
+}
+function condividiEvento(k) {
+  const e = events.find(x => !x.bday && chiave(x) === k); if (!e) return;
+  shareText(`*Pace di Dio a tutti,*\n${dateLong(e.date)}\n${e.title}${e.time ? ` alle ${e.time}` : ''}\nvi aspettiamo!\n\n${APP_URL}#giorno-${iso(e.date)}`);
+}
+// Link di un evento: apre il calendario su quel giorno.
+function vaiAlGiorno() { if (apriData && year !== undefined) { const d = apriData; apriData = null; if (filter) setFilter(''); goTo(d < today ? today : d); } }
 
 function setFilter(f) {
   filter = f && f !== filter ? f : null;
@@ -1006,7 +1104,7 @@ gridEl.addEventListener('touchend', e => {
 function start(rows, fromCache) {
   events = toEvents(rows);
   if (year === undefined) { year = today.getFullYear(); month = today.getMonth(); pickDefaultDay(); }
-  renderNext(); render();
+  renderNext(); render(); vaiAlGiorno();
   const now = new Date();
   document.getElementById('foot').textContent = fromCache ? 'Senza connessione: eventi salvati sul telefono.' : `Aggiornato alle ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 }
@@ -1022,12 +1120,47 @@ document.getElementById('vref').textContent = vRef;
 const $ = id => document.getElementById(id);
 const WEEK0 = Math.round(Date.UTC(2026, 11, 21) / 86400000); // lunedì della prima settimana
 const curWeek = Math.max(0, Math.floor((dayNum - WEEK0) / 7));
+// Numero della settimana nell'anno: riparte da 1 a inizio gennaio.
+const annoSett = (() => {
+  const gio = new Date((WEEK0 + curWeek * 7 + 3) * 86400000), y = gio.getUTCFullYear();
+  const n = d => Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 604800000) + 1;
+  const ult = new Date(Date.UTC(y, 11, 28)); ult.setUTCDate(28 + 3 - (ult.getUTCDay() + 6) % 7);
+  return `Settimana ${n(gio)} di ${n(ult)}`;
+})();
 const APP_URL = location.href.split('#')[0];
 let store = {};
 try { store = JSON.parse(localStorage.getItem('gp-bibbia') || '{}') || {}; } catch (e) {}
 const got = w => store[w] || {};
 function save(w, data) { store[w] = { ...got(w), ...data }; try { localStorage.setItem('gp-bibbia', JSON.stringify(store)); } catch (e) {} markTodo(); }
-function markTodo() { $('todo').hidden = !!got(curWeek).l && got(curWeek).q !== undefined; }
+let tok = '', io = null;
+function markTodo() { $('todo').hidden = !!got(curWeek).l && got(curWeek).q !== undefined && !(io && io.sfide); }
+
+/* ---------- Account: codice del gruppo, nome e PIN ---------- */
+// Questa chiave è pubblica per natura: da sola non apre nessuna tabella.
+const API = 'https://lbkxwmigtzcjdtcborhk.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_CHbmem20pwqnPwG_PtES3Q_HveWChgy', NQ = 5;
+async function rpc(fn, body) {
+  const x = await fetch(API + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!x.ok) throw new Error(x.status);
+  const t = await x.text(); return t ? JSON.parse(t) : null;
+}
+const NORETE = 'Non riesco a collegarmi. Controlla la connessione e riprova.';
+const put = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+try { tok = localStorage.getItem('gp-gettone') || ''; io = tok ? JSON.parse(localStorage.getItem('gp-io') || 'null') : null; } catch (e) {}
+const visita = parte => { rpc('gp_visita', { parte }).catch(() => {}); };
+function dimentica() { tok = ''; io = null; sfide = null; presenze = {}; store = {}; put('gp-gettone', null); put('gp-io', null); put('gp-bibbia', null); markTodo(); }
+// Prende i dati online e li mette sul telefono. Restituisce false se l'accesso non vale più.
+async function sync() {
+  if (!tok) return false;
+  const mio = tok, x = await rpc('gp_io', { gettone: tok });
+  if (mio !== tok) return false;
+  if (x.fuori) { dimentica(); return false; }
+  const s = {};
+  for (const [w, q] of Object.entries(x.risultati)) s[w] = { n: q.fatte, ...(q.completo && { q: q.punti }) };
+  for (const w of x.letture) s[w] = { ...s[w], l: true };
+  for (const w in store) if (got(w).l && !(s[w] || {}).l) { s[w] = { ...s[w], l: true }; rpc('gp_lettura', { gettone: tok, settimana: +w, letto: true }).catch(() => {}); }
+  io = x; store = s; put('gp-io', JSON.stringify(x)); put('gp-bibbia', JSON.stringify(s)); markTodo();
+  return true;
+}
 const chapter = w => window.BIBBIA[w % window.BIBBIA.length];
 function weekRange(w) {
   const d = n => new Date((WEEK0 + w * 7 + n) * 86400000), a = d(0), b = d(6);
@@ -1039,7 +1172,7 @@ const checkBtn = (w, label) => `<button class="check" data-read="${w}" aria-pres
 
 let loading = null;
 const loadBible = () => loading ||= new Promise((ok, no) => {
-  const t = document.createElement('script'); t.src = 'bibbia.js?v=2'; t.onload = ok;
+  const t = document.createElement('script'); t.src = 'capitoli.js?v=1'; t.onload = ok;
   t.onerror = () => { loading = null; no(); }; document.head.appendChild(t);
 });
 
@@ -1048,40 +1181,61 @@ function myStats() {
   const done = Object.keys(store).map(Number).filter(w => w <= curWeek && got(w).q !== undefined).sort((a, b) => a - b);
   return { done, ok: done.reduce((n, w) => n + got(w).q, 0), tot: done.length * 5, full: done.filter(w => got(w).q === 5).length, read: Object.keys(store).filter(w => got(w).l).length };
 }
-let myName = '', editName = false;
-try { myName = localStorage.getItem('gp-nome') || ''; } catch (e) {}
+let editCard = false, log = { step: 1 };
 function renderCard() {
-  const s = myStats(), one = (n, a, b) => n === 1 ? a : b;
+  const s = myStats(), one = (n, a, b) => n === 1 ? a : b, vecchi = !tok && s.done.length;
   const ico = (p, z) => svg(p, 'currentColor', z);
-  $('idc').innerHTML = (!myName || editName ? `
-    <form class="nameform" id="nameform"><label for="nm">Come ti chiami?</label><p>Basta il nome o un soprannome. Resta solo su questo telefono.</p>
-      <div><input id="nm" maxlength="20" autocomplete="off" autocapitalize="words" value="${esc(myName)}" required><button>Salva</button></div>
-      <p class="colori" role="group" aria-label="Colore dell’app"><span>Colore</span>${[['blu', 'cb', 'Blu'], ['rosa', 'cr', 'Rosa']].map(([c, k, n]) => `<button type="button" class="${k}" data-colore-set="${c}" aria-label="${n}" aria-pressed="${document.documentElement.dataset.colore === c}">${ico('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 22)}</button>`).join('')}</p></form>` : `
-    <div class="who"><span class="ava" aria-hidden="true">${esc([...myName][0].toUpperCase())}</span>
-      <div><h1 id="bref" tabindex="-1">${esc(myName)}</h1><p>Settimana ${curWeek % 52 + 1} di 52</p></div>
-      <button data-rename aria-label="Cambia nome e colore">${ico('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', 20)}</button></div>`) + `
-    <p class="big1"><b>${s.ok}</b>${s.done.length ? `${one(s.ok, 'Punto', 'Punti')} su ${s.tot}` : 'Punti: fai il primo quiz!'}</p>
-    <dl><div><dt>${one(s.done.length, 'Quiz fatto', 'Quiz fatti')}</dt><dd>${s.done.length}</dd></div>
+  const colori = `<p class="colori" role="group" aria-label="Colore dell’app"><span>Colore</span>${[['blu', 'cb', 'Blu'], ['rosa', 'cr', 'Rosa']].map(([c, k, n]) => `<button type="button" class="${k}" data-colore-set="${c}" aria-label="${n}" aria-pressed="${document.documentElement.dataset.colore === c}">${ico('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 22)}</button>`).join('')}</p>`;
+  const err = log.err ? `<p class="err" role="alert">${esc(log.err)}</p>` : '';
+  let top;
+  if (tok) {
+    const nome = io ? io.nome : '…';
+    top = `<div class="who"><span class="ava" aria-hidden="true">${esc([...nome][0].toUpperCase())}</span>
+      <div><h1 id="bref" tabindex="-1">${esc(nome)}</h1><p>${annoSett}</p></div>
+      <button data-editcard aria-expanded="${editCard}" aria-label="Colore e uscita">${ico(editCard ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', 20)}</button></div>`
+      + (editCard ? `<div class="nameform">${colori}<button type="button" class="ghost" data-esci>Esci da questo telefono</button></div>` : '')
+      + (io && io.stato === 'in_attesa' ? '<p class="wait">Aspetti la conferma di Eduardo. Intanto puoi già fare il quiz.</p>' : '')
+      + (io && io.guida ? '<a class="ghost" href="#guida">Apri la pagina riservata</a>' : '');
+  } else if (log.step === 1) {
+    top = `<form class="nameform" id="codeform"><label for="cod">Entra nel gruppo</label><p>${vecchi ? 'I punti che hai già fatto restano tuoi.' : 'Serve per fare il quiz e vedere la classifica.'} Il codice te lo dà Eduardo.</p>
+      <div><input id="cod" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Codice del gruppo" value="${esc(log.codice || '')}" required><button>Avanti</button></div>${err}${colori}</form>`;
+  } else {
+    const x = log.nomi.find(n => n.id === log.chi);
+    top = `<form class="nameform" id="pinform"><label for="chi">Chi sei?</label><p>Scegli il tuo nome dalla lista.</p>
+      <select id="chi" required><option value="">Il tuo nome</option>${log.nomi.map(n => `<option value="${n.id}"${n.id === log.chi ? ' selected' : ''}>${esc(n.nome)}</option>`).join('')}</select>
+      <p id="pinhint">${pinHint(x)}</p>
+      <div><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="PIN di 4 numeri" aria-describedby="pinhint" placeholder="PIN" required><button>Entra</button></div>${err}
+      <button type="button" class="ghost" data-indietro>Torna al codice</button></form>`;
+  }
+  $('idc').innerHTML = top + (tok || vecchi ? `
+    <dl><div><dt>${one(s.ok, 'Punto', 'Punti')}</dt><dd>${s.ok}${s.tot ? `<small>/${s.tot}</small>` : ''}</dd></div>
+      <div><dt>${one(s.done.length, 'Quiz fatto', 'Quiz fatti')}</dt><dd>${s.done.length}</dd></div>
       <div><dt>${one(s.full, 'Quiz perfetto', 'Quiz perfetti')}</dt><dd>${s.full}</dd></div>
-      <div><dt>${one(s.read, 'Capitolo letto', 'Capitoli letti')}</dt><dd>${s.read}</dd></div></dl>`;
+      <div><dt>${one(s.read, 'Capitolo letto', 'Capitoli letti')}</dt><dd>${s.read}</dd></div></dl>` : '');
+}
+const pinHint = x => !x ? 'Poi scrivi il tuo PIN di 4 numeri.' : x.nuovo ? 'È la prima volta: inventa un PIN di 4 numeri e ricordalo.' : 'Scrivi il tuo PIN di 4 numeri.';
+const nSfide = () => io ? io.sfide || 0 : 0;
+function renderRank() {
+  const c = io && io.stato === 'confermato' ? io.classifica : null;
+  $('brank').innerHTML = !tok || !c ? '' : `<a class="sfcard" href="#sfide"><i>${svg('<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/>', 'currentColor', 20)}</i><span><b>Sfide${nSfide() ? `<i class="nuova">${nSfide()}</i>` : ''}</b><small>Sfida un amico</small></span><em>${io.punti_sfida ?? 50}<small>punti</small></em></a><section class="bcard2 rank"><h2>Classifica dei quiz</h2>${c.length ? `<ol>${c.map((x, i) => `<li class="${x.io ? 'io' : ''}${i === 5 ? ' gap' : ''}"><b>${x.posto}</b><span>${esc(x.nome)}</span><em>${x.punti} ${x.punti === 1 ? 'punto' : 'punti'}</em></li>`).join('')}</ol>` : '<p class="hint">Nessuno ha ancora punti. Comincia tu!</p>'}</section>`;
 }
 
 function renderBible() {
-  const w = curWeek, c = chapter(w), g = got(w), n = c.q.length;
-  renderCard();
-  const BOOK = svg('<path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/>', 'currentColor', 24), OK = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'currentColor', 24);
+  const w = curWeek, c = chapter(w), g = got(w), n = NQ, fatte = g.n ?? (g.a || []).length;
+  renderCard(); renderRank();
+  const BOOK = svg('<path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/>', 'currentColor', 20), OK = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'currentColor', 20);
   const fatto = g.q !== undefined;
   $('bcards').innerHTML = `
-    <div class="wk"><h2>Questa settimana</h2><b>${c.r}</b><p>${c.t}, ${weekRange(w)}</p></div>
+    <div class="wk"><b>${c.r}</b><span>${weekRange(w)}</span><p>${c.t}</p></div>
     <div class="duo">
-      <a class="tile${g.l ? ' done' : ''}" href="#leggi-${w}"><i>${g.l ? OK : BOOK}</i><b>Lettura</b><span>${g.l ? 'Capitolo letto' : `Circa ${Math.max(1, Math.round(c.v.join(' ').split(' ').length / 170))} minuti`}</span><em>${g.l ? 'Rileggi' : 'Leggi ora'}</em></a>
-      <a class="tile${fatto ? ' done' : ''}" href="#quiz-${w}"><i>${fatto ? OK : '?'}</i><b>Quiz</b><span>${fatto ? `${g.q} su ${n}` : g.a ? `Domanda ${g.a.length + 1} di ${n}` : `${n} domande`}</span><em>${fatto ? 'Rivedi le risposte' : g.a ? 'Continua' : 'Inizia ora'}</em></a>
+      <a class="tile${g.l ? ' done' : ''}" href="#leggi-${w}"><i>${g.l ? OK : BOOK}</i><span><b>Lettura</b>${g.l ? 'Letto' : `${Math.max(1, Math.round(c.v.join(' ').split(' ').length / 170))} minuti`}</span></a>
+      <a class="tile${fatto ? ' done' : ''}" href="#quiz-${w}"><i>${fatto ? OK : '?'}</i><span><b>Quiz</b>${fatto ? `${g.q} su ${n}` : fatte ? `Domanda ${fatte + 1} di ${n}` : `${n} domande`}</span></a>
     </div>`;
   let past = '';
   for (let i = w - 1; i >= Math.max(0, w - 51); i--) {
     const p = chapter(i), s = got(i);
     past += `<a class="row" style="text-decoration:none;color:inherit" href="#leggi-${i}"><span class="t"><span><b>${p.r}</b><br><small style="color:var(--muted);font-size:13px">${p.t}</small></span></span>
-      <span class="h">${s.l ? 'Letto' : 'Da leggere'}${s.q !== undefined ? ` · ${s.q}/${p.q.length}` : ''}</span></a>`;
+      <span class="h">${s.l ? 'Letto' : 'Da leggere'}${s.q !== undefined ? ` · ${s.q}/${NQ}` : ''}</span></a>`;
   }
   $('bpast').innerHTML = past ? `<h2 class="sect">Settimane precedenti</h2><div class="list">${past}</div>` : '';
 }
@@ -1096,42 +1250,178 @@ function renderReader(w) {
 }
 
 /* Quiz */
+// Le domande arrivano dal database; la risposta giusta si vede solo dopo aver risposto.
 let quiz = null;
-// Ordine delle risposte mescolato ma sempre uguale per tutti.
-function mixed(w, i) {
-  let h = 2166136261 ^ (w * 7919 + i * 104729);
-  const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
-  const o = [0, 1, 2, 3]; for (let k = 3; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [o[k], o[j]] = [o[j], o[k]]; }
-  return o;
+const avviso = (titolo, testo, bottone) => `<div class="bcard2 gate"><h2>${titolo}</h2><p class="hint">${testo}</p>${bottone}</div>`;
+async function startQuiz(w) {
+  const c = chapter(w), here = location.hash, bar = backBar(`Quiz su ${c.r}`);
+  quiz = null;
+  const entra = () => { $('v-sub').innerHTML = bar + avviso('Entra per fare il quiz', 'Così i tuoi punti restano salvati, anche se cambi telefono.', '<a class="primary" href="#bibbia">Entra con il tuo nome</a>'); };
+  if (!tok) return entra();
+  $('v-sub').innerHTML = bar + '<p class="hint" role="status">Carico le domande…</p>';
+  let x; try { x = await rpc('gp_quiz', { gettone: tok, settimana: w }); } catch (e) { x = { errore: NORETE }; }
+  if (location.hash !== here) return;
+  if (x.fuori) { dimentica(); return entra(); }
+  if (x.errore) { $('v-sub').innerHTML = bar + avviso('Il quiz non si apre', x.errore, '<button class="primary" data-riprova>Riprova</button>'); return; }
+  const d = x.domande, i = d.findIndex(q => q.giusta === undefined);
+  quiz = { w, d, i: i < 0 ? NQ : i }; renderQuiz();
 }
-// Ogni risposta si salva subito: chi esce riprende da dove era, ma non può ricominciare.
-function startQuiz(w) { const a = [...(got(w).a || [])]; quiz = { w, i: got(w).q !== undefined ? 5 : a.length, a }; renderQuiz(); }
+const giuste = () => quiz.d.filter(q => q.giusta !== undefined && q.scelta === q.giusta).length;
 function renderQuiz() {
-  const { w, i, a } = quiz, c = chapter(w), n = c.q.length;
+  const { w, i, d } = quiz, c = chapter(w), n = NQ;
   if (i >= n) return renderResult();
-  const [vn, q, opts] = c.q[i], done = a[i] !== undefined, right = a[i] === 0;
+  const q = d[i], done = q.giusta !== undefined, right = done && q.scelta === q.giusta;
   $('v-sub').innerHTML = backBar(`Quiz su ${c.r}`, `${i + 1} di ${n}`) + `
-    <div class="steps" aria-hidden="true">${c.q.map((_, k) => `<i class="${a[k] === undefined ? (k === i ? 'now' : '') : a[k] === 0 ? 'ok' : 'no'}"></i>`).join('')}</div>
-    <h2 class="quest" tabindex="-1">${esc(q)}</h2>${i === 0 && !done ? '<p class="once">Il quiz si può fare una volta sola. Se non hai ancora letto il capitolo, leggilo prima di rispondere.</p>' : ''}
-    ${mixed(w, i).map(k => `<button class="opt${done && k === 0 ? ' ok' : done && k === a[i] ? ' no' : ''}" data-opt="${k}"${done ? ' disabled' : ''}><span>${esc(opts[k])}</span>${done && k === 0 ? TICK : ''}</button>`).join('')}
-    ${done ? `<div class="why" role="status"><b style="color:${right ? '#166534' : '#B91C1C'}">${right ? 'Giusto!' : 'Non è questa.'}</b>${esc(c.v[vn - 1])}<cite>${c.r}:${vn}</cite></div>
+    <div class="steps" aria-hidden="true">${d.map((x, k) => `<i class="${x.giusta === undefined ? (k === i ? 'now' : '') : x.scelta === x.giusta ? 'ok' : 'no'}"></i>`).join('')}</div>
+    <h2 class="quest" tabindex="-1">${esc(q.testo)}</h2>${i === 0 && !done ? '<p class="once">Il quiz si può fare una volta sola. Se non hai ancora letto il capitolo, leggilo prima di rispondere.</p>' : ''}
+    ${q.opzioni.map((o, k) => `<button class="opt${done && k === q.giusta ? ' ok' : done && k === q.scelta ? ' no' : ''}" data-opt="${k}"${done ? ' disabled' : ''}><span>${esc(o)}</span>${done && k === q.giusta ? TICK : ''}</button>`).join('')}<p class="err" id="qerr" role="alert" hidden></p>
+    ${done ? `<div class="why" role="status"><b style="color:${right ? '#166534' : '#B91C1C'}">${right ? 'Giusto!' : 'Non è questa.'}</b>${esc(c.v[q.versetto - 1])}<cite>${c.r}:${q.versetto}</cite></div>
       <button class="primary" id="qnext">${i + 1 < n ? 'Prossima domanda' : 'Vedi il risultato'}</button>` : ''}`;
 }
+async function answer(k, btn) {
+  const z = quiz, i = z.i, all = [...$('v-sub').querySelectorAll('.opt')];
+  if (z.busy) return; z.busy = true; btn.classList.add('sel'); all.forEach(x => x.setAttribute('aria-disabled', 'true')); $('qerr').hidden = true;
+  let x; try { x = await rpc('gp_rispondi', { gettone: tok, settimana: z.w, numero: i + 1, scelta: k }); } catch (e) { x = { errore: NORETE }; }
+  z.busy = false; if (quiz !== z || !$('qerr')) return;
+  if (x.fuori) { startQuiz(z.w); return; }
+  if (x.errore) { btn.classList.remove('sel'); all.forEach(b => b.removeAttribute('aria-disabled')); $('qerr').textContent = x.errore; $('qerr').hidden = false; return; }
+  Object.assign(z.d[i], x); save(z.w, { n: i + 1, ...(i + 1 === NQ && { q: giuste() }) });
+  if (i + 1 === NQ) sync().catch(() => {});
+  renderQuiz(); const n = $('qnext'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
 function renderResult() {
-  const { w, a } = quiz, c = chapter(w), n = c.q.length, ok = got(w).q;
+  const { w, d } = quiz, c = chapter(w), n = NQ, ok = giuste();
   const msg = ok === n ? ['Perfetto!', 'Hai risposto bene a tutte le domande.'] : ok >= n - 1 ? ['Molto bene!', 'Ne è mancata solo una.'] : ok >= n / 2 ? ['Bene!', 'Rileggi il capitolo: troverai le risposte che ti mancano.'] : ['Quiz finito', `Rileggi ${c.r} con calma: la prossima settimana andrà meglio.`];
   $('v-sub').innerHTML = backBar(`Quiz su ${c.r}`) + `
     <div class="result"><div class="big">${ok}/${n}</div><h2 tabindex="-1">${msg[0]}</h2><p>${msg[1]}</p></div>
     <button class="primary" id="qshare">Condividi nel gruppo</button>
     <a class="second" href="#leggi-${w}">Rileggi ${c.r}</a>
-    <div class="rev">${c.q.map(([vn, q, o], k) => `<div><b>${esc(q)}</b>${a[k] > 0 ? `<s>${esc(o[a[k]])}</s>` : ''}<em>${esc(o[0])}</em></div>`).join('')}</div>`;
+    <div class="rev">${d.map(q => `<div><b>${esc(q.testo)}</b><p class="sol">${c.r}:${q.versetto}: <em>${esc(q.opzioni[q.giusta])}</em></p><p class="chi"><span>Tu ${pallino(q.scelta === q.giusta)}</span>${q.scelta !== q.giusta && q.scelta >= 0 ? `<s>${esc(q.opzioni[q.scelta])}</s>` : ''}</p></div>`).join('')}</div>`;
+}
+
+/* ---------- Sfide: 5 domande uguali per due, 20 secondi l'una ---------- */
+let sfide = null, sfErr = '', gara = null;
+const pallino = si => `<i class="pal ${si ? 'si' : 'no'}" role="img" aria-label="${si ? 'giusta' : 'sbagliata'}">${svg(si ? '<path d="M6 12.5l4 4L18 8"/>' : '<path d="M8 8l8 8M16 8l-8 8"/>', 'currentColor', 14)}</i>`;
+const fermaGara = () => { if (gara) { clearInterval(gara.t); gara = null; } };
+const BAR_SF = () => backBar('Sfide');
+const oreT = n => n <= 1 ? 'meno di un’ora' : `${n} ore`;
+async function startSfide() {
+  const here = location.hash;
+  if (!tok) { $('v-sub').innerHTML = BAR_SF() + avviso('Entra per sfidare gli amici', 'Serve il codice del gruppo e il tuo PIN.', '<a class="primary" href="#bibbia">Entra con il tuo nome</a>'); return; }
+  if (!sfide) $('v-sub').innerHTML = BAR_SF() + '<p class="hint" role="status">Carico le sfide…</p>';
+  let x; try { x = await rpc('gp_sfide', { gettone: tok }); } catch (e) { x = { errore: NORETE }; }
+  if (location.hash !== here) return;
+  if (x.fuori || x.errore) { sfide = null; $('v-sub').innerHTML = BAR_SF() + avviso(x.fuori ? 'Aspetti la conferma' : 'Le sfide non si aprono', x.fuori ? 'Appena Eduardo ti conferma, puoi sfidare gli altri.' : x.errore, '<button class="primary" data-riprova>Riprova</button>'); return; }
+  sfide = x; renderSfide();
+}
+const segno = x => x.stato === 'rifiutata' ? ['Non ha accettato', '0', ''] : x.stato === 'scaduta' ? ['Tempo scaduto', '0', ''] : x.mie > x.sue ? ['Hai vinto', '+5', 'v'] : x.mie < x.sue ? ['Hai perso', x.tolti ? `−${x.tolti}` : '0', 'p'] : ['Pareggio', '0', ''];
+function renderSfide() {
+  const g = sfide, liberi = g.avversari.filter(a => !a.gia);
+  const riga = (id, nome, sotto, bottoni) => `<div class="grow"><span>${esc(nome)}<small>${sotto}</small></span>${bottoni}</div>`;
+  $('v-sub').innerHTML = BAR_SF() + `
+    <section class="idc sftop"><p class="big1"><b>${g.punti}</b>Punti Sfida</p><p>${g.rimaste ? `Puoi lanciare ancora ${g.rimaste} ${g.rimaste === 1 ? 'sfida' : 'sfide'} questa settimana.` : 'Hai lanciato tutte le sfide di questa settimana.'}</p></section>
+    ${sfErr ? `<p class="err" role="alert">${esc(sfErr)}</p>` : ''}
+    ${g.ricevute.length ? `<section class="bcard2"><h2>Ti hanno sfidato</h2>${g.ricevute.map(x => riga(x.id, x.nome, `Hai ancora ${oreT(x.ore)}`, `<a class="gobtn" href="#sfida-${x.id}">${x.iniziata ? 'Continua' : 'Gioca'}</a>${x.iniziata ? '' : `<button class="no" data-sfno="${x.id}">Rifiuta</button>`}`)).join('')}</section>` : ''}
+    ${g.da_finire.length ? `<section class="bcard2"><h2>Da finire</h2>${g.da_finire.map(x => riga(x.id, x.nome, 'Finisci le tue domande per mandare la sfida', `<a class="gobtn" href="#sfida-${x.id}">Continua</a>`)).join('')}</section>` : ''}
+    <section class="bcard2"><h2>Nuova sfida</h2>${!g.avversari.length ? '<p class="hint">Per ora non è entrato nessun altro. Appena entrano gli amici, li trovi qui.</p>' : !g.rimaste ? '<p class="hint">Torna lunedì: avrai altre 3 sfide.</p>' : !liberi.length ? '<p class="hint">Questa settimana hai già sfidato tutti quelli che sono entrati.</p>' : `
+      <form id="sfform"><label for="chi2">Chi vuoi sfidare?</label><select id="chi2" required><option value="">Scegli un nome</option>${g.avversari.map(a => `<option value="${a.id}"${a.gia ? ' disabled' : ''}>${esc(a.nome)}${a.gia ? ' (già sfidato)' : ''}</option>`).join('')}</select><button class="primary">Lancia la sfida</button></form>`}</section>
+    ${g.attesa.length ? `<section class="bcard2"><h2>Aspettano la risposta</h2>${g.attesa.map(x => riga(x.id, x.nome, `Ha ancora ${oreT(x.ore)}`, `<button data-sfwa="${esc(x.nome)}">Avvisa</button>`)).join('')}</section>` : ''}
+    ${g.finite.length ? `<section class="bcard2"><h2>Ultimi risultati</h2>${g.finite.map(x => { const [t, d, k] = segno(x); return `<a class="grow" href="#sfida-${x.id}"><span>${esc(x.nome)}${x.nuova ? '<i class="nuova">Nuovo</i>' : ''}<small>${t}${x.stato === 'finita' ? `, ${x.mie} a ${x.sue}` : ''}</small></span><b class="delta ${k}">${d}</b></a>`; }).join('')}</section>` : ''}
+    ${g.classifica.length ? `<section class="bcard2 rank"><h2>Classifica delle sfide</h2><ol>${g.classifica.map((x, i) => `<li class="${x.io ? 'io' : ''}${i === 5 ? ' gap' : ''}"><b>${x.posto}</b><span>${esc(x.nome)}</span><em>${x.punti} punti</em></li>`).join('')}</ol></section>` : ''}
+    ${finestra('regole', 'Come funziona', '', '<ul class="regole"><li>Rispondete tutti e due alle stesse 5 domande, 20 secondi per ognuna.</li><li>Chi viene sfidato ha 48 ore per giocare.</li><li>Chi ne sa di più prende 5 punti, l’altro ne perde 5. Non si va mai sotto zero.</li><li>Pareggio, rifiuto o tempo scaduto: nessuno perde punti.</li><li>Puoi lanciare 3 sfide a settimana, una sola alla stessa persona.</li><li>I punti dei quiz non si toccano mai.</li></ul>')}`;
+}
+async function startSfida(id) {
+  fermaGara(); const here = location.hash;
+  if (!tok) return startSfide();
+  $('v-sub').innerHTML = BAR_SF() + '<p class="hint" role="status">Carico la sfida…</p>';
+  let x; try { x = await rpc('gp_sfida_vedi', { gettone: tok, sfida: id }); } catch (e) { x = { errore: NORETE }; }
+  if (location.hash !== here) return;
+  if (x.fuori) return startSfide();
+  const indietro = '<a class="primary" href="#sfide">Vai alle sfide</a>';
+  if (x.errore) { $('v-sub').innerHTML = BAR_SF() + avviso('La sfida non si apre', x.errore, indietro); return; }
+  const n = esc(x.nome);
+  if (x.gioca) {
+    $('v-sub').innerHTML = BAR_SF() + `<div class="result"><p>${x.sfidante ? 'Stai sfidando' : 'Ti ha sfidato'}</p><h2 class="vs" tabindex="-1">${n}</h2><p>${x.fatte ? `Hai già risposto a ${x.fatte} ${x.fatte === 1 ? 'domanda' : 'domande'} su 5.` : '5 domande, 20 secondi per ognuna.'} Il tempo parte quando tocchi il pulsante e non si ferma, anche se esci.</p></div>
+      <button class="primary" data-sfvia="${id}">${x.fatte ? 'Continua' : 'Comincia'}</button><a class="second" href="#sfide">Più tardi</a>`;
+  } else if (x.stato === 'aperta') {
+    $('v-sub').innerHTML = BAR_SF() + `<div class="result"><h2 class="vs" tabindex="-1">Fatto!</h2><p>Adesso ${n} ha 48 ore per rispondere, poi vedrete il risultato tutti e due.</p></div><button class="primary" data-sfwa="${n}">Avvisa su WhatsApp</button><a class="second" href="#sfide">Vai alle sfide</a>`;
+  } else if (x.stato === 'finita') {
+    const [t, d, k] = segno(x), pt = Math.abs(parseInt(d.replace('−', '-'), 10));
+    $('v-sub').innerHTML = BAR_SF() + `<div class="result"><h2 class="vs" tabindex="-1">${t}${k === 'v' ? '!' : ''}</h2><div class="duello"><span class="${k === 'v' ? 'su' : ''}"><b>${x.mie}</b>Tu</span><span class="${k === 'p' ? 'su' : ''}"><b>${x.sue}</b>${n}</span></div><p>${k === 'v' ? `Hai preso ${pt} punti.` : k === 'p' ? (pt ? `Hai perso ${pt} ${pt === 1 ? 'punto' : 'punti'}. Puoi rifarti con una nuova sfida.` : 'Non avevi punti da perdere. Riprova!') : 'Nessuno perde punti.'}</p></div>
+      <a class="primary" href="#sfide">Vai alle sfide</a>
+      <div class="rev">${x.domande.map(q => `<div><b>${esc(q.testo)}</b><p class="sol">${esc(q.rif)}: <em>${esc(q.giusta)}</em></p><p class="chi"><span>Tu ${pallino(q.io)}</span><span>${n} ${pallino(q.altro)}</span></p></div>`).join('')}</div>`;
+  } else $('v-sub').innerHTML = BAR_SF() + avviso(x.stato === 'rifiutata' ? `${n} non ha accettato` : x.stato === 'scaduta' ? `${n} non ha risposto in tempo` : 'Sfida annullata', x.stato === 'annullata' ? 'Non è stata finita entro 48 ore.' : 'Nessuno perde punti. Puoi sfidare qualcun altro.', indietro);
+  aggiorna();
+}
+// Mostra una domanda e fa partire il conto alla rovescia (il tempo vero lo tiene il database).
+function mostraGara(id, x) {
+  fermaGara();
+  if (x.fuori || x.fine) { startSfida(id); return; }
+  if (!x.numero) { $('v-sub').innerHTML = BAR_SF() + avviso('Un momento', x.errore || NORETE, `<button class="primary" data-sfvia="${id}">Riprova</button>`); return; }
+  $('v-sub').innerHTML = `<div class="bar"><h1 style="padding-left:12px">Sfida</h1><small>${x.numero} di ${NQ}</small></div>
+    <div class="tempo"><div aria-hidden="true"><i id="tbar"></i></div><b id="tsec" role="timer"></b></div>
+    <h2 class="quest" tabindex="-1">${esc(x.testo)}</h2>${x.opzioni.map((o, k) => `<button class="opt" data-sfopt="${k}"><span>${esc(o)}</span></button>`).join('')}`;
+  const fine = Date.now() + x.secondi * 1000; gara = { id, n: x.numero, t: 0, busy: false };
+  const g = gara, tick = () => {
+    const m = Math.max(0, fine - Date.now()), b = $('tbar'); if (!b) return fermaGara();
+    b.style.width = m / 200 + '%'; $('tsec').textContent = Math.ceil(m / 1000); b.parentNode.parentNode.classList.toggle('poco', m <= 5000);
+    if (m <= 0 && gara === g && !g.busy) giocaGara(-1);
+  };
+  g.t = setInterval(tick, 200); tick(); scrollTo(0, 0); $('v-sub').querySelector('h2').focus({ preventScroll: true });
+}
+async function giocaGara(k, btn) {
+  const g = gara; if (!g || g.busy) return; g.busy = true; clearInterval(g.t);
+  if (btn) btn.classList.add('sel'); $('v-sub').querySelectorAll('.opt').forEach(b => b.setAttribute('aria-disabled', 'true'));
+  const here = location.hash;
+  let x; try { x = await rpc('gp_sfida_rispondi', { gettone: tok, sfida: g.id, numero: g.n, scelta: k }); } catch (e) { x = { errore: NORETE }; }
+  if (location.hash === here) mostraGara(g.id, x);
+}
+async function viaGara(id) {
+  const here = location.hash; let x; try { x = await rpc('gp_sfida_domanda', { gettone: tok, sfida: id }); } catch (e) { x = { errore: NORETE }; }
+  if (location.hash === here) mostraGara(id, x);
+}
+const avvisaSfida = nome => shareText(`🎯 *Sfida biblica!*\n\n${nome}, ti ho sfidato: ho appena risposto a 5 domande sulla Bibbia.\nRiesci a battermi? 😄\n\nHai 48 ore\n👉 ${APP_URL}#sfide`);
+
+/* Pagina riservata: si apre solo dai telefoni abilitati */
+let guida = null, gmsg = '';
+const aperte = new Set(); // finestre aperte: restano aperte dopo un aggiornamento
+const finestra = (id, titolo, breve, corpo) => `<details class="bcard2 fin" data-fin="${id}"${aperte.has(id) ? ' open' : ''}><summary><h2>${titolo}</h2><small>${breve}</small>${svg('<path d="M6 9l6 6 6-6"/>', 'currentColor', 22)}</summary><div>${corpo}</div></details>`;
+async function startGuida() {
+  const here = location.hash, bar = backBar('Pagina riservata');
+  if (!guida) $('v-sub').innerHTML = bar + '<p class="hint" role="status">Carico…</p>';
+  let x; try { x = tok ? await rpc('gp_guida', { gettone: tok }) : { fuori: true }; } catch (e) { x = { errore: NORETE }; }
+  if (location.hash !== here) return;
+  if (x.fuori || x.errore) { guida = null; $('v-sub').innerHTML = bar + avviso('Pagina non disponibile', x.errore || 'Questo telefono non è abilitato.', '<a class="primary" href="#bibbia">Torna alla Bibbia</a>'); return; }
+  await caricaPresenze(); if (location.hash !== here) return;
+  guida = x; renderGuida();
+}
+function renderGuida() {
+  const g = guida, v = k => g.visite[k] || 0, attesa = g.ragazzi.filter(x => x.stato === 'in_attesa'), dentro = g.ragazzi.filter(x => x.stato === 'confermato').length;
+  const u = g.uso || {}, parti = [['Quiz finiti', u.quiz || 0], ['Sfide lanciate', u.sfide || 0], ['Capitoli letti', u.letti || 0], ['Versetti condivisi', v('versetto')]], max = Math.max(1, ...parti.map(p => p[1]));
+  const num = (n, t) => `<div><dd>${n}</dd><dt>${t}</dt></div>`;
+  $('v-sub').innerHTML = backBar('Pagina riservata') + (gmsg ? `<p class="err" role="alert">${esc(gmsg)}</p>` : '')
+    + `<section class="bcard2"><h2>Da confermare</h2>${attesa.length ? attesa.map(x => `<div class="grow"><span>${esc(x.nome)}</span><button data-g="conferma" data-id="${x.id}">Conferma</button><button class="no" data-g="rifiuta" data-id="${x.id}">Rifiuta</button></div>`).join('') + (attesa.length > 1 ? '<button class="second" data-g="conferma_tutti">Conferma tutti</button>' : '') : '<p class="hint">Nessuno in attesa.</p>'}</section>
+    ${finestra('sette', 'Attività, ultimi 7 giorni', `${v('app')} aperture`, `<dl class="gnum">${num(v('app'), 'aperture dell’app')}${num(g.attivi, 'ragazzi attivi')}${num(u.sfidanti || 0, 'hanno giocato una sfida')}</dl>
+      ${parti.map(([t, n]) => `<div class="gbar"><span>${t}</span><b>${n}</b><i style="width:${n / max * 100}%"></i></div>`).join('')}`)}
+    ${(l => finestra('presenze', 'Chi partecipa', l.length === 1 ? '1 evento' : `${l.length} eventi`, l.length ? l.map(e => { const p = presenze[chiave(e)]; return `<div class="gpres"><h3>${esc(e.title)}<small>${dateLong(e.date)}</small></h3>${nomi('Partecipano', p.vengono || [])}${nomi('Non partecipano', p.non_vengono || [])}</div>`; }).join('') : '<p class="hint">Nessuno ha ancora risposto.</p>'))(events.filter(e => !e.bday && e.date >= today && presenze[chiave(e)]))}
+    ${finestra('quiz', 'Quiz di questa settimana', `${g.quiz.finiti} finiti`, `<dl class="gnum">${num(g.quiz.iniziati, 'iniziati')}${num(g.quiz.finiti, 'finiti')}${num(g.quiz.media === null ? '–' : String(g.quiz.media).replace('.', ','), 'punti in media')}</dl><p class="hint" style="margin:10px 0 0">Capitolo segnato come letto: ${g.letti}</p>`)}
+    ${g.sfide ? finestra('sfide', 'Sfide di questa settimana', `${g.sfide.lanciate}`, `<dl class="gnum">${num(g.sfide.lanciate, 'lanciate')}${num(g.sfide.finite, 'finite')}${num(g.sfide.attesa, 'in attesa')}</dl>${(g.ultime || []).map(x => `<div class="grow"><span>${esc(x.da)} e ${esc(x.a)}<small>${{ in_corso: 'Non ancora mandata', aperta: `Tocca a ${esc(x.a)}`, rifiutata: `${esc(x.a)} ha rifiutato`, scaduta: `${esc(x.a)} non ha risposto`, finita: x.gd === x.ga ? 'Pareggio' : `Ha vinto ${esc(x.gd > x.ga ? x.da : x.a)}` }[x.stato] || ''}</small></span>${x.stato === 'finita' ? `<b class="delta">${x.gd} a ${x.ga}</b>` : ''}</div>`).join('')}`) : ''}
+    ${finestra('errori', 'Domande più sbagliate', '', `${g.sbagliate.length ? g.sbagliate.map(q => `<div class="gq"><b>${esc(q.testo)}</b><em>${esc(q.giusta)}</em><small>${q.rif}. Sbagliata dal ${q.perc}% (${q.risposte} ${q.risposte === 1 ? 'risposta' : 'risposte'})</small></div>`).join('') : '<p class="hint">Ancora nessun errore.</p>'}`)}
+    ${finestra('ragazzi', 'Ragazzi', `${dentro} su ${g.ragazzi.length}`, `<p class="hint">Entrati ${dentro} su ${g.ragazzi.length}. Se uno dimentica il PIN, azzeralo: tiene i suoi punti e ne sceglie uno nuovo.</p>
+      ${g.ragazzi.map(x => `<div class="grow"><span>${esc(x.nome)}<small>${x.stato === 'libero' ? 'Non è ancora entrato' : x.stato === 'in_attesa' ? 'Da confermare' : `${x.punti} ${x.punti === 1 ? 'punto' : 'punti'}`}</small></span>${x.stato === 'confermato' && x.nome !== io?.nome ? `<button data-g="azzera" data-id="${x.id}">Azzera PIN</button>` : ''}</div>`).join('')}
+      <form id="addform" class="gadd"><label for="nuovo">Aggiungi un nome</label><div><input id="nuovo" maxlength="30" autocomplete="off" placeholder="Es. Sara M." required><button class="primary">Aggiungi</button></div></form>`)}`;
+}
+async function azione(body) {
+  gmsg = '';
+  try { const x = await rpc('gp_guida_azione', { gettone: tok, ...body }); if (x.errore) gmsg = x.errore; } catch (e) { gmsg = NORETE; }
+  await startGuida(); if (gmsg) scrollTo(0, 0);
 }
 async function shareText(text) {
   if (navigator.share) { try { await navigator.share({ text }); } catch (e) {} return; }
   window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 function shareQuiz() {
-  const { w } = quiz, c = chapter(w), ok = got(w).q, n = c.q.length;
+  const { w } = quiz, c = chapter(w), ok = giuste(), n = NQ;
   const end = ok === n ? 'Tutte giuste! 🎉 Chi ci riesce?' : ok >= 3 ? 'Riesci a fare meglio? 😄' : 'Non era facile! Tu quante ne sai?';
   shareText(`📖 *Quiz della settimana: ${c.r}*\n\nHo risposto bene a *${ok} ${ok === 1 ? 'domanda' : 'domande'} su ${n}*\n${'🟡'.repeat(ok)}${'⚪'.repeat(n - ok)}\n\n${end}\n👉 ${APP_URL}#quiz-${w}`);
 }
@@ -1186,6 +1476,7 @@ async function drawVerse() {
 $('themes').innerHTML = THEMES.map((t, i) => `<button data-theme="${i}" aria-label="${t.n}" aria-pressed="${i === 0}" style="background:linear-gradient(${t.sky[0]} 45%, ${t.hills[1]} 45%)"></button>`).join('');
 $('vshare').onclick = async () => {
   if (!blob) return;
+  visita('versetto');
   const file = new File([blob], 'versetto.png', { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (e) {} return; }
   const a = document.createElement('a'); a.href = window.URL.createObjectURL(blob); a.download = 'versetto.png'; a.click();
@@ -1195,16 +1486,18 @@ $('vshare').onclick = async () => {
 /* Navigazione: #bibbia, #leggi-N, #quiz-N (il tasto Indietro del telefono funziona) */
 let inside = false, calY = 0, lastView = 'cal';
 async function route() {
-  const m = location.hash.match(/^#(bibbia|leggi|quiz)(?:-(\d+))?$/);
+  fermaGara();
+  const sf = location.hash.match(/^#sfida-([0-9a-f-]{36})$/), m = sf ? [0, 'sfida'] : location.hash.match(/^#(bibbia|leggi|quiz|guida|sfide)(?:-(\d+))?$/);
   let view = m ? m[1] : 'cal';
+  const g = location.hash.match(/^#giorno-(\d{4})-(\d\d)-(\d\d)$/); if (g) apriData = new Date(+g[1], g[2] - 1, +g[3]);
   const w = m && m[2] !== undefined ? +m[2] : curWeek;
   if ((view === 'leggi' || view === 'quiz') && w > curWeek) { location.replace('#bibbia'); return; }
   if (lastView === 'cal' && view !== 'cal') calY = scrollY;
-  const sub = view === 'leggi' || view === 'quiz';
+  const sub = view !== 'cal' && view !== 'bibbia';
   $('v-cal').hidden = view !== 'cal'; $('v-bib').hidden = view !== 'bibbia'; $('v-sub').hidden = !sub; $('tabs').hidden = sub;
   $('tab-cal').toggleAttribute('aria-current', view === 'cal'); $('tab-bib').toggleAttribute('aria-current', view === 'bibbia');
   lastView = view;
-  if (view === 'cal') { scrollTo(0, calY); return; }
+  if (view === 'cal') { scrollTo(0, calY); vaiAlGiorno(); caricaPresenze(); if (tok) sync().then(() => { if (!$('v-cal').hidden && year !== undefined) render(); }).catch(() => {}); return; }
   const here = location.hash;
   try { await loadBible(); } catch (e) {
     if (location.hash !== here) return;
@@ -1213,29 +1506,76 @@ async function route() {
     return;
   }
   if (location.hash !== here) return;
-  if (view === 'bibbia') { renderBible(); drawVerse(); } else if (view === 'leggi') renderReader(w); else startQuiz(w);
+  if (view === 'bibbia') { renderBible(); drawVerse(); aggiorna(); } else if (view === 'leggi') renderReader(w); else if (view === 'guida') startGuida(); else if (view === 'sfide') { sfErr = ''; startSfide(); } else if (view === 'sfida') startSfida(sf[1]); else startQuiz(w);
   scrollTo(0, 0);
   const h = sub ? $('v-sub').querySelector('h1') : $('bref'); if (h) h.focus({ preventScroll: true });
 }
+// Aggiorna punti e classifica senza disturbare chi sta scrivendo.
+const aggiorna = () => { if (tok) sync().then(() => { if (!$('v-bib').hidden && window.BIBBIA) renderBible(); }).catch(() => {}); };
 addEventListener('hashchange', () => { inside = true; route(); });
+// Per le azioni delicate serve un secondo tocco.
+function due(b, testo) {
+  if (b.dataset.due) return true;
+  const prima = b.textContent; b.dataset.due = 1; b.textContent = testo;
+  setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.due; b.textContent = prima; } }, 4000);
+  return false;
+}
 document.addEventListener('click', ev => {
   const t = q => ev.target.closest(q); let b;
   if (t('[data-back]')) { if (inside) history.back(); else location.replace('#bibbia'); }
-  else if ((b = t('[data-read]'))) { const w = +b.dataset.read; save(w, { l: !got(w).l }); b.setAttribute('aria-pressed', String(got(w).l)); }
-  else if ((b = t('[data-colore-set]'))) { const c = b.dataset.coloreSet; setColore(c); try { localStorage.setItem('gp-colore', c); } catch (e) {} document.querySelectorAll('[data-colore-set]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
-  else if (t('[data-rename]')) { editName = true; renderCard(); $('nm').focus(); }
+  else if ((b = t('[data-read]'))) { const w = +b.dataset.read; save(w, { l: !got(w).l }); b.setAttribute('aria-pressed', String(got(w).l)); if (tok) rpc('gp_lettura', { gettone: tok, settimana: w, letto: got(w).l }).catch(() => {}); }
+  else if ((b = t('[data-colore-set]'))) { const c = b.dataset.coloreSet; setColore(c); put('gp-colore', c); if (tok) rpc('gp_colore', { gettone: tok, colore: c }).catch(() => {}); document.querySelectorAll('[data-colore-set]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+  else if (t('[data-editcard]')) { editCard = !editCard; renderCard(); $('idc').querySelector('[data-editcard]').focus(); }
+  else if ((b = t('[data-esci]'))) { if (!due(b, 'Tocca ancora per uscire')) return; rpc('gp_esci', { gettone: tok }).catch(() => {}); dimentica(); editCard = false; log = { step: 1 }; renderBible(); }
+  else if (t('[data-indietro]')) { log = { step: 1, codice: log.codice }; renderCard(); $('cod').focus(); }
+  else if (t('[data-riprova]')) route();
+  else if ((b = t('[data-g]'))) { if (b.dataset.g !== 'conferma' && !due(b, 'Sicuro?')) return; b.disabled = true; azione({ azione: b.dataset.g, ...(b.dataset.id && { ragazzo: b.dataset.id }) }); }
+  else if ((b = t('[data-pres]'))) partecipa(b.dataset.pres, b.dataset.v === 'true', b);
+  else if ((b = t('[data-evshare]'))) condividiEvento(b.dataset.evshare);
+  else if ((b = t('[data-sfvia]'))) { b.disabled = true; viaGara(b.dataset.sfvia); }
+  else if ((b = t('[data-sfopt]'))) giocaGara(+b.dataset.sfopt, b);
+  else if ((b = t('[data-sfwa]'))) avvisaSfida(b.dataset.sfwa);
+  else if ((b = t('[data-sfno]'))) { if (!due(b, 'Sicuro?')) return; b.disabled = true; sfErr = ''; rpc('gp_sfida_rifiuta', { gettone: tok, sfida: b.dataset.sfno }).then(x => { sfErr = x.errore || ''; }).catch(() => { sfErr = NORETE; }).then(startSfide); }
   else if ((b = t('[data-theme]'))) { theme = +b.dataset.theme; document.querySelectorAll('[data-theme]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawVerse(); }
-  else if ((b = t('[data-opt]')) && quiz.a[quiz.i] === undefined) { quiz.a[quiz.i] = +b.dataset.opt; const all = quiz.a.length === chapter(quiz.w).q.length; save(quiz.w, { a: quiz.a, ...(all && { q: quiz.a.filter(x => x === 0).length }) }); renderQuiz(); const n = $('qnext'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  else if ((b = t('[data-opt]')) && quiz && quiz.d[quiz.i].giusta === undefined) answer(+b.dataset.opt, b);
   else if (t('#qnext')) { quiz.i++; renderQuiz(); scrollTo(0, 0); const q = $('v-sub').querySelector('h2'); if (q) q.focus({ preventScroll: true }); }
   else if (t('#qshare')) shareQuiz();
 });
-document.addEventListener('submit', ev => {
-  if (ev.target.id !== 'nameform') return;
+document.addEventListener('toggle', ev => { const k = ev.target.dataset && ev.target.dataset.fin; if (k) aperte[ev.target.open ? 'add' : 'delete'](k); }, true);
+document.addEventListener('change', ev => { if (ev.target.id === 'chi') { log.chi = ev.target.value; $('pinhint').textContent = pinHint(log.nomi.find(n => n.id === log.chi)); } });
+document.addEventListener('submit', async ev => {
+  const f = ev.target.id; if (!['codeform', 'pinform', 'addform', 'sfform'].includes(f)) return;
   ev.preventDefault();
-  const v = $('nm').value.trim(); if (!v) return;
-  myName = v; editName = false; try { localStorage.setItem('gp-nome', v); } catch (e) {}
-  renderCard();
+  if (f === 'addform') { azione({ azione: 'aggiungi', nome: $('nuovo').value }); return; }
+  if (f === 'sfform') {
+    const bt = ev.target.querySelector('button'); if (bt.disabled) return; bt.disabled = true; sfErr = '';
+    let x; try { x = await rpc('gp_sfida_crea', { gettone: tok, avversario: $('chi2').value }); } catch (e) { x = { errore: NORETE }; }
+    if (x.id) location.hash = '#sfida-' + x.id; else { sfErr = x.errore || ''; await startSfide(); scrollTo(0, 0); }
+    return;
+  }
+  if (log.busy) return;
+  log.busy = true; log.err = ''; const bt = ev.target.querySelector('button'); bt.textContent = 'Attendi…';
+  try {
+    if (f === 'codeform') {
+      log.codice = $('cod').value.trim();
+      const x = await rpc('gp_nomi', { codice: log.codice });
+      if (x.errore) log.err = x.errore; else { log.nomi = x.nomi; log.step = 2; }
+    } else {
+      const x = await rpc('gp_entra', { codice: log.codice, ragazzo: $('chi').value, pin: $('pin').value });
+      if (x.errore) log.err = x.errore;
+      else {
+        tok = x.gettone; put('gp-gettone', tok); put('gp-nome', null); log = { step: 1 };
+        await rpc('gp_importa', { gettone: tok, dati: store }).catch(() => {});
+        await sync();
+        let c = null; try { c = localStorage.getItem('gp-colore'); } catch (e) {}
+        if (c) rpc('gp_colore', { gettone: tok, colore: c }).catch(() => {}); else if (io) { setColore(io.colore); put('gp-colore', io.colore); }
+      }
+    }
+  } catch (e) { if (!tok) log.err = NORETE; }
+  log.busy = false; renderBible();
+  const n = $(tok ? 'bref' : log.step === 2 ? (log.chi ? 'pin' : 'chi') : 'cod'); if (n) n.focus({ preventScroll: true });
 });
+visita('app');
 markTodo();
 route();
 // Se l'app resta aperta fino al giorno dopo, si aggiorna da sola.
