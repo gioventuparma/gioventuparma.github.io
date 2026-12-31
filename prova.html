@@ -43,11 +43,11 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   .notice p { margin:0; font-size:15px; font-weight:600; line-height:1.4; white-space:pre-line; overflow-wrap:anywhere; }
   .notice a { color:var(--accent); }
   .vrow { display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; z-index:1; }
-  .vlbl { margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C7D4F5; }
-  .verse { margin:8px 0 0; position:relative; z-index:1; }
-  .verse p { margin:0; font-size:18px; font-weight:600; line-height:1.4; text-wrap:pretty; }
-  .verse p.long { font-size:16px; }
-  .verse cite { display:block; margin-top:8px; font-style:normal; font-size:14px; font-weight:700; color:#C7D4F5; }
+  .vlbl { margin:0; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C7D4F5; }
+  .verse { margin:5px 0 0; position:relative; z-index:1; }
+  .verse p { margin:0; font-size:15px; font-weight:600; line-height:1.4; text-wrap:pretty; }
+  .verse p.long { font-size:13.5px; }
+  .verse cite { display:block; margin-top:4px; font-style:normal; font-size:12.5px; font-weight:700; color:#C7D4F5; }
 
   /* Prossimo appuntamento */
   .next { position:relative; z-index:2; margin:-58px 0 0; background:#fff; border-radius:18px; padding:10px 12px; box-shadow:var(--shadow); display:flex; gap:12px; align-items:center; border:0; width:100%; text-align:left; }
@@ -308,6 +308,31 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   .pnomi { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
   .pnomi p, .gpres p { margin:0 0 8px; font-size:14px; line-height:1.45; } .pnomi p b, .gpres p b { display:block; font-size:13px; color:var(--muted); }
   .gpres + .gpres { border-top:1px solid var(--line); padding-top:10px; } .gpres h3 { margin:0 0 6px; font-size:14px; line-height:1.35; } .gpres h3 small { display:block; font-weight:500; color:var(--muted); }
+  #pop { width:calc(100% - 40px); max-width:360px; padding:22px 20px 10px; border:0; border-radius:22px; background:#fff; color:var(--ink); text-align:center; box-shadow:0 20px 60px rgba(15,23,42,.35); }
+  #pop::backdrop { background:rgba(15,23,42,.55); }
+  #pop h2 { margin:0 0 6px; font-size:21px; font-weight:800; outline:none; } #pop > p:not(.err) { margin:0 0 16px; font-size:15px; line-height:1.45; } #pop .second { margin-top:8px; }
+  .popx { min-height:44px; margin-top:4px; padding:0 20px; border:0; background:transparent; color:var(--muted); font-size:15px; font-weight:600; }
+  /* Il mio 2027 e cassetto idee */
+  .tile.piatta { background:#fff; color:var(--ink); } .tile.piatta > i { background:var(--soft); color:var(--accent); } .tile.piatta span, [data-colore="rosa"] .tile.piatta:not(.done) span { color:var(--muted); } .tile.piatta b, [data-colore="rosa"] .tile.piatta:not(.done) b { color:var(--ink); }
+  [data-colore="rosa"] .tile.piatta:not(.done) { background:#fff; } [data-colore="rosa"] .tile.piatta:not(.done) > i { background:var(--soft); }
+  .tile .punto, [data-colore="rosa"] .tile.piatta:not(.done) .punto { display:inline-block; width:9px; height:9px; margin-left:6px; border-radius:50%; background:#DC2626; vertical-align:middle; }
+  .grup { margin:14px 0 6px; font-size:13px; font-weight:700; color:var(--accent-2); }
+  .scelta { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; margin-bottom:6px; padding:8px 12px; border:1.5px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font-size:14.5px; font-weight:600; line-height:1.35; text-align:left; }
+  .scelta > i { width:22px; height:22px; border:2px solid #8C9AB8; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; } .scelta[aria-pressed="true"] { border-color:var(--accent-2); background:var(--soft); } .scelta[aria-pressed="true"] > i { border-color:var(--accent-2); background:var(--accent-2); }
+  .scelta:disabled { color:var(--muted); background:transparent; } .scelta small { display:block; margin-top:1px; font-size:12.5px; font-weight:600; color:var(--accent-2); }
+  .bcard2 > .primary { margin-top:12px; } .primary:disabled { opacity:.55; } .bcard2 > .popx, .vside .popx { display:block; margin:2px auto 0; font-size:14px; }
+  .tit { display:flex; align-items:center; justify-content:space-between; } .tit button { min-height:44px; margin:-10px 0; padding:0 0 0 12px; border:0; background:transparent; color:var(--accent-2); font-size:14px; font-weight:700; }
+  .obt { padding:10px 0; font-size:15px; } .obt + .obt { border-top:1px solid var(--line); } .obt b { display:block; font-weight:600; }
+  .mesi { display:grid; grid-template-columns:repeat(12,20px); justify-content:space-between; margin-top:8px; } .mesi i { height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; font-style:normal; background:var(--soft); color:var(--muted); } .mesi .e1 { background:#15803D; color:#fff; } .mesi .e2 { background:#FACC15; color:#3B2F00; } .mesi .e3 { background:#C2410C; color:#fff; }
+  .come { margin-top:10px; } .come p { margin:0 0 6px; font-size:14px; font-weight:600; } .come > div { display:grid; grid-template-columns:1fr 1fr 1.25fr; gap:6px; }
+  .come button, .args button, .gris button { min-height:44px; padding:0 6px; border:1.5px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font-size:13.5px; font-weight:700; } .come button[aria-pressed="true"], .args button[aria-pressed="true"], .gris button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #c27 { display:block; width:112px; height:auto; border-radius:12px; flex-shrink:0; }
+  .args { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+  #ideat { display:block; width:100%; margin-top:8px; padding:12px; border:1.5px solid #8C9AB8; border-radius:12px; background:#fff; color:var(--ink); font:500 16px/1.4 'DM Sans',system-ui,sans-serif; resize:vertical; }
+  .fatto { margin:10px 0 0; padding:10px 14px; border-radius:12px; background:#DCFCE7; color:#14532D; font-size:14px; font-weight:600; }
+  .idea { padding:10px 0; } .idea + .idea { border-top:1px solid var(--line); } .idea p { margin:0; font-size:15px; line-height:1.4; overflow-wrap:anywhere; white-space:pre-wrap; } .idea small { display:block; margin-top:2px; font-size:13px; color:var(--muted); }
+  .risp { display:inline-block; margin-top:6px; padding:4px 10px; border-radius:99px; font-size:13px; background:var(--soft); color:var(--accent); } .risp.facciamo { background:#DCFCE7; color:#14532D; }
+  .gris { display:grid; grid-template-columns:1.4fr 1fr; gap:6px; margin-top:8px; }
 </style>
 </head>
 <body>
@@ -364,6 +389,7 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
 
 <div id="v-sub" hidden></div>
 </main>
+<dialog id="pop" aria-labelledby="poph"></dialog>
 <nav class="tabs" id="tabs" aria-label="Sezioni">
   <a href="#" id="tab-cal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
   <a href="#bibbia" id="tab-bib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg>Bibbia<i id="todo" hidden></i></a>
@@ -1019,16 +1045,17 @@ function render(dir) {
 }
 
 /* Presenze: si risponde solo nel mese prima dell'evento. I nomi li riceve solo il telefono della guida. */
-let presenze = {}, presErr = '', apriData = null;
+let presenze = {}, presErr = '', apriData = null, presLette = false;
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const chiave = e => `${iso(e.date)}|${dotOf(e)}${dotOf(e) === 'bl' ? '|' + e.title : ''}`.slice(0, 140);
 const mesePrima = d => { const a = new Date(d.getFullYear(), d.getMonth() - 1, d.getDate()); return a.getDate() === d.getDate() ? a : new Date(d.getFullYear(), d.getMonth(), 0); };
 const nomi = (t, l) => `<p><b>${t} (${l.length})</b>${l.length ? esc(l.join(', ')) : 'Nessuno'}</p>`;
 const ICON_SHARE = svg('<path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/>', 'currentColor', 17);
+const chiusa = e => e.fixed && new Date() >= new Date(e.date.getFullYear(), e.date.getMonth(), e.date.getDate(), 10);
 function presHTML(e) {
   const k = chiave(e), p = presenze[k] || { si: 0, io: null }, apre = mesePrima(e.date), id = esc(k);
   const scelta = (v, t) => `<button data-pres="${id}" data-v="${v}" aria-pressed="${p.io === v}">${p.io === v ? svg(v ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M7 7l10 10M17 7L7 17"/>', 'currentColor', 16) : ''}${t}</button>`;
-  const voto = apre > today ? `<p class="pinfo">Potrai rispondere dal ${apre.getDate()} ${MESI[apre.getMonth()].toLowerCase()}.</p>`
+  const voto = chiusa(e) ? '<p class="pinfo">Le risposte sono chiuse.</p>' : apre > today ? `<p class="pinfo">Potrai rispondere dal ${apre.getDate()} ${MESI[apre.getMonth()].toLowerCase()}.</p>`
     : !tok ? '<p class="pinfo">Per rispondere <a href="#bibbia">entra con il tuo nome</a>.</p>'
     : io && io.stato !== 'confermato' ? '<p class="pinfo">Appena Eduardo ti conferma, puoi dire se partecipi.</p>'
     : `<div class="pvoto" role="group" aria-label="Partecipi?">${scelta(true, 'Parteciperò')}${scelta(false, 'Non parteciperò')}</div>`;
@@ -1037,8 +1064,42 @@ function presHTML(e) {
     ${voto}${presErr ? `<p class="err" role="alert">${esc(presErr)}</p>` : ''}${conta}${p.vengono ? `<div class="pnomi">${nomi('Partecipano', p.vengono)}${nomi('Non partecipano', p.non_vengono)}</div>` : ''}</details><button class="pshare" data-evshare="${id}">${ICON_SHARE}Condividi</button></div>`;
 }
 async function caricaPresenze() {
-  try { const x = await rpc('gp_presenze', { gettone: tok || '' }); presenze = x.eventi || {}; if (year !== undefined && !$('v-cal').hidden) render(); } catch (e) {}
+  try { const x = await rpc('gp_presenze', { gettone: tok || '' }); presenze = x.eventi || {}; presLette = !!x.eventi; if (year !== undefined && !$('v-cal').hidden) render(); } catch (e) {}
 }
+// Pop-up della riunione dei giovani per chi non ha ancora risposto
+let popChiuso = false, popAttesa = false;
+function riunioneVicina() {
+  const n = new Date(), g = n.getDay();
+  if (!(g === 4 || g === 5 || (g === 6 && n.getHours() < 23))) return null;
+  const dom = +new Date(n.getFullYear(), n.getMonth(), n.getDate() + 7 - g);
+  return events.find(e => e.fixed && +e.date === dom) || null;
+}
+const inPrimaPagina = () => !$('v-cal').hidden || !$('v-bib').hidden;
+async function promemoria() {
+  if (popChiuso || popAttesa || $('pop').open || !tok || !io || io.stato !== 'confermato' || !inPrimaPagina()) return;
+  const e = riunioneVicina(); if (!e) return;
+  if (!presLette) { popAttesa = true; await caricaPresenze(); popAttesa = false; }
+  const p = presenze[chiave(e)];
+  if (!presLette || !tok || popChiuso || $('pop').open || !inPrimaPagina() || (p && typeof p.io === 'boolean')) return;
+  $('pop').innerHTML = `<h2 id="poph" tabindex="-1" autofocus>Ci sei domenica?</h2><p>${esc(e.title)}<br><b>${dateLong(e.date)}${e.time ? ` alle ${esc(e.time)}` : ''}</b></p>
+    <button class="primary" data-pop="true">Parteciperò</button><button class="second" data-pop="false">Non parteciperò</button><p class="err" role="alert" hidden></p><button class="popx" data-popx>Chiudi</button>`;
+  $('pop').dataset.k = chiave(e); $('pop').showModal();
+}
+async function rispondiPop(v) {
+  const d = $('pop'), k = d.dataset.k, tutti = d.querySelectorAll('[data-pop]'); tutti.forEach(b => { b.disabled = true; });
+  let x; try { x = await rpc('gp_partecipa', { gettone: tok, evento: k, giorno: k.slice(0, 10), viene: v }); } catch (e) { x = { errore: NORETE }; }
+  if (x.eventi) presenze = x.eventi;
+  if (x.eventi || x.fuori) { d.close(); if (!$('v-cal').hidden) render(); return; }
+  const er = d.querySelector('.err'); er.textContent = x.errore || NORETE; er.hidden = false; tutti.forEach(b => { b.disabled = false; });
+}
+// Quando si torna nell'app: se e cambiato giorno si ricarica, altrimenti si ripropone il promemoria.
+let viaDa = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { viaDa = Date.now(); return; }
+  if (!inPrimaPagina()) return;
+  if (iso(new Date()) !== iso(today)) { location.reload(); return; }
+  if (Date.now() - viaDa > 120000) { popChiuso = false; promemoria(); }
+});
 async function partecipa(k, v, btn) {
   presErr = ''; btn.parentNode.querySelectorAll('button').forEach(b => { b.disabled = true; });
   const viene = (presenze[k] || {}).io === v ? null : v; // un secondo tocco toglie la risposta
@@ -1104,7 +1165,7 @@ gridEl.addEventListener('touchend', e => {
 function start(rows, fromCache) {
   events = toEvents(rows);
   if (year === undefined) { year = today.getFullYear(); month = today.getMonth(); pickDefaultDay(); }
-  renderNext(); render(); vaiAlGiorno();
+  renderNext(); render(); vaiAlGiorno(); promemoria();
   const now = new Date();
   document.getElementById('foot').textContent = fromCache ? 'Senza connessione: eventi salvati sul telefono.' : `Aggiornato alle ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 }
@@ -1133,7 +1194,8 @@ try { store = JSON.parse(localStorage.getItem('gp-bibbia') || '{}') || {}; } cat
 const got = w => store[w] || {};
 function save(w, data) { store[w] = { ...got(w), ...data }; try { localStorage.setItem('gp-bibbia', JSON.stringify(store)); } catch (e) {} markTodo(); }
 let tok = '', io = null;
-function markTodo() { $('todo').hidden = !!got(curWeek).l && got(curWeek).q !== undefined && !(io && io.sfide); }
+let mio = null; // Il mio 2027 e le idee (dal database)
+function markTodo() { $('todo').hidden = !!got(curWeek).l && got(curWeek).q !== undefined && !(io && io.sfide) && !nMio() && !nIdee(); }
 
 /* ---------- Account: codice del gruppo, nome e PIN ---------- */
 // Questa chiave è pubblica per natura: da sola non apre nessuna tabella.
@@ -1147,7 +1209,7 @@ const NORETE = 'Non riesco a collegarmi. Controlla la connessione e riprova.';
 const put = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
 try { tok = localStorage.getItem('gp-gettone') || ''; io = tok ? JSON.parse(localStorage.getItem('gp-io') || 'null') : null; } catch (e) {}
 const visita = parte => { rpc('gp_visita', { parte }).catch(() => {}); };
-function dimentica() { tok = ''; io = null; sfide = null; presenze = {}; store = {}; put('gp-gettone', null); put('gp-io', null); put('gp-bibbia', null); markTodo(); }
+function dimentica() { mio = null; mioSel = null; tok = ''; io = null; sfide = null; presenze = {}; presLette = false; store = {}; put('gp-gettone', null); put('gp-io', null); put('gp-bibbia', null); markTodo(); }
 // Prende i dati online e li mette sul telefono. Restituisce false se l'accesso non vale più.
 async function sync() {
   if (!tok) return false;
@@ -1195,7 +1257,7 @@ function renderCard() {
       <button data-editcard aria-expanded="${editCard}" aria-label="Colore e uscita">${ico(editCard ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', 20)}</button></div>`
       + (editCard ? `<div class="nameform">${colori}<button type="button" class="ghost" data-esci>Esci da questo telefono</button></div>` : '')
       + (io && io.stato === 'in_attesa' ? '<p class="wait">Aspetti la conferma di Eduardo. Intanto puoi già fare il quiz.</p>' : '')
-      + (io && io.guida ? '<a class="ghost" href="#guida">Apri la pagina riservata</a>' : '');
+      + (io && io.guida ? `<a class="ghost" href="#guida">Apri la pagina riservata${mio && mio.da_leggere ? `<i class="nuova">${mio.da_leggere} ${mio.da_leggere === 1 ? 'idea' : 'idee'}</i>` : ''}</a>` : '');
   } else if (log.step === 1) {
     top = `<form class="nameform" id="codeform"><label for="cod">Entra nel gruppo</label><p>${vecchi ? 'I punti che hai già fatto restano tuoi.' : 'Serve per fare il quiz e vedere la classifica.'} Il codice te lo dà Eduardo.</p>
       <div><input id="cod" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Codice del gruppo" value="${esc(log.codice || '')}" required><button>Avanti</button></div>${err}${colori}</form>`;
@@ -1217,7 +1279,7 @@ const pinHint = x => !x ? 'Poi scrivi il tuo PIN di 4 numeri.' : x.nuovo ? 'È l
 const nSfide = () => io ? io.sfide || 0 : 0;
 function renderRank() {
   const c = io && io.stato === 'confermato' ? io.classifica : null;
-  $('brank').innerHTML = !tok || !c ? '' : `<a class="sfcard" href="#sfide"><i>${svg('<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/>', 'currentColor', 20)}</i><span><b>Sfide${nSfide() ? `<i class="nuova">${nSfide()}</i>` : ''}</b><small>Sfida un amico</small></span><em>${io.punti_sfida ?? 50}<small>punti</small></em></a><section class="bcard2 rank"><h2>Classifica dei quiz</h2>${c.length ? `<ol>${c.map((x, i) => `<li class="${x.io ? 'io' : ''}${i === 5 ? ' gap' : ''}"><b>${x.posto}</b><span>${esc(x.nome)}</span><em>${x.punti} ${x.punti === 1 ? 'punto' : 'punti'}</em></li>`).join('')}</ol>` : '<p class="hint">Nessuno ha ancora punti. Comincia tu!</p>'}</section>`;
+  $('brank').innerHTML = !tok || !c ? '' : `<a class="sfcard" href="#sfide"><i>${svg('<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/>', 'currentColor', 20)}</i><span><b>Sfide${nSfide() ? `<i class="nuova">${nSfide()}</i>` : ''}</b><small>Sfida un amico</small></span><em>${io.punti_sfida ?? 50}<small>punti</small></em></a>${tessere()}<section class="bcard2 rank"><h2>Classifica dei quiz</h2>${c.length ? `<ol>${c.map((x, i) => `<li class="${x.io ? 'io' : ''}${i === 5 ? ' gap' : ''}"><b>${x.posto}</b><span>${esc(x.nome)}</span><em>${x.punti} ${x.punti === 1 ? 'punto' : 'punti'}</em></li>`).join('')}</ol>` : '<p class="hint">Nessuno ha ancora punti. Comincia tu!</p>'}</section>`;
 }
 
 function renderBible() {
@@ -1382,8 +1444,125 @@ async function viaGara(id) {
 }
 const avvisaSfida = nome => shareText(`🎯 *Sfida biblica!*\n\n${nome}, ti ho sfidato: ho appena risposto a 5 domande sulla Bibbia.\nRiesci a battermi? 😄\n\nHai 48 ore\n👉 ${APP_URL}#sfide`);
 
+/* ---------- Il mio 2027: 3 obiettivi, un versetto da condividere, cassetto idee ---------- */
+const OBIETTIVI = [
+  ['Con Dio', { 1: 'Leggere la Bibbia ogni giorno', 2: 'Pregare ogni mattina', 3: 'Imparare un versetto al mese', 4: 'Non mancare alle riunioni' }],
+  ['Con gli altri', { 5: 'Invitare un amico alle riunioni', 6: 'Conoscere meglio chi è nuovo', 7: 'Aiutare di più in casa', 8: 'Saper chiedere scusa' }],
+  ['Per me', { 9: 'Imparare uno strumento', 10: 'Usare meno il telefono', 11: 'Impegnarmi di più a scuola', 12: 'Essere più puntuale' }],
+];
+const nomeOb = Object.assign({}, ...OBIETTIVI.map(g => g[1]));
+// Bibbia Riveduta (1927, pubblico dominio)
+const VERSI27 = [
+  ['Confidati nell’Eterno con tutto il cuore.', 'Proverbi 3:5'],
+  ['Ecco, io sto per fare una cosa nuova.', 'Isaia 43:19'],
+  ['Io posso ogni cosa in Colui che mi fortifica.', 'Filippesi 4:13'],
+  ['La tua parola è una lampada al mio piè ed una luce sul mio sentiero.', 'Salmo 119:105'],
+  ['Cercate prima il regno e la giustizia di Dio.', 'Matteo 6:33'],
+  ['Nessuno sprezzi la tua giovinezza; ma sii d’esempio ai credenti.', '1 Timoteo 4:12'],
+];
+const A_MESE = ['a gennaio', 'a febbraio', 'a marzo', 'ad aprile', 'a maggio', 'a giugno', 'a luglio', 'ad agosto', 'a settembre', 'a ottobre', 'a novembre', 'a dicembre'];
+const ESITI = [[1, 'Bene'], [2, 'Così così'], [3, 'Da riprendere']];
+let mioSel = null, mioVedi = false, mioErr = '', ideaErr = '', ideaOk = false, ideaArg = '', blob27 = null;
+const esitoDi = (m, o) => (mio.mesi.find(x => x[0] === m && x[1] === o) || [])[2];
+// Il mese appena finito, se bisogna chiedere com'e andata (da febbraio 2027 a gennaio 2028).
+function meseChiesto() {
+  if (!mio || !mio.obiettivi) return 0;
+  const n = new Date(), y = n.getFullYear(), m = n.getMonth(), p = y === 2027 ? m : y === 2028 && m === 0 ? 12 : 0;
+  return p >= mio.da ? p : 0;
+}
+const nMio = () => { const m = meseChiesto(); return m && mio.obiettivi.some(o => !esitoDi(m, o)) ? 1 : 0; };
+const nIdee = () => mio ? mio.idee.filter(x => x.nuova).length : 0;
+function tessere() {
+  if (!mio) return '';
+  const t = (h, p, n, sotto, num) => `<a class="tile piatta" href="#${h}"><i>${svg(p, 'currentColor', 20)}</i><span><b>${n}${num ? '<i class="punto"></i>' : ''}</b>${sotto}</span></a>`;
+  return `<div class="duo">${t('mio2027', '<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>', 'Il mio 2027', nMio() ? 'Com’è andata?' : mio.obiettivi ? 'I miei obiettivi' : 'Da scegliere', nMio())}${t('idee', '<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.5-1 1.200-1 2h-5c0-.8-.4-1.500-1-2z"/>', 'Idee', nIdee() ? 'Hai una risposta' : 'Scrivi la tua', nIdee())}</div>`;
+}
+async function caricaMio() {
+  if (!tok) { mio = null; return; }
+  const mia = tok; try { const x = await rpc('gp_mio', { gettone: tok }); if (mia === tok) mio = x.fuori ? null : x; } catch (e) {}
+  markTodo(); if (!$('v-bib').hidden && window.BIBBIA) { renderCard(); renderRank(); }
+}
+const entraPer = (bar, t) => { $('v-sub').innerHTML = bar + avviso(t, 'Serve il codice del gruppo e il tuo PIN.', '<a class="primary" href="#bibbia">Entra con il tuo nome</a>'); };
+async function startMio(cosa) {
+  const here = location.hash, bar = backBar(cosa === 'idee' ? 'Cassetto delle idee' : 'Il mio 2027');
+  mioSel = null; mioVedi = false; mioErr = ideaErr = ''; ideaOk = false;
+  if (!tok) return entraPer(bar, cosa === 'idee' ? 'Entra per scrivere la tua idea' : 'Entra per scegliere i tuoi obiettivi');
+  if (mio) (cosa === 'idee' ? renderIdee : renderMio)(); else $('v-sub').innerHTML = bar + '<p class="hint" role="status">Carico…</p>';
+  await caricaMio(); if (location.hash !== here || mioSel || mioVedi || ($('ideat') && $('ideat').value)) return;
+  if (!mio) { $('v-sub').innerHTML = bar + avviso('Non si apre', NORETE, '<button class="primary" data-riprova>Riprova</button>'); return; }
+  if (cosa !== 'idee') return renderMio();
+  renderIdee(); if (nIdee()) rpc('gp_idee_viste', { gettone: tok }).then(() => { mio.idee.forEach(x => { x.nuova = false; }); markTodo(); }).catch(() => {});
+}
+function renderMio() {
+  const m = meseChiesto(), scelta = mioSel || !mio.obiettivi, sel = mioSel || new Set(), v = mio.versetto, err = mioErr ? `<p class="err" role="alert">${esc(mioErr)}</p>` : '';
+  const domanda = m && !scelta ? `<section class="bcard2 mese"><h2>Com’è andata ${A_MESE[m - 1]}?</h2>${mio.obiettivi.map(o => `<div class="come" role="group" aria-label="${nomeOb[o]}"><p>${nomeOb[o]}</p><div>${ESITI.map(([k, t]) => `<button data-esito="${k}" data-ob="${o}" data-mese="${m}" aria-pressed="${esitoDi(m, o) === k}">${t}</button>`).join('')}</div></div>`).join('')}</section>` : '';
+  const punti = o => mio.mesi.some(x => x[1] === o) ? `<span class="mesi" role="img" aria-label="${mio.mesi.filter(x => x[1] === o).sort((a, b) => a[0] - b[0]).map(x => `${MESI[x[0] - 1]}: ${ESITI[x[2] - 1][1]}`).join(', ')}">${MESI.map((n, i) => `<i class="e${esitoDi(i + 1, o) || 0}">${n[0]}</i>`).join('')}</span>` : '';
+  const obiettivi = scelta ? `<section class="bcard2"><h2>Scegli 3 obiettivi</h2><p class="hint">Restano nel tuo profilo e nell’app li vedi solo tu.</p>
+      ${OBIETTIVI.map(([t, l]) => `<h3 class="grup">${t}</h3>${Object.entries(l).map(([k, n]) => `<button class="scelta" data-ob3="${k}" aria-pressed="${sel.has(+k)}"${sel.size === 3 && !sel.has(+k) ? ' disabled' : ''}><i>${sel.has(+k) ? svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'currentColor', 15) : ''}</i>${n}</button>`).join('')}`).join('')}
+      <button class="primary" data-ob3ok${sel.size === 3 ? '' : ' disabled'}>${sel.size === 3 ? 'Salva i miei obiettivi' : `Scelti ${sel.size} su 3`}</button>${mio.obiettivi ? '<button class="popx" data-ob3no>Annulla</button>' : ''}</section>`
+    : `<section class="bcard2"><div class="tit"><h2>I miei 3 obiettivi</h2><button data-ob3cambia>Cambia</button></div>${mio.obiettivi.map(o => `<div class="obt"><b>${nomeOb[o]}</b>${punti(o)}</div>`).join('')}</section>`;
+  const versetto = v && !mioVedi ? `<section class="bcard2 vcard"><canvas id="c27" width="1080" height="1920" role="img" aria-label="Il mio 2027. ${esc(VERSI27[v - 1].join(' '))}"></canvas><div class="vside"><h2>Il mio versetto</h2><p class="hint">${VERSI27[v - 1][1]}</p><button class="primary" data-c27>Condividi</button><button class="popx" data-v27cambia>Cambia versetto</button></div></section>`
+    : `<section class="bcard2"><h2>Il mio versetto del 2027</h2><p class="hint">Scegline uno: diventa la tua immagine da condividere.</p>${VERSI27.map(([t, f], i) => `<button class="scelta vs27" data-v27="${i + 1}" aria-pressed="${v === i + 1}"><i>${v === i + 1 ? svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'currentColor', 15) : ''}</i><span>${t}<small>${f}</small></span></button>`).join('')}</section>`;
+  $('v-sub').innerHTML = backBar('Il mio 2027') + err + domanda + obiettivi + versetto;
+  if ($('c27')) disegna27();
+}
+async function salvaMio(fn, body, dopo) {
+  $('v-sub').querySelectorAll('.bcard2 button').forEach(b => { b.disabled = true; });
+  let x; try { x = await rpc(fn, { gettone: tok, ...body }); } catch (e) { x = { errore: NORETE }; }
+  if (!$('v-sub').querySelector('.bcard2')) return;
+  mioErr = x.fuori ? 'Entra di nuovo con il tuo nome.' : x.errore || '';
+  if (!mioErr) { mio = x; if (dopo) dopo(); markTodo(); }
+  const y = scrollY; renderMio(); scrollTo(0, mioErr ? 0 : y);
+}
+// Immagine 1080x1920: alba con il versetto scelto.
+async function disegna27() {
+  const cv = $('c27'), x = cv.getContext('2d'), W = 1080, H = 1920, [t, rif] = VERSI27[mio.versetto - 1]; blob27 = null;
+  try { await Promise.all(['800 300px', '700 76px', '600 42px'].map(f => document.fonts.load(`${f} "DM Sans"`))); } catch (e) {}
+  if (cv !== $('c27')) return;
+  const sky = x.createLinearGradient(0, 0, 0, H); [[0, '#14245C'], [.45, '#3D4F9E'], [.64, '#E58A6B'], [.74, '#FFC978']].forEach(c => sky.addColorStop(...c)); x.fillStyle = sky; x.fillRect(0, 0, W, H);
+  let h = 2027; const rnd = () => (h = (h * 48271) % 2147483647) / 2147483647;
+  for (let i = 0; i < 90; i++) { const px = rnd() * W, py = rnd() * 660, pr = 1.5 + rnd() * 2.6, a = .35 + rnd() * .5; if (py > 190 && px > 170 && px < 910) continue; x.globalAlpha = a; x.fillStyle = '#fff'; x.beginPath(); x.arc(px, py, pr, 0, 7); x.fill(); }
+  x.globalAlpha = .28; x.fillStyle = '#FFE3A3'; x.beginPath(); x.arc(540, 1440, 330, 0, 7); x.fill(); x.globalAlpha = 1; x.fillStyle = '#FFE9B8'; x.beginPath(); x.arc(540, 1440, 225, 0, 7); x.fill();
+  [['#7A4A7C', 'M0 1430Q200 1330 420 1410T820 1390T1080 1350V1920H0Z'], ['#43346F', 'M0 1540Q260 1430 560 1520T1080 1470V1920H0Z'], ['#17204F', 'M0 1650Q320 1570 640 1640T1080 1610V1920H0Z']].forEach(([c, d]) => { x.fillStyle = c; x.fill(new Path2D(d)); });
+  x.textAlign = 'center'; x.fillStyle = '#FFE3A3'; x.font = '600 52px "DM Sans", sans-serif'; x.fillText('Il mio', W / 2, 286);
+  x.fillStyle = '#fff'; x.font = '800 310px "DM Sans", sans-serif'; if ('letterSpacing' in x) x.letterSpacing = '-14px'; x.fillText('2027', W / 2 - ('letterSpacing' in x ? 7 : 0), 552); if ('letterSpacing' in x) x.letterSpacing = '0px';
+  const testo = `“${t.replace(/\.$/, '')}”`, wrap = w => testo.split(' ').reduce((a, p) => { const l = a[a.length - 1], n = l ? l + ' ' + p : p; if (l && x.measureText(n).width > w) a.push(p); else a[a.length - 1] = n; return a; }, ['']);
+  let z = 80, l; for (; z > 50; z -= 2) { x.font = `700 ${z}px "DM Sans", sans-serif`; l = wrap(900); if (l.length * z * 1.24 <= 330) break; }
+  for (let w = 880; w > 400; w -= 20) { const k = wrap(w); if (k.length > l.length || k.some(q => x.measureText(q).width > w)) break; l = k; }
+  let y = (l.length > 2 ? 655 : 700) + z; l.forEach(q => { x.fillText(q, W / 2, y); y += z * 1.24; });
+  x.fillStyle = '#FFE3A3'; x.font = '600 42px "DM Sans", sans-serif'; x.fillText(rif, W / 2, y + 18);
+  x.fillStyle = '#C7CDEB'; x.font = '600 34px "DM Sans", sans-serif'; x.fillText('Gioventù Parma', W / 2, 1800);
+  cv.toBlob(b => { if (cv === $('c27')) blob27 = b; }, 'image/png');
+}
+async function mandaImmagine(b, nome) {
+  const file = new File([b], nome, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (e) {} return; }
+  const a = document.createElement('a'); a.href = window.URL.createObjectURL(b); a.download = nome; a.click(); setTimeout(() => window.URL.revokeObjectURL(a.href), 5000);
+}
+const giornoIt = d => { const [, m, g] = d.split('-'); return `${+g} ${MESI[m - 1].toLowerCase()}`; };
+const RISPOSTE = { facciamo: 'Bella, la facciamo!', penso: 'Ci penso' };
+function renderIdee() {
+  const ok = io && io.stato === 'confermato';
+  $('v-sub').innerHTML = backBar('Cassetto delle idee') + (ok ? `<form class="bcard2" id="ideaform"><h2>Hai un’idea?</h2><p class="hint">Arriva a Eduardo con il tuo nome. Gli altri non la vedono.</p>
+      <div class="args" role="group" aria-label="Di cosa parla?">${['Riunioni', 'Uscite', 'App', 'Altro'].map(a => `<button type="button" data-arg="${a}" aria-pressed="${ideaArg === a}">${a}</button>`).join('')}</div>
+      <textarea id="ideat" maxlength="300" rows="4" aria-label="La tua idea" placeholder="Scrivi qui la tua idea" required></textarea>
+      ${ideaErr ? `<p class="err" role="alert">${esc(ideaErr)}</p>` : ''}${ideaOk ? '<p class="fatto" role="status">Idea mandata, grazie!</p>' : ''}<button class="primary">Manda la mia idea</button></form>`
+    : avviso('Aspetti la conferma', 'Appena Eduardo ti conferma, puoi scrivergli le tue idee.', ''))
+    + (mio.idee.length ? `<section class="bcard2"><h2>Le mie idee</h2>${mio.idee.map(x => `<div class="idea"><p>${esc(x.testo)}</p><small>${x.argomento}, ${giornoIt(x.quando)}</small>${x.risposta ? `<b class="risp ${x.risposta}">${RISPOSTE[x.risposta]}</b>` : ''}</div>`).join('')}</section>` : '');
+}
+async function mandaIdea(form) {
+  const testo = $('ideat').value.trim(), bt = form.querySelector('.primary'); ideaErr = ''; ideaOk = false;
+  if (!ideaArg) ideaErr = 'Tocca prima di cosa parla: Riunioni, Uscite, App o Altro.';
+  else {
+    bt.disabled = true; let x; try { x = await rpc('gp_idea', { gettone: tok, argomento: ideaArg, testo }); } catch (e) { x = { errore: NORETE }; }
+    if (!$('ideat')) return;
+    if (x.idee) { mio = x; ideaOk = true; ideaArg = ''; } else ideaErr = x.errore || 'Entra di nuovo con il tuo nome.';
+  }
+  renderIdee(); if (!ideaOk) $('ideat').value = testo;
+}
+
 /* Pagina riservata: si apre solo dai telefoni abilitati */
-let guida = null, gmsg = '';
+let guida = null, gmsg = '', gidee = null;
 const aperte = new Set(); // finestre aperte: restano aperte dopo un aggiornamento
 const finestra = (id, titolo, breve, corpo) => `<details class="bcard2 fin" data-fin="${id}"${aperte.has(id) ? ' open' : ''}><summary><h2>${titolo}</h2><small>${breve}</small>${svg('<path d="M6 9l6 6 6-6"/>', 'currentColor', 22)}</summary><div>${corpo}</div></details>`;
 async function startGuida() {
@@ -1392,7 +1571,7 @@ async function startGuida() {
   let x; try { x = tok ? await rpc('gp_guida', { gettone: tok }) : { fuori: true }; } catch (e) { x = { errore: NORETE }; }
   if (location.hash !== here) return;
   if (x.fuori || x.errore) { guida = null; $('v-sub').innerHTML = bar + avviso('Pagina non disponibile', x.errore || 'Questo telefono non è abilitato.', '<a class="primary" href="#bibbia">Torna alla Bibbia</a>'); return; }
-  await caricaPresenze(); if (location.hash !== here) return;
+  await Promise.all([caricaPresenze(), rpc('gp_idee_guida', { gettone: tok }).then(y => { gidee = y.fuori ? null : y; }).catch(() => {})]); if (location.hash !== here) return;
   guida = x; renderGuida();
 }
 function renderGuida() {
@@ -1401,6 +1580,8 @@ function renderGuida() {
   const num = (n, t) => `<div><dd>${n}</dd><dt>${t}</dt></div>`;
   $('v-sub').innerHTML = backBar('Pagina riservata') + (gmsg ? `<p class="err" role="alert">${esc(gmsg)}</p>` : '')
     + `<section class="bcard2"><h2>Da confermare</h2>${attesa.length ? attesa.map(x => `<div class="grow"><span>${esc(x.nome)}</span><button data-g="conferma" data-id="${x.id}">Conferma</button><button class="no" data-g="rifiuta" data-id="${x.id}">Rifiuta</button></div>`).join('') + (attesa.length > 1 ? '<button class="second" data-g="conferma_tutti">Conferma tutti</button>' : '') : '<p class="hint">Nessuno in attesa.</p>'}</section>
+    ${gidee ? (nuove => finestra('idee', 'Cassetto idee', nuove ? `${nuove} da leggere` : `${gidee.idee.length}`, gidee.idee.length ? gidee.idee.map(x => `<div class="idea"><p>${esc(x.testo)}</p><small>${esc(x.nome)}, ${x.argomento}, ${giornoIt(x.quando)}</small><div class="gris">${Object.entries(RISPOSTE).map(([k, t]) => `<button data-gi="${k}" data-id="${x.id}" aria-pressed="${x.risposta === k}">${t}</button>`).join('')}</div></div>`).join('') : '<p class="hint">Ancora nessuna idea.</p>')
+      + finestra('mio27', 'Il mio 2027', `${gidee.obiettivi} ${gidee.obiettivi === 1 ? 'ha' : 'hanno'} scelto`, `<p class="hint">Obiettivi scelti da ${gidee.obiettivi} ${gidee.obiettivi === 1 ? 'ragazzo' : 'ragazzi'}: quali sono, lo sa solo chi li ha scelti. Qui sotto quante volte è stato scelto ogni versetto.</p>${(l => { const mx = Math.max(1, ...l.map(p => p[1])); return l.map(([t, n]) => `<div class="gbar"><span>${t}</span><b>${n}</b><i style="width:${n / mx * 100}%"></i></div>`).join(''); })(VERSI27.map(([, f], i) => [f, gidee.versetti[i + 1] || 0]).sort((a, b) => b[1] - a[1]))}`))(gidee.idee.filter(x => !x.risposta).length) : ''}
     ${finestra('sette', 'Attività, ultimi 7 giorni', `${v('app')} aperture`, `<dl class="gnum">${num(v('app'), 'aperture dell’app')}${num(g.attivi, 'ragazzi attivi')}${num(u.sfidanti || 0, 'hanno giocato una sfida')}</dl>
       ${parti.map(([t, n]) => `<div class="gbar"><span>${t}</span><b>${n}</b><i style="width:${n / max * 100}%"></i></div>`).join('')}`)}
     ${(l => finestra('presenze', 'Chi partecipa', l.length === 1 ? '1 evento' : `${l.length} eventi`, l.length ? l.map(e => { const p = presenze[chiave(e)]; return `<div class="gpres"><h3>${esc(e.title)}<small>${dateLong(e.date)}</small></h3>${nomi('Partecipano', p.vengono || [])}${nomi('Non partecipano', p.non_vengono || [])}</div>`; }).join('') : '<p class="hint">Nessuno ha ancora risposto.</p>'))(events.filter(e => !e.bday && e.date >= today && presenze[chiave(e)]))}
@@ -1485,9 +1666,10 @@ $('vshare').onclick = async () => {
 
 /* Navigazione: #bibbia, #leggi-N, #quiz-N (il tasto Indietro del telefono funziona) */
 let inside = false, calY = 0, lastView = 'cal';
+$('pop').addEventListener('close', () => { popChiuso = true; });
 async function route() {
   fermaGara();
-  const sf = location.hash.match(/^#sfida-([0-9a-f-]{36})$/), m = sf ? [0, 'sfida'] : location.hash.match(/^#(bibbia|leggi|quiz|guida|sfide)(?:-(\d+))?$/);
+  const sf = location.hash.match(/^#sfida-([0-9a-f-]{36})$/), m = sf ? [0, 'sfida'] : location.hash.match(/^#(bibbia|leggi|quiz|guida|sfide|mio2027|idee)(?:-(\d+))?$/);
   let view = m ? m[1] : 'cal';
   const g = location.hash.match(/^#giorno-(\d{4})-(\d\d)-(\d\d)$/); if (g) apriData = new Date(+g[1], g[2] - 1, +g[3]);
   const w = m && m[2] !== undefined ? +m[2] : curWeek;
@@ -1497,7 +1679,7 @@ async function route() {
   $('v-cal').hidden = view !== 'cal'; $('v-bib').hidden = view !== 'bibbia'; $('v-sub').hidden = !sub; $('tabs').hidden = sub;
   $('tab-cal').toggleAttribute('aria-current', view === 'cal'); $('tab-bib').toggleAttribute('aria-current', view === 'bibbia');
   lastView = view;
-  if (view === 'cal') { scrollTo(0, calY); vaiAlGiorno(); caricaPresenze(); if (tok) sync().then(() => { if (!$('v-cal').hidden && year !== undefined) render(); }).catch(() => {}); return; }
+  if (view === 'cal') { scrollTo(0, calY); vaiAlGiorno(); caricaPresenze().then(promemoria); if (tok) sync().then(() => { if (!$('v-cal').hidden && year !== undefined) render(); promemoria(); }).catch(() => {}); return; }
   const here = location.hash;
   try { await loadBible(); } catch (e) {
     if (location.hash !== here) return;
@@ -1506,12 +1688,12 @@ async function route() {
     return;
   }
   if (location.hash !== here) return;
-  if (view === 'bibbia') { renderBible(); drawVerse(); aggiorna(); } else if (view === 'leggi') renderReader(w); else if (view === 'guida') startGuida(); else if (view === 'sfide') { sfErr = ''; startSfide(); } else if (view === 'sfida') startSfida(sf[1]); else startQuiz(w);
+  if (view === 'bibbia') { renderBible(); drawVerse(); aggiorna(); } else if (view === 'leggi') renderReader(w); else if (view === 'guida') startGuida(); else if (view === 'mio2027' || view === 'idee') startMio(view); else if (view === 'sfide') { sfErr = ''; startSfide(); } else if (view === 'sfida') startSfida(sf[1]); else startQuiz(w);
   scrollTo(0, 0);
   const h = sub ? $('v-sub').querySelector('h1') : $('bref'); if (h) h.focus({ preventScroll: true });
 }
 // Aggiorna punti e classifica senza disturbare chi sta scrivendo.
-const aggiorna = () => { if (tok) sync().then(() => { if (!$('v-bib').hidden && window.BIBBIA) renderBible(); }).catch(() => {}); };
+const aggiorna = () => { if (tok) caricaMio(); if (tok) sync().then(() => { if (!$('v-bib').hidden && window.BIBBIA) renderBible(); promemoria(); }).catch(() => {}); };
 addEventListener('hashchange', () => { inside = true; route(); });
 // Per le azioni delicate serve un secondo tocco.
 function due(b, testo) {
@@ -1531,6 +1713,18 @@ document.addEventListener('click', ev => {
   else if (t('[data-riprova]')) route();
   else if ((b = t('[data-g]'))) { if (b.dataset.g !== 'conferma' && !due(b, 'Sicuro?')) return; b.disabled = true; azione({ azione: b.dataset.g, ...(b.dataset.id && { ragazzo: b.dataset.id }) }); }
   else if ((b = t('[data-pres]'))) partecipa(b.dataset.pres, b.dataset.v === 'true', b);
+  else if ((b = t('[data-pop]'))) rispondiPop(b.dataset.pop === 'true');
+  else if (t('[data-popx]')) $('pop').close();
+  else if ((b = t('[data-ob3]'))) { mioSel = mioSel || new Set(); const o = +b.dataset.ob3; mioSel.has(o) ? mioSel.delete(o) : mioSel.size < 3 && mioSel.add(o); const y = scrollY; renderMio(); scrollTo(0, y); const n = $('v-sub').querySelector(`[data-ob3="${o}"]`); if (n) n.focus({ preventScroll: true }); }
+  else if (t('[data-ob3ok]')) salvaMio('gp_mio_salva', { obiettivi: [...mioSel].sort((x, y) => x - y) }, () => { mioSel = null; scrollTo(0, 0); });
+  else if (t('[data-ob3cambia]')) { mioSel = new Set(mio.obiettivi); renderMio(); }
+  else if (t('[data-ob3no]')) { mioSel = null; renderMio(); }
+  else if ((b = t('[data-v27]'))) salvaMio('gp_mio_salva', { versetto: +b.dataset.v27 }, () => { mioVedi = false; });
+  else if (t('[data-v27cambia]')) { mioVedi = true; renderMio(); }
+  else if (t('[data-c27]')) { if (blob27) mandaImmagine(blob27, 'il-mio-2027.png'); }
+  else if ((b = t('[data-esito]'))) salvaMio('gp_mio_mese', { mese: +b.dataset.mese, obiettivo: +b.dataset.ob, esito: +b.dataset.esito });
+  else if ((b = t('[data-arg]'))) { ideaArg = b.dataset.arg; $('v-sub').querySelectorAll('[data-arg]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+  else if ((b = t('[data-gi]'))) { b.disabled = true; rpc('gp_idee_guida', { gettone: tok, idea: b.dataset.id, risposta: b.dataset.gi }).then(y => { if (!y.fuori) { gidee = y; if (mio) mio.da_leggere = y.idee.filter(q => !q.risposta).length; const p = scrollY; renderGuida(); scrollTo(0, p); } }).catch(() => { b.disabled = false; gmsg = NORETE; renderGuida(); gmsg = ''; scrollTo(0, 0); }); }
   else if ((b = t('[data-evshare]'))) condividiEvento(b.dataset.evshare);
   else if ((b = t('[data-sfvia]'))) { b.disabled = true; viaGara(b.dataset.sfvia); }
   else if ((b = t('[data-sfopt]'))) giocaGara(+b.dataset.sfopt, b);
@@ -1544,9 +1738,10 @@ document.addEventListener('click', ev => {
 document.addEventListener('toggle', ev => { const k = ev.target.dataset && ev.target.dataset.fin; if (k) aperte[ev.target.open ? 'add' : 'delete'](k); }, true);
 document.addEventListener('change', ev => { if (ev.target.id === 'chi') { log.chi = ev.target.value; $('pinhint').textContent = pinHint(log.nomi.find(n => n.id === log.chi)); } });
 document.addEventListener('submit', async ev => {
-  const f = ev.target.id; if (!['codeform', 'pinform', 'addform', 'sfform'].includes(f)) return;
+  const f = ev.target.id; if (!['codeform', 'pinform', 'addform', 'sfform', 'ideaform'].includes(f)) return;
   ev.preventDefault();
   if (f === 'addform') { azione({ azione: 'aggiungi', nome: $('nuovo').value }); return; }
+  if (f === 'ideaform') { mandaIdea(ev.target); return; }
   if (f === 'sfform') {
     const bt = ev.target.querySelector('button'); if (bt.disabled) return; bt.disabled = true; sfErr = '';
     let x; try { x = await rpc('gp_sfida_crea', { gettone: tok, avversario: $('chi2').value }); } catch (e) { x = { errore: NORETE }; }
