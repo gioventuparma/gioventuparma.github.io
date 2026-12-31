@@ -311,6 +311,8 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   #pop { width:calc(100% - 40px); max-width:360px; padding:22px 20px 10px; border:0; border-radius:22px; background:#fff; color:var(--ink); text-align:center; box-shadow:0 20px 60px rgba(15,23,42,.35); }
   #pop::backdrop { background:rgba(15,23,42,.55); }
   #pop h2 { margin:0 0 6px; font-size:21px; font-weight:800; outline:none; } #pop > p:not(.err) { margin:0 0 16px; font-size:15px; line-height:1.45; } #pop .second { margin-top:8px; }
+  .faccia { margin:2px 0 8px; font-size:56px; line-height:1.15; } #pop .faccia ~ .primary { margin-bottom:12px; }
+  .coria { position:fixed; inset:0; width:100vw; height:100%; pointer-events:none; }
   .popx { min-height:44px; margin-top:4px; padding:0 20px; border:0; background:transparent; color:var(--muted); font-size:15px; font-weight:600; }
 </style>
 </head>
@@ -1045,7 +1047,7 @@ function presHTML(e) {
 async function caricaPresenze() {
   try { const x = await rpc('gp_presenze', { gettone: tok || '' }); presenze = x.eventi || {}; presLette = !!x.eventi; if (year !== undefined && !$('v-cal').hidden) render(); } catch (e) {}
 }
-// Promemoria della riunione dei giovani di domenica, per chi non ha ancora risposto (da giovedi a sabato alle 23).
+// Pop-up della riunione dei giovani per chi non ha ancora risposto
 let popChiuso = false, popAttesa = false;
 function riunioneVicina() {
   const n = new Date(), g = n.getDay();
@@ -1060,15 +1062,42 @@ async function promemoria() {
   if (!presLette) { popAttesa = true; await caricaPresenze(); popAttesa = false; }
   const p = presenze[chiave(e)];
   if (!presLette || !tok || popChiuso || $('pop').open || !inPrimaPagina() || (p && typeof p.io === 'boolean')) return;
-  $('pop').innerHTML = `<h2 id="poph" tabindex="-1" autofocus>Ci sei domenica?</h2><p>${esc(e.title)}<br><b>${dateLong(e.date)}${e.time ? ` alle ${esc(e.time)}` : ''}</b></p>
+  $('pop').innerHTML = `<h2 id="poph" tabindex="-1" autofocus>Ci sei domenica?</h2><p>${esc(e.title.replace(/\s*[-–]\s*Collecchio.*$/i, ''))}<br><b>${dateLong(e.date)}${e.time ? ` alle ${esc(e.time)}` : ''}</b></p>
     <button class="primary" data-pop="true">Parteciperò</button><button class="second" data-pop="false">Non parteciperò</button><p class="err" role="alert" hidden></p><button class="popx" data-popx>Chiudi</button>`;
   $('pop').dataset.k = chiave(e); $('pop').showModal();
+}
+// Coriandoli sopra il pop-up: due scoppi dai lati, poi cadono e spariscono.
+function coriandoli(dove) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'), W = innerWidth, H = innerHeight, q = Math.min(devicePixelRatio || 1, 2), x = c.getContext('2d');
+  c.className = 'coria'; c.setAttribute('aria-hidden', 'true'); c.width = W * q; c.height = H * q; dove.append(c);
+  const col = ['#FACC15', '#3B82F6', '#F472B6', '#22C55E', '#FB923C', '#A78BFA', '#FFFFFF'], k = Math.sqrt(H / 740);
+  const p = Array.from({ length: 170 }, (_, i) => { const sx = i % 2, a = (52 + Math.random() * 36) * Math.PI / 180, f = (420 + Math.random() * 620) * k; return { x: sx ? W + 8 : -8, y: H * .72, vx: Math.cos(a) * f * (sx ? -1 : 1) * Math.min(1.5, W / 420), vy: -Math.sin(a) * f, r: Math.random() * 7, vr: (Math.random() - .5) * 14, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, c: col[i % col.length], t: i % 3 === 0, d: Math.random() * .25 }; });
+  let ora = 0, prima = 0;
+  requestAnimationFrame(function passo(t) {
+    if (!c.isConnected) return;
+    const dt = prima ? Math.min(.04, (t - prima) / 1000) : 0; prima = t; ora += dt;
+    x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, W, H); x.globalAlpha = Math.max(0, Math.min(1, (4 - ora) / .8));
+    p.forEach(z => {
+      if (ora < z.d) return;
+      z.vy += 720 * dt; z.vx *= 1 - 1.1 * dt; if (z.vy > 230) z.vy = 230; z.x += z.vx * dt + Math.sin(ora * 5 + z.w) * .5; z.y += z.vy * dt; z.r += z.vr * dt;
+      x.save(); x.translate(z.x, z.y); x.rotate(z.r); x.fillStyle = z.c;
+      if (z.t) { x.beginPath(); x.arc(0, 0, z.w / 2, 0, 7); x.fill(); } else { x.scale(1, Math.cos(ora * 7 + z.h)); x.fillRect(-z.w / 2, -z.h / 2, z.w, z.h); }
+      x.restore();
+    });
+    if (ora < 4) requestAnimationFrame(passo); else c.remove();
+  });
 }
 async function rispondiPop(v) {
   const d = $('pop'), k = d.dataset.k, tutti = d.querySelectorAll('[data-pop]'); tutti.forEach(b => { b.disabled = true; });
   let x; try { x = await rpc('gp_partecipa', { gettone: tok, evento: k, giorno: k.slice(0, 10), viene: v }); } catch (e) { x = { errore: NORETE }; }
   if (x.eventi) presenze = x.eventi;
-  if (x.eventi || x.fuori) { d.close(); if (!$('v-cal').hidden) render(); return; }
+  if (x.fuori) { d.close(); return; }
+  if (x.eventi) {
+    d.innerHTML = v ? `<div class="faccia" aria-hidden="true">🥰</div><h2 id="poph" tabindex="-1">Allora ci vediamo domenica!</h2><p>Dio ti benedica! 🙏🏼</p><button class="primary" data-popx>Amen</button>`
+      : `<div class="faccia" aria-hidden="true">😢</div><h2 id="poph" tabindex="-1">Ci mancherai tantissimo</h2><p>Speriamo di vederci la prossima domenica, allora. Dio ti benedica 🙏🏼</p><button class="primary" data-popx>Amen</button>`;
+    $('poph').focus(); if (v) coriandoli(d); if (!$('v-cal').hidden) render(); return;
+  }
   const er = d.querySelector('.err'); er.textContent = x.errore || NORETE; er.hidden = false; tutti.forEach(b => { b.disabled = false; });
 }
 // Quando si torna nell'app: se e cambiato giorno si ricarica, altrimenti si ripropone il promemoria.
