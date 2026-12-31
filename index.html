@@ -43,11 +43,11 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   .notice p { margin:0; font-size:15px; font-weight:600; line-height:1.4; white-space:pre-line; overflow-wrap:anywhere; }
   .notice a { color:var(--accent); }
   .vrow { display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; z-index:1; }
-  .vlbl { margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C7D4F5; }
-  .verse { margin:8px 0 0; position:relative; z-index:1; }
-  .verse p { margin:0; font-size:18px; font-weight:600; line-height:1.4; text-wrap:pretty; }
-  .verse p.long { font-size:16px; }
-  .verse cite { display:block; margin-top:8px; font-style:normal; font-size:14px; font-weight:700; color:#C7D4F5; }
+  .vlbl { margin:0; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C7D4F5; }
+  .verse { margin:5px 0 0; position:relative; z-index:1; }
+  .verse p { margin:0; font-size:15px; font-weight:600; line-height:1.4; text-wrap:pretty; }
+  .verse p.long { font-size:13.5px; }
+  .verse cite { display:block; margin-top:4px; font-style:normal; font-size:12.5px; font-weight:700; color:#C7D4F5; }
 
   /* Prossimo appuntamento */
   .next { position:relative; z-index:2; margin:-58px 0 0; background:#fff; border-radius:18px; padding:10px 12px; box-shadow:var(--shadow); display:flex; gap:12px; align-items:center; border:0; width:100%; text-align:left; }
@@ -308,6 +308,10 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
   .pnomi { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
   .pnomi p, .gpres p { margin:0 0 8px; font-size:14px; line-height:1.45; } .pnomi p b, .gpres p b { display:block; font-size:13px; color:var(--muted); }
   .gpres + .gpres { border-top:1px solid var(--line); padding-top:10px; } .gpres h3 { margin:0 0 6px; font-size:14px; line-height:1.35; } .gpres h3 small { display:block; font-weight:500; color:var(--muted); }
+  #pop { width:calc(100% - 40px); max-width:360px; padding:22px 20px 10px; border:0; border-radius:22px; background:#fff; color:var(--ink); text-align:center; box-shadow:0 20px 60px rgba(15,23,42,.35); }
+  #pop::backdrop { background:rgba(15,23,42,.55); }
+  #pop h2 { margin:0 0 6px; font-size:21px; font-weight:800; outline:none; } #pop > p:not(.err) { margin:0 0 16px; font-size:15px; line-height:1.45; } #pop .second { margin-top:8px; }
+  .popx { min-height:44px; margin-top:4px; padding:0 20px; border:0; background:transparent; color:var(--muted); font-size:15px; font-weight:600; }
 </style>
 </head>
 <body>
@@ -364,6 +368,7 @@ try { setColore(localStorage.getItem('gp-colore') === 'rosa' ? 'rosa' : 'blu'); 
 
 <div id="v-sub" hidden></div>
 </main>
+<dialog id="pop" aria-labelledby="poph"></dialog>
 <nav class="tabs" id="tabs" aria-label="Sezioni">
   <a href="#" id="tab-cal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
   <a href="#bibbia" id="tab-bib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg>Bibbia<i id="todo" hidden></i></a>
@@ -1019,16 +1024,17 @@ function render(dir) {
 }
 
 /* Presenze: si risponde solo nel mese prima dell'evento. I nomi li riceve solo il telefono della guida. */
-let presenze = {}, presErr = '', apriData = null;
+let presenze = {}, presErr = '', apriData = null, presLette = false;
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const chiave = e => `${iso(e.date)}|${dotOf(e)}${dotOf(e) === 'bl' ? '|' + e.title : ''}`.slice(0, 140);
 const mesePrima = d => { const a = new Date(d.getFullYear(), d.getMonth() - 1, d.getDate()); return a.getDate() === d.getDate() ? a : new Date(d.getFullYear(), d.getMonth(), 0); };
 const nomi = (t, l) => `<p><b>${t} (${l.length})</b>${l.length ? esc(l.join(', ')) : 'Nessuno'}</p>`;
 const ICON_SHARE = svg('<path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/>', 'currentColor', 17);
+const chiusa = e => e.fixed && new Date() >= new Date(e.date.getFullYear(), e.date.getMonth(), e.date.getDate(), 10);
 function presHTML(e) {
   const k = chiave(e), p = presenze[k] || { si: 0, io: null }, apre = mesePrima(e.date), id = esc(k);
   const scelta = (v, t) => `<button data-pres="${id}" data-v="${v}" aria-pressed="${p.io === v}">${p.io === v ? svg(v ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M7 7l10 10M17 7L7 17"/>', 'currentColor', 16) : ''}${t}</button>`;
-  const voto = apre > today ? `<p class="pinfo">Potrai rispondere dal ${apre.getDate()} ${MESI[apre.getMonth()].toLowerCase()}.</p>`
+  const voto = chiusa(e) ? '<p class="pinfo">Le risposte sono chiuse.</p>' : apre > today ? `<p class="pinfo">Potrai rispondere dal ${apre.getDate()} ${MESI[apre.getMonth()].toLowerCase()}.</p>`
     : !tok ? '<p class="pinfo">Per rispondere <a href="#bibbia">entra con il tuo nome</a>.</p>'
     : io && io.stato !== 'confermato' ? '<p class="pinfo">Appena Eduardo ti conferma, puoi dire se partecipi.</p>'
     : `<div class="pvoto" role="group" aria-label="Partecipi?">${scelta(true, 'Parteciperò')}${scelta(false, 'Non parteciperò')}</div>`;
@@ -1037,8 +1043,42 @@ function presHTML(e) {
     ${voto}${presErr ? `<p class="err" role="alert">${esc(presErr)}</p>` : ''}${conta}${p.vengono ? `<div class="pnomi">${nomi('Partecipano', p.vengono)}${nomi('Non partecipano', p.non_vengono)}</div>` : ''}</details><button class="pshare" data-evshare="${id}">${ICON_SHARE}Condividi</button></div>`;
 }
 async function caricaPresenze() {
-  try { const x = await rpc('gp_presenze', { gettone: tok || '' }); presenze = x.eventi || {}; if (year !== undefined && !$('v-cal').hidden) render(); } catch (e) {}
+  try { const x = await rpc('gp_presenze', { gettone: tok || '' }); presenze = x.eventi || {}; presLette = !!x.eventi; if (year !== undefined && !$('v-cal').hidden) render(); } catch (e) {}
 }
+// Promemoria della riunione dei giovani di domenica, per chi non ha ancora risposto (da giovedi a sabato alle 23).
+let popChiuso = false, popAttesa = false;
+function riunioneVicina() {
+  const n = new Date(), g = n.getDay();
+  if (!(g === 4 || g === 5 || (g === 6 && n.getHours() < 23))) return null;
+  const dom = +new Date(n.getFullYear(), n.getMonth(), n.getDate() + 7 - g);
+  return events.find(e => e.fixed && +e.date === dom) || null;
+}
+const inPrimaPagina = () => !$('v-cal').hidden || !$('v-bib').hidden;
+async function promemoria() {
+  if (popChiuso || popAttesa || $('pop').open || !tok || !io || io.stato !== 'confermato' || !inPrimaPagina()) return;
+  const e = riunioneVicina(); if (!e) return;
+  if (!presLette) { popAttesa = true; await caricaPresenze(); popAttesa = false; }
+  const p = presenze[chiave(e)];
+  if (!presLette || !tok || popChiuso || $('pop').open || !inPrimaPagina() || (p && typeof p.io === 'boolean')) return;
+  $('pop').innerHTML = `<h2 id="poph" tabindex="-1" autofocus>Ci sei domenica?</h2><p>${esc(e.title)}<br><b>${dateLong(e.date)}${e.time ? ` alle ${esc(e.time)}` : ''}</b></p>
+    <button class="primary" data-pop="true">Parteciperò</button><button class="second" data-pop="false">Non parteciperò</button><p class="err" role="alert" hidden></p><button class="popx" data-popx>Chiudi</button>`;
+  $('pop').dataset.k = chiave(e); $('pop').showModal();
+}
+async function rispondiPop(v) {
+  const d = $('pop'), k = d.dataset.k, tutti = d.querySelectorAll('[data-pop]'); tutti.forEach(b => { b.disabled = true; });
+  let x; try { x = await rpc('gp_partecipa', { gettone: tok, evento: k, giorno: k.slice(0, 10), viene: v }); } catch (e) { x = { errore: NORETE }; }
+  if (x.eventi) presenze = x.eventi;
+  if (x.eventi || x.fuori) { d.close(); if (!$('v-cal').hidden) render(); return; }
+  const er = d.querySelector('.err'); er.textContent = x.errore || NORETE; er.hidden = false; tutti.forEach(b => { b.disabled = false; });
+}
+// Quando si torna nell'app: se e cambiato giorno si ricarica, altrimenti si ripropone il promemoria.
+let viaDa = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { viaDa = Date.now(); return; }
+  if (!inPrimaPagina()) return;
+  if (iso(new Date()) !== iso(today)) { location.reload(); return; }
+  if (Date.now() - viaDa > 120000) { popChiuso = false; promemoria(); }
+});
 async function partecipa(k, v, btn) {
   presErr = ''; btn.parentNode.querySelectorAll('button').forEach(b => { b.disabled = true; });
   const viene = (presenze[k] || {}).io === v ? null : v; // un secondo tocco toglie la risposta
@@ -1104,7 +1144,7 @@ gridEl.addEventListener('touchend', e => {
 function start(rows, fromCache) {
   events = toEvents(rows);
   if (year === undefined) { year = today.getFullYear(); month = today.getMonth(); pickDefaultDay(); }
-  renderNext(); render(); vaiAlGiorno();
+  renderNext(); render(); vaiAlGiorno(); promemoria();
   const now = new Date();
   document.getElementById('foot').textContent = fromCache ? 'Senza connessione: eventi salvati sul telefono.' : `Aggiornato alle ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 }
@@ -1147,7 +1187,7 @@ const NORETE = 'Non riesco a collegarmi. Controlla la connessione e riprova.';
 const put = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
 try { tok = localStorage.getItem('gp-gettone') || ''; io = tok ? JSON.parse(localStorage.getItem('gp-io') || 'null') : null; } catch (e) {}
 const visita = parte => { rpc('gp_visita', { parte }).catch(() => {}); };
-function dimentica() { tok = ''; io = null; sfide = null; presenze = {}; store = {}; put('gp-gettone', null); put('gp-io', null); put('gp-bibbia', null); markTodo(); }
+function dimentica() { tok = ''; io = null; sfide = null; presenze = {}; presLette = false; store = {}; put('gp-gettone', null); put('gp-io', null); put('gp-bibbia', null); markTodo(); }
 // Prende i dati online e li mette sul telefono. Restituisce false se l'accesso non vale più.
 async function sync() {
   if (!tok) return false;
@@ -1485,6 +1525,7 @@ $('vshare').onclick = async () => {
 
 /* Navigazione: #bibbia, #leggi-N, #quiz-N (il tasto Indietro del telefono funziona) */
 let inside = false, calY = 0, lastView = 'cal';
+$('pop').addEventListener('close', () => { popChiuso = true; });
 async function route() {
   fermaGara();
   const sf = location.hash.match(/^#sfida-([0-9a-f-]{36})$/), m = sf ? [0, 'sfida'] : location.hash.match(/^#(bibbia|leggi|quiz|guida|sfide)(?:-(\d+))?$/);
@@ -1497,7 +1538,7 @@ async function route() {
   $('v-cal').hidden = view !== 'cal'; $('v-bib').hidden = view !== 'bibbia'; $('v-sub').hidden = !sub; $('tabs').hidden = sub;
   $('tab-cal').toggleAttribute('aria-current', view === 'cal'); $('tab-bib').toggleAttribute('aria-current', view === 'bibbia');
   lastView = view;
-  if (view === 'cal') { scrollTo(0, calY); vaiAlGiorno(); caricaPresenze(); if (tok) sync().then(() => { if (!$('v-cal').hidden && year !== undefined) render(); }).catch(() => {}); return; }
+  if (view === 'cal') { scrollTo(0, calY); vaiAlGiorno(); caricaPresenze().then(promemoria); if (tok) sync().then(() => { if (!$('v-cal').hidden && year !== undefined) render(); promemoria(); }).catch(() => {}); return; }
   const here = location.hash;
   try { await loadBible(); } catch (e) {
     if (location.hash !== here) return;
@@ -1511,7 +1552,7 @@ async function route() {
   const h = sub ? $('v-sub').querySelector('h1') : $('bref'); if (h) h.focus({ preventScroll: true });
 }
 // Aggiorna punti e classifica senza disturbare chi sta scrivendo.
-const aggiorna = () => { if (tok) sync().then(() => { if (!$('v-bib').hidden && window.BIBBIA) renderBible(); }).catch(() => {}); };
+const aggiorna = () => { if (tok) sync().then(() => { if (!$('v-bib').hidden && window.BIBBIA) renderBible(); promemoria(); }).catch(() => {}); };
 addEventListener('hashchange', () => { inside = true; route(); });
 // Per le azioni delicate serve un secondo tocco.
 function due(b, testo) {
@@ -1531,6 +1572,8 @@ document.addEventListener('click', ev => {
   else if (t('[data-riprova]')) route();
   else if ((b = t('[data-g]'))) { if (b.dataset.g !== 'conferma' && !due(b, 'Sicuro?')) return; b.disabled = true; azione({ azione: b.dataset.g, ...(b.dataset.id && { ragazzo: b.dataset.id }) }); }
   else if ((b = t('[data-pres]'))) partecipa(b.dataset.pres, b.dataset.v === 'true', b);
+  else if ((b = t('[data-pop]'))) rispondiPop(b.dataset.pop === 'true');
+  else if (t('[data-popx]')) $('pop').close();
   else if ((b = t('[data-evshare]'))) condividiEvento(b.dataset.evshare);
   else if ((b = t('[data-sfvia]'))) { b.disabled = true; viaGara(b.dataset.sfvia); }
   else if ((b = t('[data-sfopt]'))) giocaGara(+b.dataset.sfopt, b);
